@@ -1,0 +1,717 @@
+model,test_set,text,field,gold,predicted
+rule_baseline,heldout_synthetic,"Need a computer for program Python. Arc graphics, my budget is $1100",currency,USD,MYR
+rule_baseline,heldout_synthetic,"Boss, I want build PC for live stream TikTok lah. under $3k; RAM 8GB.",currency,USD,MYR
+rule_baseline,heldout_synthetic,"Nak rakit PC untuk light everyday work. 32gig memory, under $3400 thanks.",currency,USD,MYR
+rule_baseline,heldout_synthetic,Boleh cadangkan PC untuk live stream TikTok? nak monitor sekali; budget $2800.,currency,USD,MYR
+rule_baseline,heldout_synthetic,"Saya nak build PC untuk render video. under $1,900 thanks.",currency,USD,MYR
+rule_baseline,manual_ood,"Can I get a decent PC for web dev around $1,200? AMD CPU please",currency,USD,MYR
+rule_baseline,manual_ood,I have 8k to spend. want to edit 4k videos with keyboard and mouse included.,use_case,video_editing,general
+rule_baseline,manual_ood,I have 8k to spend. want to edit 4k videos with keyboard and mouse included.,budget,8000,4000
+rule_baseline,manual_ood,"sis nak PC untuk kerja akaun, tak payah mahal, rm1800",use_case,office,general
+rule_baseline,manual_ood,"Radeon only and ryzen, for playing Call of Duty, RM 6000",use_case,gaming,general
+rule_baseline,manual_ood,"Trying to spec a PC to run Llama locally, 3000 USD, 64GB of RAM",use_case,ai_ml,general
+rule_baseline,manual_ood,"twitch streamer here, need a build, ten thousand ringgit, 1tb ssd",budget,10000,4000
+rule_baseline,manual_ood,"build for editing youtube vids, budget about 5000 myr, nvidia gpu",use_case,video_editing,general
+rule_baseline,manual_ood,"just a basic desktop for the shop counter, rm1600",use_case,office,general
+rule_baseline,manual_ood,Can you suggest a quiet PC for general use? budget $900,currency,USD,MYR
+OPT125M_few_shot,heldout_synthetic,"Help me pick components for a Excel and Word PC. Budget RM14000, RAM 64GB and Intel CPU with Nvidia card.",cpu_brand,intel,amd
+OPT125M_few_shot,heldout_synthetic,"Help me pick components for a Excel and Word PC. Budget RM14000, RAM 64GB and Intel CPU with Nvidia card.",gpu_brand,nvidia,any
+OPT125M_few_shot,heldout_synthetic,"Help me pick components for a Excel and Word PC. Budget RM14000, RAM 64GB and Intel CPU with Nvidia card.",ram_gb,64,None
+OPT125M_few_shot,heldout_synthetic,"Nak rakit PC untuk do assignment. Ryzen only. Arc graphics, around 2,700 dollars.",use_case,office,programming
+OPT125M_few_shot,heldout_synthetic,"Nak rakit PC untuk do assignment. Ryzen only. Arc graphics, around 2,700 dollars.",budget,2700,10900
+OPT125M_few_shot,heldout_synthetic,"Nak rakit PC untuk do assignment. Ryzen only. Arc graphics, around 2,700 dollars.",currency,USD,MYR
+OPT125M_few_shot,heldout_synthetic,"Nak rakit PC untuk do assignment. Ryzen only. Arc graphics, around 2,700 dollars.",gpu_brand,intel,any
+OPT125M_few_shot,heldout_synthetic,"Nak rakit PC untuk do assignment. Ryzen only. Arc graphics, around 2,700 dollars.",storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,Saya nak build PC untuk web development and Docker. nak papan kekunci and mouse sekali; Arc graphics; bajet 13100 ringgit thanks.,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,Saya nak build PC untuk web development and Docker. nak papan kekunci and mouse sekali; Arc graphics; bajet 13100 ringgit thanks.,gpu_brand,intel,amd
+OPT125M_few_shot,heldout_synthetic,Saya nak build PC untuk web development and Docker. nak papan kekunci and mouse sekali; Arc graphics; bajet 13100 ringgit thanks.,extras,"['keyboard', 'mouse']",[]
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for belajar machine learning leh. RM14,600 can ah, monitor, keyboard and mouse sekali",use_case,ai_ml,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for belajar machine learning leh. RM14,600 can ah, monitor, keyboard and mouse sekali",budget,14600,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for belajar machine learning leh. RM14,600 can ah, monitor, keyboard and mouse sekali",currency,MYR,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for belajar machine learning leh. RM14,600 can ah, monitor, keyboard and mouse sekali",cpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for belajar machine learning leh. RM14,600 can ah, monitor, keyboard and mouse sekali",gpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for belajar machine learning leh. RM14,600 can ah, monitor, keyboard and mouse sekali",ram_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for belajar machine learning leh. RM14,600 can ah, monitor, keyboard and mouse sekali",storage_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for belajar machine learning leh. RM14,600 can ah, monitor, keyboard and mouse sekali",extras,"['keyboard', 'monitor', 'mouse']",<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for belajar machine learning leh. RM14,600 can ah, monitor, keyboard and mouse sekali",compact,False,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,eh got any pc build for main game ah? budget 9.5k only!,use_case,gaming,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,eh got any pc build for main game ah? budget 9.5k only!,budget,9500,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,eh got any pc build for main game ah? budget 9.5k only!,currency,MYR,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,eh got any pc build for main game ah? budget 9.5k only!,cpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,eh got any pc build for main game ah? budget 9.5k only!,gpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,eh got any pc build for main game ah? budget 9.5k only!,ram_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,eh got any pc build for main game ah? budget 9.5k only!,storage_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,eh got any pc build for main game ah? budget 9.5k only!,extras,[],<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,eh got any pc build for main game ah? budget 9.5k only!,compact,False,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,Wah need new PC for edit video la. 64gig memory. budget around RM14800 la. Intel and Nvidia combo thanks.,budget,14800,10900
+OPT125M_few_shot,heldout_synthetic,Wah need new PC for edit video la. 64gig memory. budget around RM14800 la. Intel and Nvidia combo thanks.,cpu_brand,intel,any
+OPT125M_few_shot,heldout_synthetic,Wah need new PC for edit video la. 64gig memory. budget around RM14800 la. Intel and Nvidia combo thanks.,gpu_brand,nvidia,any
+OPT125M_few_shot,heldout_synthetic,Wah need new PC for edit video la. 64gig memory. budget around RM14800 la. Intel and Nvidia combo thanks.,ram_gb,64,None
+OPT125M_few_shot,heldout_synthetic,Wah need new PC for edit video la. 64gig memory. budget around RM14800 la. Intel and Nvidia combo thanks.,storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk stream Twitch. around 2500 dollars, 2TB SSD; nak display sekali!",use_case,streaming,programming
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk stream Twitch. around 2500 dollars, 2TB SSD; nak display sekali!",budget,2500,10900
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk stream Twitch. around 2500 dollars, 2TB SSD; nak display sekali!",currency,USD,MYR
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk stream Twitch. around 2500 dollars, 2TB SSD; nak display sekali!",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk stream Twitch. around 2500 dollars, 2TB SSD; nak display sekali!",storage_gb,2000,1000
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk stream Twitch. around 2500 dollars, 2TB SSD; nak display sekali!",extras,['monitor'],[]
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for kerja Excel. storage 500GB, around RM13,800!",use_case,office,programming
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for kerja Excel. storage 500GB, around RM13,800!",budget,13800,10900
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for kerja Excel. storage 500GB, around RM13,800!",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for kerja Excel. storage 500GB, around RM13,800!",storage_gb,500,1000
+OPT125M_few_shot,heldout_synthetic,saya perlukan komputer baru untuk streaming game. bajet 6900 ringgit. 2 tb nvme and intel chip please!,use_case,streaming,programming
+OPT125M_few_shot,heldout_synthetic,saya perlukan komputer baru untuk streaming game. bajet 6900 ringgit. 2 tb nvme and intel chip please!,cpu_brand,intel,amd
+OPT125M_few_shot,heldout_synthetic,saya perlukan komputer baru untuk streaming game. bajet 6900 ringgit. 2 tb nvme and intel chip please!,gpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,saya perlukan komputer baru untuk streaming game. bajet 6900 ringgit. 2 tb nvme and intel chip please!,storage_gb,2000,None
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk guna harian. RTX card and around 1,200 dollars!",use_case,general,office
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk guna harian. RTX card and around 1,200 dollars!",budget,1200,10900
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk guna harian. RTX card and around 1,200 dollars!",currency,USD,MYR
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk guna harian. RTX card and around 1,200 dollars!",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk guna harian. RTX card and around 1,200 dollars!",gpu_brand,nvidia,any
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk guna harian. RTX card and around 1,200 dollars!",storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,Nak rakit PC untuk game online. 2 TB NVMe. AMD GPU. bajet RM8900. nak display sekali.,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,Nak rakit PC untuk game online. 2 TB NVMe. AMD GPU. bajet RM8900. nak display sekali.,gpu_brand,amd,any
+OPT125M_few_shot,heldout_synthetic,Nak rakit PC untuk game online. 2 TB NVMe. AMD GPU. bajet RM8900. nak display sekali.,storage_gb,2000,None
+OPT125M_few_shot,heldout_synthetic,Nak rakit PC untuk game online. 2 TB NVMe. AMD GPU. bajet RM8900. nak display sekali.,extras,['monitor'],[]
+OPT125M_few_shot,heldout_synthetic,"Bro can recommend PC for belajar machine learning or not? around 1,300 dollars, guna AMD.",use_case,ai_ml,programming
+OPT125M_few_shot,heldout_synthetic,"Bro can recommend PC for belajar machine learning or not? around 1,300 dollars, guna AMD.",budget,1300,10900
+OPT125M_few_shot,heldout_synthetic,"Bro can recommend PC for belajar machine learning or not? around 1,300 dollars, guna AMD.",currency,USD,MYR
+OPT125M_few_shot,heldout_synthetic,"Bro can recommend PC for belajar machine learning or not? around 1,300 dollars, guna AMD.",storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,Can you recommend PC parts for web development and Docker? not more than RM11700. 16gig memory,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,Can you recommend PC parts for web development and Docker? not more than RM11700. 16gig memory,ram_gb,16,None
+OPT125M_few_shot,heldout_synthetic,"Help me pick components for a software development PC. kad grafik Nvidia, not more than RM5,900.",budget,5900,10900
+OPT125M_few_shot,heldout_synthetic,"Help me pick components for a software development PC. kad grafik Nvidia, not more than RM5,900.",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Help me pick components for a software development PC. kad grafik Nvidia, not more than RM5,900.",gpu_brand,nvidia,any
+OPT125M_few_shot,heldout_synthetic,"Help me pick components for a software development PC. kad grafik Nvidia, not more than RM5,900.",storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk buat assignment. ram 8g, maksimum RM8,900",use_case,office,programming
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk buat assignment. ram 8g, maksimum RM8,900",budget,8900,10900
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk buat assignment. ram 8g, maksimum RM8,900",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk buat assignment. ram 8g, maksimum RM8,900",ram_gb,8,None
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk buat assignment. ram 8g, maksimum RM8,900",storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,"I want to build a PC for Premiere Pro and After Effects. not more than RM3,100; 2 TB NVMe, ram 8g",use_case,video_editing,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"I want to build a PC for Premiere Pro and After Effects. not more than RM3,100; 2 TB NVMe, ram 8g",budget,3100,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"I want to build a PC for Premiere Pro and After Effects. not more than RM3,100; 2 TB NVMe, ram 8g",currency,MYR,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"I want to build a PC for Premiere Pro and After Effects. not more than RM3,100; 2 TB NVMe, ram 8g",cpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"I want to build a PC for Premiere Pro and After Effects. not more than RM3,100; 2 TB NVMe, ram 8g",gpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"I want to build a PC for Premiere Pro and After Effects. not more than RM3,100; 2 TB NVMe, ram 8g",ram_gb,8,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"I want to build a PC for Premiere Pro and After Effects. not more than RM3,100; 2 TB NVMe, ram 8g",storage_gb,2000,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"I want to build a PC for Premiere Pro and After Effects. not more than RM3,100; 2 TB NVMe, ram 8g",extras,[],<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"I want to build a PC for Premiere Pro and After Effects. not more than RM3,100; 2 TB NVMe, ram 8g",compact,False,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for basic use leh. 2TB storage and 3700 ringgit la and 32gig memory thanks.",use_case,general,programming
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for basic use leh. 2TB storage and 3700 ringgit la and 32gig memory thanks.",budget,3700,10900
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for basic use leh. 2TB storage and 3700 ringgit la and 32gig memory thanks.",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for basic use leh. 2TB storage and 3700 ringgit la and 32gig memory thanks.",gpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for basic use leh. 2TB storage and 3700 ringgit la and 32gig memory thanks.",ram_gb,32,None
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for basic use leh. 2TB storage and 3700 ringgit la and 32gig memory thanks.",storage_gb,2000,1000
+OPT125M_few_shot,heldout_synthetic,Bro can recommend PC for program Python or not? guna Intel; budget around RM9900 la and ram 64g and 2 TB NVMe.,cpu_brand,intel,amd
+OPT125M_few_shot,heldout_synthetic,Bro can recommend PC for program Python or not? guna Intel; budget around RM9900 la and ram 64g and 2 TB NVMe.,ram_gb,64,None
+OPT125M_few_shot,heldout_synthetic,"Bro can recommend PC for Davinci Resolve or not? budget 12100 only, full AMD. 500GB SSD.",use_case,video_editing,programming
+OPT125M_few_shot,heldout_synthetic,"Bro can recommend PC for Davinci Resolve or not? budget 12100 only, full AMD. 500GB SSD.",gpu_brand,amd,any
+OPT125M_few_shot,heldout_synthetic,"Bro can recommend PC for Davinci Resolve or not? budget 12100 only, full AMD. 500GB SSD.",storage_gb,500,1000
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk basic use. bawah RM10,800; Intel Arc GPU.",use_case,general,office
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk basic use. bawah RM10,800; Intel Arc GPU.",budget,10800,10900
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk basic use. bawah RM10,800; Intel Arc GPU.",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk basic use. bawah RM10,800; Intel Arc GPU.",gpu_brand,intel,any
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk basic use. bawah RM10,800; Intel Arc GPU.",storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,Eh got any PC build for live stream TikTok ah? budget 5900 only and got display and keyboard or not thanks.,use_case,streaming,video_editing
+OPT125M_few_shot,heldout_synthetic,Eh got any PC build for live stream TikTok ah? budget 5900 only and got display and keyboard or not thanks.,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,Eh got any PC build for live stream TikTok ah? budget 5900 only and got display and keyboard or not thanks.,extras,"['keyboard', 'monitor']",[]
+OPT125M_few_shot,heldout_synthetic,Bro can recommend PC for stream Twitch or not? 1TB SSD; mouse sekali; budget RM4800 only.,use_case,streaming,programming
+OPT125M_few_shot,heldout_synthetic,Bro can recommend PC for stream Twitch or not? 1TB SSD; mouse sekali; budget RM4800 only.,budget,4800,9000
+OPT125M_few_shot,heldout_synthetic,Bro can recommend PC for stream Twitch or not? 1TB SSD; mouse sekali; budget RM4800 only.,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,Bro can recommend PC for stream Twitch or not? 1TB SSD; mouse sekali; budget RM4800 only.,extras,['mouse'],[]
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for Excel and Word leh. Intel + RTX. 16GB RAM; budget 9,800 only",cpu_brand,intel,amd
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for Excel and Word leh. Intel + RTX. 16GB RAM; budget 9,800 only",gpu_brand,nvidia,any
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for Excel and Word leh. Intel + RTX. 16GB RAM; budget 9,800 only",ram_gb,16,None
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for guna rumah leh. NVIDIA graphics and budget around RM9400 la and RAM 16GB!",use_case,general,office
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for guna rumah leh. NVIDIA graphics and budget around RM9400 la and RAM 16GB!",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for guna rumah leh. NVIDIA graphics and budget around RM9400 la and RAM 16GB!",gpu_brand,nvidia,amd
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for guna rumah leh. NVIDIA graphics and budget around RM9400 la and RAM 16GB!",ram_gb,16,None
+OPT125M_few_shot,heldout_synthetic,Boleh cadangkan PC untuk live stream TikTok? dalam RM4200!,use_case,streaming,video_editing
+OPT125M_few_shot,heldout_synthetic,Boleh cadangkan PC untuk live stream TikTok? dalam RM4200!,budget,4200,10900
+OPT125M_few_shot,heldout_synthetic,Boleh cadangkan PC untuk live stream TikTok? dalam RM4200!,storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,"Boss, I want build PC for main game FPS lah. budget around RM9k la thanks.",use_case,gaming,programming
+OPT125M_few_shot,heldout_synthetic,"Boss, I want build PC for main game FPS lah. budget around RM9k la thanks.",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,Looking to put together a desktop for spreadsheets and emails. not more than RM8k,use_case,office,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,Looking to put together a desktop for spreadsheets and emails. not more than RM8k,budget,8000,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,Looking to put together a desktop for spreadsheets and emails. not more than RM8k,currency,MYR,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,Looking to put together a desktop for spreadsheets and emails. not more than RM8k,cpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,Looking to put together a desktop for spreadsheets and emails. not more than RM8k,gpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,Looking to put together a desktop for spreadsheets and emails. not more than RM8k,ram_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,Looking to put together a desktop for spreadsheets and emails. not more than RM8k,storage_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,Looking to put together a desktop for spreadsheets and emails. not more than RM8k,extras,[],<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,Looking to put together a desktop for spreadsheets and emails. not more than RM8k,compact,False,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Boleh cadangkan PC untuk render video? maksimum RM9,500.",use_case,video_editing,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Boleh cadangkan PC untuk render video? maksimum RM9,500.",budget,9500,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Boleh cadangkan PC untuk render video? maksimum RM9,500.",currency,MYR,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Boleh cadangkan PC untuk render video? maksimum RM9,500.",cpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Boleh cadangkan PC untuk render video? maksimum RM9,500.",gpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Boleh cadangkan PC untuk render video? maksimum RM9,500.",ram_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Boleh cadangkan PC untuk render video? maksimum RM9,500.",storage_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Boleh cadangkan PC untuk render video? maksimum RM9,500.",extras,[],<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Boleh cadangkan PC untuk render video? maksimum RM9,500.",compact,False,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for develop aplikasi. my budget is rm14,800, intel arc gpu. amd cpu",use_case,programming,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for develop aplikasi. my budget is rm14,800, intel arc gpu. amd cpu",budget,14800,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for develop aplikasi. my budget is rm14,800, intel arc gpu. amd cpu",currency,MYR,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for develop aplikasi. my budget is rm14,800, intel arc gpu. amd cpu",cpu_brand,amd,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for develop aplikasi. my budget is rm14,800, intel arc gpu. amd cpu",gpu_brand,intel,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for develop aplikasi. my budget is rm14,800, intel arc gpu. amd cpu",ram_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for develop aplikasi. my budget is rm14,800, intel arc gpu. amd cpu",storage_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for develop aplikasi. my budget is rm14,800, intel arc gpu. amd cpu",extras,[],<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for develop aplikasi. my budget is rm14,800, intel arc gpu. amd cpu",compact,False,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for live stream TikTok. 2 TB NVMe; My budget is RM2,400.",use_case,streaming,video_editing
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for live stream TikTok. 2 TB NVMe; My budget is RM2,400.",budget,2400,10900
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for live stream TikTok. 2 TB NVMe; My budget is RM2,400.",storage_gb,2000,1000
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for data science with pytorch. budget rm8,100, as small as possible",use_case,ai_ml,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for data science with pytorch. budget rm8,100, as small as possible",budget,8100,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for data science with pytorch. budget rm8,100, as small as possible",currency,MYR,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for data science with pytorch. budget rm8,100, as small as possible",cpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for data science with pytorch. budget rm8,100, as small as possible",gpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for data science with pytorch. budget rm8,100, as small as possible",ram_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for data science with pytorch. budget rm8,100, as small as possible",storage_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for data science with pytorch. budget rm8,100, as small as possible",extras,[],<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for data science with pytorch. budget rm8,100, as small as possible",compact,True,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,Tolong cadangkan komponen komputer untuk buat coding. dalam RM5700. NVIDIA graphics!,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,Tolong cadangkan komponen komputer untuk buat coding. dalam RM5700. NVIDIA graphics!,gpu_brand,nvidia,any
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for main game FPS leh. 64 GB of memory and budget around RM10,100 la.",use_case,gaming,office
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for main game FPS leh. 64 GB of memory and budget around RM10,100 la.",budget,10100,10900
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for main game FPS leh. 64 GB of memory and budget around RM10,100 la.",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for main game FPS leh. 64 GB of memory and budget around RM10,100 la.",ram_gb,64,None
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for main game FPS leh. 64 GB of memory and budget around RM10,100 la.",storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,Tolong cadangkan komponen komputer untuk kerja deep learning. lebih kurang RM5.5k and dengan keyboard and Intel + RTX; ram 32g thanks.,use_case,ai_ml,programming
+OPT125M_few_shot,heldout_synthetic,Tolong cadangkan komponen komputer untuk kerja deep learning. lebih kurang RM5.5k and dengan keyboard and Intel + RTX; ram 32g thanks.,budget,5500,10900
+OPT125M_few_shot,heldout_synthetic,Tolong cadangkan komponen komputer untuk kerja deep learning. lebih kurang RM5.5k and dengan keyboard and Intel + RTX; ram 32g thanks.,cpu_brand,intel,amd
+OPT125M_few_shot,heldout_synthetic,Tolong cadangkan komponen komputer untuk kerja deep learning. lebih kurang RM5.5k and dengan keyboard and Intel + RTX; ram 32g thanks.,gpu_brand,nvidia,amd
+OPT125M_few_shot,heldout_synthetic,Tolong cadangkan komponen komputer untuk kerja deep learning. lebih kurang RM5.5k and dengan keyboard and Intel + RTX; ram 32g thanks.,ram_gb,32,None
+OPT125M_few_shot,heldout_synthetic,Tolong cadangkan komponen komputer untuk kerja deep learning. lebih kurang RM5.5k and dengan keyboard and Intel + RTX; ram 32g thanks.,storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,Tolong cadangkan komponen komputer untuk kerja deep learning. lebih kurang RM5.5k and dengan keyboard and Intel + RTX; ram 32g thanks.,extras,['keyboard'],[]
+OPT125M_few_shot,heldout_synthetic,Tolong cadangkan komponen komputer untuk basic use. maksimum RM9k and Intel + RTX!,use_case,general,office
+OPT125M_few_shot,heldout_synthetic,Tolong cadangkan komponen komputer untuk basic use. maksimum RM9k and Intel + RTX!,budget,9000,10900
+OPT125M_few_shot,heldout_synthetic,Tolong cadangkan komponen komputer untuk basic use. maksimum RM9k and Intel + RTX!,cpu_brand,intel,amd
+OPT125M_few_shot,heldout_synthetic,Tolong cadangkan komponen komputer untuk basic use. maksimum RM9k and Intel + RTX!,gpu_brand,nvidia,any
+OPT125M_few_shot,heldout_synthetic,Tolong cadangkan komponen komputer untuk basic use. maksimum RM9k and Intel + RTX!,storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,Saya perlukan komputer baru untuk render video. maksimum RM12.5k!,use_case,video_editing,office
+OPT125M_few_shot,heldout_synthetic,Saya perlukan komputer baru untuk render video. maksimum RM12.5k!,budget,12500,10900
+OPT125M_few_shot,heldout_synthetic,Saya perlukan komputer baru untuk render video. maksimum RM12.5k!,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,Nak rakit PC untuk edit video. bajet RM10400,use_case,video_editing,office
+OPT125M_few_shot,heldout_synthetic,Nak rakit PC untuk edit video. bajet RM10400,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk office work. lebih kurang RM11,500 thanks.",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for Excel and Word leh. budget around RM1,500 la",budget,1500,10900
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for Excel and Word leh. budget around RM1,500 la",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for Excel and Word leh. budget around RM1,500 la",storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for basic use leh. budget RM5,300 only.",use_case,general,office
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for basic use leh. budget RM5,300 only.",budget,5300,10900
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for basic use leh. budget RM5,300 only.",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for basic use leh. budget RM5,300 only.",storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk playing Cyberpunk and Elden Ring. RAM 64GB and Ryzen only; RTX card and maksimum RM2,700",budget,2700,10900
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk playing Cyberpunk and Elden Ring. RAM 64GB and Ryzen only; RTX card and maksimum RM2,700",gpu_brand,nvidia,amd
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk playing Cyberpunk and Elden Ring. RAM 64GB and Ryzen only; RTX card and maksimum RM2,700",ram_gb,64,None
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk playing Cyberpunk and Elden Ring. RAM 64GB and Ryzen only; RTX card and maksimum RM2,700",storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for live stream TikTok leh. 2 TB NVMe and 8,900 ringgit la; AMD graphics card thanks.",use_case,streaming,gaming
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for live stream TikTok leh. 2 TB NVMe and 8,900 ringgit la; AMD graphics card thanks.",budget,8900,10900
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for live stream TikTok leh. 2 TB NVMe and 8,900 ringgit la; AMD graphics card thanks.",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for live stream TikTok leh. 2 TB NVMe and 8,900 ringgit la; AMD graphics card thanks.",storage_gb,2000,1000
+OPT125M_few_shot,heldout_synthetic,"wah need new pc for software development la. budget around rm13k la, intel arc gpu. intel chip please. 2tb ssd.",cpu_brand,intel,amd
+OPT125M_few_shot,heldout_synthetic,"wah need new pc for software development la. budget around rm13k la, intel arc gpu. intel chip please. 2tb ssd.",gpu_brand,intel,any
+OPT125M_few_shot,heldout_synthetic,"wah need new pc for software development la. budget around rm13k la, intel arc gpu. intel chip please. 2tb ssd.",storage_gb,2000,None
+OPT125M_few_shot,heldout_synthetic,Looking to put together a desktop for play games one. SSD 2000GB and not more than RM4200 thanks.,use_case,gaming,programming
+OPT125M_few_shot,heldout_synthetic,Looking to put together a desktop for play games one. SSD 2000GB and not more than RM4200 thanks.,budget,4200,10900
+OPT125M_few_shot,heldout_synthetic,Looking to put together a desktop for play games one. SSD 2000GB and not more than RM4200 thanks.,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,Looking to put together a desktop for play games one. SSD 2000GB and not more than RM4200 thanks.,storage_gb,2000,1000
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for run LLM leh. 2 TB NVMe and RM5,300 can ah.",use_case,ai_ml,office
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for run LLM leh. 2 TB NVMe and RM5,300 can ah.",budget,5300,10900
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for run LLM leh. 2 TB NVMe and RM5,300 can ah.",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,saya perlukan komputer baru untuk davinci resolve. small form factor. bajet rm5500 and 64gig memory!,use_case,video_editing,office
+OPT125M_few_shot,heldout_synthetic,saya perlukan komputer baru untuk davinci resolve. small form factor. bajet rm5500 and 64gig memory!,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,saya perlukan komputer baru untuk davinci resolve. small form factor. bajet rm5500 and 64gig memory!,ram_gb,64,None
+OPT125M_few_shot,heldout_synthetic,saya perlukan komputer baru untuk davinci resolve. small form factor. bajet rm5500 and 64gig memory!,compact,True,False
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for stream Twitch leh. Arc graphics and RM10400 can ah, storage 500GB!",use_case,streaming,programming
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for stream Twitch leh. Arc graphics and RM10400 can ah, storage 500GB!",budget,10400,10900
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for stream Twitch leh. Arc graphics and RM10400 can ah, storage 500GB!",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for stream Twitch leh. Arc graphics and RM10400 can ah, storage 500GB!",gpu_brand,intel,any
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for stream Twitch leh. Arc graphics and RM10400 can ah, storage 500GB!",storage_gb,500,1000
+OPT125M_few_shot,heldout_synthetic,"Need a computer for train neural network. Intel + RTX, 16GB RAM, My budget is RM13,100!",use_case,ai_ml,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Need a computer for train neural network. Intel + RTX, 16GB RAM, My budget is RM13,100!",budget,13100,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Need a computer for train neural network. Intel + RTX, 16GB RAM, My budget is RM13,100!",currency,MYR,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Need a computer for train neural network. Intel + RTX, 16GB RAM, My budget is RM13,100!",cpu_brand,intel,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Need a computer for train neural network. Intel + RTX, 16GB RAM, My budget is RM13,100!",gpu_brand,nvidia,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Need a computer for train neural network. Intel + RTX, 16GB RAM, My budget is RM13,100!",ram_gb,16,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Need a computer for train neural network. Intel + RTX, 16GB RAM, My budget is RM13,100!",storage_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Need a computer for train neural network. Intel + RTX, 16GB RAM, My budget is RM13,100!",extras,[],<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Need a computer for train neural network. Intel + RTX, 16GB RAM, My budget is RM13,100!",compact,False,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for guna rumah leh. budget 7,100 only!",use_case,general,office
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for guna rumah leh. budget 7,100 only!",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for guna rumah leh. budget 7,100 only!",storage_gb,None,7100
+OPT125M_few_shot,heldout_synthetic,"Saya nak build PC untuk game streaming. dengan keyboard and maksimum RM2,000",use_case,streaming,programming
+OPT125M_few_shot,heldout_synthetic,"Saya nak build PC untuk game streaming. dengan keyboard and maksimum RM2,000",budget,2000,10900
+OPT125M_few_shot,heldout_synthetic,"Saya nak build PC untuk game streaming. dengan keyboard and maksimum RM2,000",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Saya nak build PC untuk game streaming. dengan keyboard and maksimum RM2,000",storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,"Saya nak build PC untuk game streaming. dengan keyboard and maksimum RM2,000",extras,['keyboard'],[]
+OPT125M_few_shot,heldout_synthetic,Wah need new PC for game Dota la. RM11500 can ah. storage 1TB.,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,Wah need new PC for game Dota la. RM11500 can ah. storage 1TB.,storage_gb,1000,None
+OPT125M_few_shot,heldout_synthetic,"Boleh cadangkan PC untuk basic use? nak monitor and keyboard sekali, maksimum RM9600 and as small as possible thanks.",use_case,general,office
+OPT125M_few_shot,heldout_synthetic,"Boleh cadangkan PC untuk basic use? nak monitor and keyboard sekali, maksimum RM9600 and as small as possible thanks.",budget,9600,10900
+OPT125M_few_shot,heldout_synthetic,"Boleh cadangkan PC untuk basic use? nak monitor and keyboard sekali, maksimum RM9600 and as small as possible thanks.",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Boleh cadangkan PC untuk basic use? nak monitor and keyboard sekali, maksimum RM9600 and as small as possible thanks.",storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,"Boleh cadangkan PC untuk basic use? nak monitor and keyboard sekali, maksimum RM9600 and as small as possible thanks.",extras,"['keyboard', 'monitor']",[]
+OPT125M_few_shot,heldout_synthetic,"Boleh cadangkan PC untuk basic use? nak monitor and keyboard sekali, maksimum RM9600 and as small as possible thanks.",compact,True,False
+OPT125M_few_shot,heldout_synthetic,Need a computer for basic use. 32 GB of memory and not more than RM4.5k,use_case,general,programming
+OPT125M_few_shot,heldout_synthetic,Need a computer for basic use. 32 GB of memory and not more than RM4.5k,budget,4500,10900
+OPT125M_few_shot,heldout_synthetic,Need a computer for basic use. 32 GB of memory and not more than RM4.5k,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,Need a computer for basic use. 32 GB of memory and not more than RM4.5k,ram_gb,32,None
+OPT125M_few_shot,heldout_synthetic,Need a computer for basic use. 32 GB of memory and not more than RM4.5k,storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,"Saya nak build PC untuk guna rumah. 500GB SSD, Intel Arc GPU, as small as possible, maksimum RM4,700 thanks.",use_case,general,programming
+OPT125M_few_shot,heldout_synthetic,"Saya nak build PC untuk guna rumah. 500GB SSD, Intel Arc GPU, as small as possible, maksimum RM4,700 thanks.",budget,4700,10900
+OPT125M_few_shot,heldout_synthetic,"Saya nak build PC untuk guna rumah. 500GB SSD, Intel Arc GPU, as small as possible, maksimum RM4,700 thanks.",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Saya nak build PC untuk guna rumah. 500GB SSD, Intel Arc GPU, as small as possible, maksimum RM4,700 thanks.",gpu_brand,intel,any
+OPT125M_few_shot,heldout_synthetic,"Saya nak build PC untuk guna rumah. 500GB SSD, Intel Arc GPU, as small as possible, maksimum RM4,700 thanks.",storage_gb,500,1000
+OPT125M_few_shot,heldout_synthetic,"Saya nak build PC untuk guna rumah. 500GB SSD, Intel Arc GPU, as small as possible, maksimum RM4,700 thanks.",compact,True,False
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for browsing and watching Netflix. around 1,900 dollars thanks.",use_case,general,office
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for browsing and watching Netflix. around 1,900 dollars thanks.",budget,1900,10900
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for browsing and watching Netflix. around 1,900 dollars thanks.",currency,USD,MYR
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for browsing and watching Netflix. around 1,900 dollars thanks.",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for browsing and watching Netflix. around 1,900 dollars thanks.",storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for kerja Excel. 1 TB NVMe and My budget is RM7,700 and 16gig memory",use_case,office,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for kerja Excel. 1 TB NVMe and My budget is RM7,700 and 16gig memory",budget,7700,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for kerja Excel. 1 TB NVMe and My budget is RM7,700 and 16gig memory",currency,MYR,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for kerja Excel. 1 TB NVMe and My budget is RM7,700 and 16gig memory",cpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for kerja Excel. 1 TB NVMe and My budget is RM7,700 and 16gig memory",gpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for kerja Excel. 1 TB NVMe and My budget is RM7,700 and 16gig memory",ram_gb,16,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for kerja Excel. 1 TB NVMe and My budget is RM7,700 and 16gig memory",storage_gb,1000,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for kerja Excel. 1 TB NVMe and My budget is RM7,700 and 16gig memory",extras,[],<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for kerja Excel. 1 TB NVMe and My budget is RM7,700 and 16gig memory",compact,False,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,Looking to put together a desktop for playing Cyberpunk and Elden Ring. under RM3800,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for guna rumah. amd everything, not more than rm9600",use_case,general,office
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for guna rumah. amd everything, not more than rm9600",gpu_brand,amd,any
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for belajar machine learning leh. around 1,400 dollars, SSD 2000GB and as small as possible.",use_case,ai_ml,programming
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for belajar machine learning leh. around 1,400 dollars, SSD 2000GB and as small as possible.",budget,1400,10900
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for belajar machine learning leh. around 1,400 dollars, SSD 2000GB and as small as possible.",currency,USD,MYR
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for belajar machine learning leh. around 1,400 dollars, SSD 2000GB and as small as possible.",storage_gb,2000,1000
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for belajar machine learning leh. around 1,400 dollars, SSD 2000GB and as small as possible.",compact,True,False
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk streaming on YouTube. bawah RM6,000 thanks.",use_case,streaming,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk streaming on YouTube. bawah RM6,000 thanks.",budget,6000,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk streaming on YouTube. bawah RM6,000 thanks.",currency,MYR,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk streaming on YouTube. bawah RM6,000 thanks.",cpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk streaming on YouTube. bawah RM6,000 thanks.",gpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk streaming on YouTube. bawah RM6,000 thanks.",ram_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk streaming on YouTube. bawah RM6,000 thanks.",storage_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk streaming on YouTube. bawah RM6,000 thanks.",extras,[],<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk streaming on YouTube. bawah RM6,000 thanks.",compact,False,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Wah need new PC for stream Twitch la. 5,900 ringgit la and 500GB SSD",use_case,streaming,programming
+OPT125M_few_shot,heldout_synthetic,"Wah need new PC for stream Twitch la. 5,900 ringgit la and 500GB SSD",budget,5900,10900
+OPT125M_few_shot,heldout_synthetic,"Wah need new PC for stream Twitch la. 5,900 ringgit la and 500GB SSD",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Wah need new PC for stream Twitch la. 5,900 ringgit la and 500GB SSD",storage_gb,500,1000
+OPT125M_few_shot,heldout_synthetic,"Need a computer for program Python. Arc graphics, my budget is $1100",budget,1100,10900
+OPT125M_few_shot,heldout_synthetic,"Need a computer for program Python. Arc graphics, my budget is $1100",currency,USD,MYR
+OPT125M_few_shot,heldout_synthetic,"Need a computer for program Python. Arc graphics, my budget is $1100",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Need a computer for program Python. Arc graphics, my budget is $1100",gpu_brand,intel,any
+OPT125M_few_shot,heldout_synthetic,"Need a computer for program Python. Arc graphics, my budget is $1100",storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk render video. 500GB SSD, dengan keyboard and mouse, lebih kurang RM2400 and 8gig memory",use_case,video_editing,programming
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk render video. 500GB SSD, dengan keyboard and mouse, lebih kurang RM2400 and 8gig memory",budget,2400,10900
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk render video. 500GB SSD, dengan keyboard and mouse, lebih kurang RM2400 and 8gig memory",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk render video. 500GB SSD, dengan keyboard and mouse, lebih kurang RM2400 and 8gig memory",ram_gb,8,None
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk render video. 500GB SSD, dengan keyboard and mouse, lebih kurang RM2400 and 8gig memory",storage_gb,500,2000
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk render video. 500GB SSD, dengan keyboard and mouse, lebih kurang RM2400 and 8gig memory",extras,"['keyboard', 'mouse']",[]
+OPT125M_few_shot,heldout_synthetic,Nak rakit PC untuk basic use. around 500 dollars,use_case,general,office
+OPT125M_few_shot,heldout_synthetic,Nak rakit PC untuk basic use. around 500 dollars,budget,500,10900
+OPT125M_few_shot,heldout_synthetic,Nak rakit PC untuk basic use. around 500 dollars,currency,USD,MYR
+OPT125M_few_shot,heldout_synthetic,Nak rakit PC untuk basic use. around 500 dollars,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,Nak rakit PC untuk basic use. around 500 dollars,storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,"Wah need new PC for Premiere Pro and After Effects la. budget around RM13,300 la, NVIDIA graphics and Intel Core processor; mouse also can.",use_case,video_editing,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Wah need new PC for Premiere Pro and After Effects la. budget around RM13,300 la, NVIDIA graphics and Intel Core processor; mouse also can.",budget,13300,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Wah need new PC for Premiere Pro and After Effects la. budget around RM13,300 la, NVIDIA graphics and Intel Core processor; mouse also can.",currency,MYR,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Wah need new PC for Premiere Pro and After Effects la. budget around RM13,300 la, NVIDIA graphics and Intel Core processor; mouse also can.",cpu_brand,intel,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Wah need new PC for Premiere Pro and After Effects la. budget around RM13,300 la, NVIDIA graphics and Intel Core processor; mouse also can.",gpu_brand,nvidia,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Wah need new PC for Premiere Pro and After Effects la. budget around RM13,300 la, NVIDIA graphics and Intel Core processor; mouse also can.",ram_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Wah need new PC for Premiere Pro and After Effects la. budget around RM13,300 la, NVIDIA graphics and Intel Core processor; mouse also can.",storage_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Wah need new PC for Premiere Pro and After Effects la. budget around RM13,300 la, NVIDIA graphics and Intel Core processor; mouse also can.",extras,['mouse'],<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Wah need new PC for Premiere Pro and After Effects la. budget around RM13,300 la, NVIDIA graphics and Intel Core processor; mouse also can.",compact,False,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for coding lah. not more than rm11,500; arc graphics.",use_case,programming,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for coding lah. not more than rm11,500; arc graphics.",budget,11500,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for coding lah. not more than rm11,500; arc graphics.",currency,MYR,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for coding lah. not more than rm11,500; arc graphics.",cpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for coding lah. not more than rm11,500; arc graphics.",gpu_brand,intel,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for coding lah. not more than rm11,500; arc graphics.",ram_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for coding lah. not more than rm11,500; arc graphics.",storage_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for coding lah. not more than rm11,500; arc graphics.",extras,[],<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"looking to put together a desktop for coding lah. not more than rm11,500; arc graphics.",compact,False,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for program Python leh. AMD GPU; budget around RM2600 la!",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for program Python leh. AMD GPU; budget around RM2600 la!",gpu_brand,amd,any
+OPT125M_few_shot,heldout_synthetic,"Tolong cadangkan komponen komputer untuk streaming. 2TB storage, as small as possible, maksimum RM5800; 64gig memory",use_case,streaming,programming
+OPT125M_few_shot,heldout_synthetic,"Tolong cadangkan komponen komputer untuk streaming. 2TB storage, as small as possible, maksimum RM5800; 64gig memory",budget,5800,10900
+OPT125M_few_shot,heldout_synthetic,"Tolong cadangkan komponen komputer untuk streaming. 2TB storage, as small as possible, maksimum RM5800; 64gig memory",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Tolong cadangkan komponen komputer untuk streaming. 2TB storage, as small as possible, maksimum RM5800; 64gig memory",ram_gb,64,None
+OPT125M_few_shot,heldout_synthetic,"Tolong cadangkan komponen komputer untuk streaming. 2TB storage, as small as possible, maksimum RM5800; 64gig memory",compact,True,False
+OPT125M_few_shot,heldout_synthetic,"Boss, I want build PC for kerja Excel lah. budget around RM5,400 la; 1 TB NVMe thanks.",budget,5400,10900
+OPT125M_few_shot,heldout_synthetic,"Boss, I want build PC for kerja Excel lah. budget around RM5,400 la; 1 TB NVMe thanks.",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Can you recommend PC parts for kerja Excel? under RM8,900; also need display",use_case,office,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Can you recommend PC parts for kerja Excel? under RM8,900; also need display",budget,8900,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Can you recommend PC parts for kerja Excel? under RM8,900; also need display",currency,MYR,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Can you recommend PC parts for kerja Excel? under RM8,900; also need display",cpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Can you recommend PC parts for kerja Excel? under RM8,900; also need display",gpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Can you recommend PC parts for kerja Excel? under RM8,900; also need display",ram_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Can you recommend PC parts for kerja Excel? under RM8,900; also need display",storage_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Can you recommend PC parts for kerja Excel? under RM8,900; also need display",extras,['monitor'],<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Can you recommend PC parts for kerja Excel? under RM8,900; also need display",compact,False,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,I want to build a PC for coding. not more than RM8400!,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for playing Cyberpunk and Elden Ring. not more than RM14,300 and guna AMD, 32 GB of memory, Nvidia GPU thanks.",use_case,gaming,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for playing Cyberpunk and Elden Ring. not more than RM14,300 and guna AMD, 32 GB of memory, Nvidia GPU thanks.",budget,14300,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for playing Cyberpunk and Elden Ring. not more than RM14,300 and guna AMD, 32 GB of memory, Nvidia GPU thanks.",currency,MYR,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for playing Cyberpunk and Elden Ring. not more than RM14,300 and guna AMD, 32 GB of memory, Nvidia GPU thanks.",cpu_brand,amd,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for playing Cyberpunk and Elden Ring. not more than RM14,300 and guna AMD, 32 GB of memory, Nvidia GPU thanks.",gpu_brand,nvidia,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for playing Cyberpunk and Elden Ring. not more than RM14,300 and guna AMD, 32 GB of memory, Nvidia GPU thanks.",ram_gb,32,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for playing Cyberpunk and Elden Ring. not more than RM14,300 and guna AMD, 32 GB of memory, Nvidia GPU thanks.",storage_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for playing Cyberpunk and Elden Ring. not more than RM14,300 and guna AMD, 32 GB of memory, Nvidia GPU thanks.",extras,[],<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for playing Cyberpunk and Elden Ring. not more than RM14,300 and guna AMD, 32 GB of memory, Nvidia GPU thanks.",compact,False,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Boss, I want build PC for live stream TikTok lah. under $3k; RAM 8GB.",use_case,streaming,video_editing
+OPT125M_few_shot,heldout_synthetic,"Boss, I want build PC for live stream TikTok lah. under $3k; RAM 8GB.",budget,3000,3200
+OPT125M_few_shot,heldout_synthetic,"Boss, I want build PC for live stream TikTok lah. under $3k; RAM 8GB.",currency,USD,MYR
+OPT125M_few_shot,heldout_synthetic,"Boss, I want build PC for live stream TikTok lah. under $3k; RAM 8GB.",ram_gb,8,None
+OPT125M_few_shot,heldout_synthetic,"Boss, I want build PC for live stream TikTok lah. under $3k; RAM 8GB.",storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,"Need a computer for game Dota. Intel Arc GPU. not more than RM8800, as small as possible.",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Need a computer for game Dota. Intel Arc GPU. not more than RM8800, as small as possible.",gpu_brand,intel,any
+OPT125M_few_shot,heldout_synthetic,"Need a computer for game Dota. Intel Arc GPU. not more than RM8800, as small as possible.",compact,True,False
+OPT125M_few_shot,heldout_synthetic,"Bro can recommend PC for spreadsheets and emails or not? as small as possible and budget around RM7,300 la. 2 TB NVMe and got display and papan kekunci or not!",budget,7300,10900
+OPT125M_few_shot,heldout_synthetic,"Bro can recommend PC for spreadsheets and emails or not? as small as possible and budget around RM7,300 la. 2 TB NVMe and got display and papan kekunci or not!",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Bro can recommend PC for spreadsheets and emails or not? as small as possible and budget around RM7,300 la. 2 TB NVMe and got display and papan kekunci or not!",storage_gb,2000,1000
+OPT125M_few_shot,heldout_synthetic,"Bro can recommend PC for spreadsheets and emails or not? as small as possible and budget around RM7,300 la. 2 TB NVMe and got display and papan kekunci or not!",extras,"['keyboard', 'monitor']",[]
+OPT125M_few_shot,heldout_synthetic,"Bro can recommend PC for spreadsheets and emails or not? as small as possible and budget around RM7,300 la. 2 TB NVMe and got display and papan kekunci or not!",compact,True,False
+OPT125M_few_shot,heldout_synthetic,"nak rakit pc untuk game online. around 1,600 dollars. 32gig memory",use_case,gaming,office
+OPT125M_few_shot,heldout_synthetic,"nak rakit pc untuk game online. around 1,600 dollars. 32gig memory",budget,1600,10900
+OPT125M_few_shot,heldout_synthetic,"nak rakit pc untuk game online. around 1,600 dollars. 32gig memory",currency,USD,MYR
+OPT125M_few_shot,heldout_synthetic,"nak rakit pc untuk game online. around 1,600 dollars. 32gig memory",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"nak rakit pc untuk game online. around 1,600 dollars. 32gig memory",ram_gb,32,None
+OPT125M_few_shot,heldout_synthetic,"nak rakit pc untuk game online. around 1,600 dollars. 32gig memory",storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,wah need new pc for playing valorant and cs2 la. lebih kurang rm13 ribu!,budget,13000,1300
+OPT125M_few_shot,heldout_synthetic,"Nak rakit PC untuk light everyday work. 32gig memory, under $3400 thanks.",use_case,general,office
+OPT125M_few_shot,heldout_synthetic,"Nak rakit PC untuk light everyday work. 32gig memory, under $3400 thanks.",budget,3400,10900
+OPT125M_few_shot,heldout_synthetic,"Nak rakit PC untuk light everyday work. 32gig memory, under $3400 thanks.",currency,USD,MYR
+OPT125M_few_shot,heldout_synthetic,"Nak rakit PC untuk light everyday work. 32gig memory, under $3400 thanks.",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Nak rakit PC untuk light everyday work. 32gig memory, under $3400 thanks.",ram_gb,32,None
+OPT125M_few_shot,heldout_synthetic,"Nak rakit PC untuk light everyday work. 32gig memory, under $3400 thanks.",storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,"Tolong cadangkan komponen komputer untuk web development and Docker. maksimum RM8600; AMD everything, 1TB SSD thanks.",budget,8600,10900
+OPT125M_few_shot,heldout_synthetic,"Tolong cadangkan komponen komputer untuk web development and Docker. maksimum RM8600; AMD everything, 1TB SSD thanks.",gpu_brand,amd,any
+OPT125M_few_shot,heldout_synthetic,"Wah need new PC for develop aplikasi la. budget around RM4,500 la; Intel chip please, kad grafik Nvidia thanks.",budget,4500,10900
+OPT125M_few_shot,heldout_synthetic,"Wah need new PC for develop aplikasi la. budget around RM4,500 la; Intel chip please, kad grafik Nvidia thanks.",cpu_brand,intel,amd
+OPT125M_few_shot,heldout_synthetic,"Wah need new PC for develop aplikasi la. budget around RM4,500 la; Intel chip please, kad grafik Nvidia thanks.",gpu_brand,nvidia,any
+OPT125M_few_shot,heldout_synthetic,"Wah need new PC for develop aplikasi la. budget around RM4,500 la; Intel chip please, kad grafik Nvidia thanks.",storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for playing Cyberpunk and Elden Ring. 16gig memory. not more than RM13,100!",use_case,gaming,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for playing Cyberpunk and Elden Ring. 16gig memory. not more than RM13,100!",budget,13100,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for playing Cyberpunk and Elden Ring. 16gig memory. not more than RM13,100!",currency,MYR,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for playing Cyberpunk and Elden Ring. 16gig memory. not more than RM13,100!",cpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for playing Cyberpunk and Elden Ring. 16gig memory. not more than RM13,100!",gpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for playing Cyberpunk and Elden Ring. 16gig memory. not more than RM13,100!",ram_gb,16,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for playing Cyberpunk and Elden Ring. 16gig memory. not more than RM13,100!",storage_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for playing Cyberpunk and Elden Ring. 16gig memory. not more than RM13,100!",extras,[],<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Looking to put together a desktop for playing Cyberpunk and Elden Ring. 16gig memory. not more than RM13,100!",compact,False,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,Help me pick components for a study one PC. 2TB SSD. Intel Arc GPU; include display and papan kekunci; not more than RM10100,use_case,office,gaming
+OPT125M_few_shot,heldout_synthetic,Help me pick components for a study one PC. 2TB SSD. Intel Arc GPU; include display and papan kekunci; not more than RM10100,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,Help me pick components for a study one PC. 2TB SSD. Intel Arc GPU; include display and papan kekunci; not more than RM10100,gpu_brand,intel,any
+OPT125M_few_shot,heldout_synthetic,Help me pick components for a study one PC. 2TB SSD. Intel Arc GPU; include display and papan kekunci; not more than RM10100,storage_gb,2000,1000
+OPT125M_few_shot,heldout_synthetic,Help me pick components for a study one PC. 2TB SSD. Intel Arc GPU; include display and papan kekunci; not more than RM10100,extras,"['keyboard', 'monitor']",[]
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk guna harian. 64gig memory, maksimum RM6,500 and SSD 500GB. AMD GPU",use_case,general,programming
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk guna harian. 64gig memory, maksimum RM6,500 and SSD 500GB. AMD GPU",budget,6500,10900
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk guna harian. 64gig memory, maksimum RM6,500 and SSD 500GB. AMD GPU",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk guna harian. 64gig memory, maksimum RM6,500 and SSD 500GB. AMD GPU",gpu_brand,amd,any
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk guna harian. 64gig memory, maksimum RM6,500 and SSD 500GB. AMD GPU",ram_gb,64,None
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk guna harian. 64gig memory, maksimum RM6,500 and SSD 500GB. AMD GPU",storage_gb,500,2000
+OPT125M_few_shot,heldout_synthetic,"i want to build a pc for everyday tasks. rtx card and not more than rm10000, ssd 2000gb. 16gig memory; include monitor and keyboard.",use_case,general,office
+OPT125M_few_shot,heldout_synthetic,"i want to build a pc for everyday tasks. rtx card and not more than rm10000, ssd 2000gb. 16gig memory; include monitor and keyboard.",budget,10000,10900
+OPT125M_few_shot,heldout_synthetic,"i want to build a pc for everyday tasks. rtx card and not more than rm10000, ssd 2000gb. 16gig memory; include monitor and keyboard.",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"i want to build a pc for everyday tasks. rtx card and not more than rm10000, ssd 2000gb. 16gig memory; include monitor and keyboard.",gpu_brand,nvidia,amd
+OPT125M_few_shot,heldout_synthetic,"i want to build a pc for everyday tasks. rtx card and not more than rm10000, ssd 2000gb. 16gig memory; include monitor and keyboard.",ram_gb,16,None
+OPT125M_few_shot,heldout_synthetic,"i want to build a pc for everyday tasks. rtx card and not more than rm10000, ssd 2000gb. 16gig memory; include monitor and keyboard.",storage_gb,2000,1000
+OPT125M_few_shot,heldout_synthetic,"i want to build a pc for everyday tasks. rtx card and not more than rm10000, ssd 2000gb. 16gig memory; include monitor and keyboard.",extras,"['keyboard', 'monitor']",[]
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for kerja Excel leh. AMD graphics card. RM9,700 can ah!",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Hi ah, planning to build one PC for kerja Excel leh. AMD graphics card. RM9,700 can ah!",gpu_brand,amd,any
+OPT125M_few_shot,heldout_synthetic,"hi ah, planning to build one pc for premiere pro and after effects leh. rm2,300 can ah; 64gig memory and 1 tb nvme and guna intel!",use_case,video_editing,programming
+OPT125M_few_shot,heldout_synthetic,"hi ah, planning to build one pc for premiere pro and after effects leh. rm2,300 can ah; 64gig memory and 1 tb nvme and guna intel!",budget,2300,10900
+OPT125M_few_shot,heldout_synthetic,"hi ah, planning to build one pc for premiere pro and after effects leh. rm2,300 can ah; 64gig memory and 1 tb nvme and guna intel!",cpu_brand,intel,amd
+OPT125M_few_shot,heldout_synthetic,"hi ah, planning to build one pc for premiere pro and after effects leh. rm2,300 can ah; 64gig memory and 1 tb nvme and guna intel!",gpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"hi ah, planning to build one pc for premiere pro and after effects leh. rm2,300 can ah; 64gig memory and 1 tb nvme and guna intel!",ram_gb,64,None
+OPT125M_few_shot,heldout_synthetic,"hi ah, planning to build one pc for premiere pro and after effects leh. rm2,300 can ah; 64gig memory and 1 tb nvme and guna intel!",storage_gb,1000,2000
+OPT125M_few_shot,heldout_synthetic,Bro can recommend PC for kerja office or not? 1 TB NVMe. budget RM5700 only thanks.,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,Bro can recommend PC for kerja office or not? 1 TB NVMe. budget RM5700 only thanks.,storage_gb,1000,None
+OPT125M_few_shot,heldout_synthetic,Boleh cadangkan PC untuk live stream TikTok? nak monitor sekali; budget $2800.,use_case,streaming,office
+OPT125M_few_shot,heldout_synthetic,Boleh cadangkan PC untuk live stream TikTok? nak monitor sekali; budget $2800.,currency,USD,MYR
+OPT125M_few_shot,heldout_synthetic,Boleh cadangkan PC untuk live stream TikTok? nak monitor sekali; budget $2800.,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,Boleh cadangkan PC untuk live stream TikTok? nak monitor sekali; budget $2800.,extras,['monitor'],[]
+OPT125M_few_shot,heldout_synthetic,"boleh cadangkan pc untuk premiere pro and after effects? as small as possible; maksimum rm12,900. 64gig memory thanks.",use_case,video_editing,office
+OPT125M_few_shot,heldout_synthetic,"boleh cadangkan pc untuk premiere pro and after effects? as small as possible; maksimum rm12,900. 64gig memory thanks.",budget,12900,10900
+OPT125M_few_shot,heldout_synthetic,"boleh cadangkan pc untuk premiere pro and after effects? as small as possible; maksimum rm12,900. 64gig memory thanks.",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"boleh cadangkan pc untuk premiere pro and after effects? as small as possible; maksimum rm12,900. 64gig memory thanks.",ram_gb,64,None
+OPT125M_few_shot,heldout_synthetic,"boleh cadangkan pc untuk premiere pro and after effects? as small as possible; maksimum rm12,900. 64gig memory thanks.",storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,"boleh cadangkan pc untuk premiere pro and after effects? as small as possible; maksimum rm12,900. 64gig memory thanks.",compact,True,False
+OPT125M_few_shot,heldout_synthetic,"boss, i want build pc for kerja deep learning lah. budget around rm5300 la thanks.",use_case,ai_ml,programming
+OPT125M_few_shot,heldout_synthetic,"boss, i want build pc for kerja deep learning lah. budget around rm5300 la thanks.",cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"eh got any pc build for ai model training ah? budget rm6,400 only, 500gb ssd thanks.",use_case,ai_ml,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"eh got any pc build for ai model training ah? budget rm6,400 only, 500gb ssd thanks.",budget,6400,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"eh got any pc build for ai model training ah? budget rm6,400 only, 500gb ssd thanks.",currency,MYR,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"eh got any pc build for ai model training ah? budget rm6,400 only, 500gb ssd thanks.",cpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"eh got any pc build for ai model training ah? budget rm6,400 only, 500gb ssd thanks.",gpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"eh got any pc build for ai model training ah? budget rm6,400 only, 500gb ssd thanks.",ram_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"eh got any pc build for ai model training ah? budget rm6,400 only, 500gb ssd thanks.",storage_gb,500,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"eh got any pc build for ai model training ah? budget rm6,400 only, 500gb ssd thanks.",extras,[],<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"eh got any pc build for ai model training ah? budget rm6,400 only, 500gb ssd thanks.",compact,False,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,Nak rakit PC untuk live stream TikTok. bawah RM12900 thanks.,use_case,streaming,video_editing
+OPT125M_few_shot,heldout_synthetic,Nak rakit PC untuk live stream TikTok. bawah RM12900 thanks.,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,bro can recommend pc for main game fps or not? budget around rm12200 la!,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk web development and Docker. Intel Arc GPU. 64GB RAM, Intel chip please; bawah RM7,400; SSD 500GB.",budget,7400,10900
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk web development and Docker. Intel Arc GPU. 64GB RAM, Intel chip please; bawah RM7,400; SSD 500GB.",cpu_brand,intel,any
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk web development and Docker. Intel Arc GPU. 64GB RAM, Intel chip please; bawah RM7,400; SSD 500GB.",gpu_brand,intel,any
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk web development and Docker. Intel Arc GPU. 64GB RAM, Intel chip please; bawah RM7,400; SSD 500GB.",ram_gb,64,None
+OPT125M_few_shot,heldout_synthetic,"Saya perlukan komputer baru untuk web development and Docker. Intel Arc GPU. 64GB RAM, Intel chip please; bawah RM7,400; SSD 500GB.",storage_gb,500,1000
+OPT125M_few_shot,heldout_synthetic,"Bro can recommend PC for basic use or not? budget around RM3,600 la, Intel Arc GPU thanks.",use_case,general,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Bro can recommend PC for basic use or not? budget around RM3,600 la, Intel Arc GPU thanks.",budget,3600,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Bro can recommend PC for basic use or not? budget around RM3,600 la, Intel Arc GPU thanks.",currency,MYR,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Bro can recommend PC for basic use or not? budget around RM3,600 la, Intel Arc GPU thanks.",cpu_brand,any,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Bro can recommend PC for basic use or not? budget around RM3,600 la, Intel Arc GPU thanks.",gpu_brand,intel,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Bro can recommend PC for basic use or not? budget around RM3,600 la, Intel Arc GPU thanks.",ram_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Bro can recommend PC for basic use or not? budget around RM3,600 la, Intel Arc GPU thanks.",storage_gb,None,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Bro can recommend PC for basic use or not? budget around RM3,600 la, Intel Arc GPU thanks.",extras,[],<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,"Bro can recommend PC for basic use or not? budget around RM3,600 la, Intel Arc GPU thanks.",compact,False,<invalid JSON>
+OPT125M_few_shot,heldout_synthetic,Saya perlukan komputer baru untuk video editing. around 2600 dollars thanks.,use_case,video_editing,programming
+OPT125M_few_shot,heldout_synthetic,Saya perlukan komputer baru untuk video editing. around 2600 dollars thanks.,budget,2600,10900
+OPT125M_few_shot,heldout_synthetic,Saya perlukan komputer baru untuk video editing. around 2600 dollars thanks.,currency,USD,MYR
+OPT125M_few_shot,heldout_synthetic,Saya perlukan komputer baru untuk video editing. around 2600 dollars thanks.,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,Saya perlukan komputer baru untuk video editing. around 2600 dollars thanks.,storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,I want to build a PC for buat coding. My budget is RM4k thanks.,budget,4000,10900
+OPT125M_few_shot,heldout_synthetic,I want to build a PC for buat coding. My budget is RM4k thanks.,cpu_brand,any,amd
+OPT125M_few_shot,heldout_synthetic,I want to build a PC for buat coding. My budget is RM4k thanks.,storage_gb,None,1000
+OPT125M_few_shot,heldout_synthetic,"Saya nak build PC untuk render video. under $1,900 thanks.",budget,1900,10900
+OPT125M_few_shot,heldout_synthetic,"Saya nak build PC untuk render video. under $1,900 thanks.",currency,USD,MYR
+OPT125M_few_shot,heldout_synthetic,"Saya nak build PC untuk render video. under $1,900 thanks.",storage_gb,None,1000
+OPT125M_few_shot,manual_ood,"my son wants a pc to play fortnite and minecraft, we can spend about rm3500",budget,3500,10900
+OPT125M_few_shot,manual_ood,"my son wants a pc to play fortnite and minecraft, we can spend about rm3500",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"my son wants a pc to play fortnite and minecraft, we can spend about rm3500",storage_gb,None,1000
+OPT125M_few_shot,manual_ood,"Looking for a workstation for Blender and Unreal Engine, 12k ringgit max, nvidia please",use_case,video_editing,programming
+OPT125M_few_shot,manual_ood,"Looking for a workstation for Blender and Unreal Engine, 12k ringgit max, nvidia please",budget,12000,10900
+OPT125M_few_shot,manual_ood,"Looking for a workstation for Blender and Unreal Engine, 12k ringgit max, nvidia please",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"Looking for a workstation for Blender and Unreal Engine, 12k ringgit max, nvidia please",gpu_brand,nvidia,any
+OPT125M_few_shot,manual_ood,"Looking for a workstation for Blender and Unreal Engine, 12k ringgit max, nvidia please",storage_gb,None,1000
+OPT125M_few_shot,manual_ood,"recommend me a build for my office staff, excel and chrome only, rm 2000",budget,2000,10900
+OPT125M_few_shot,manual_ood,"recommend me a build for my office staff, excel and chrome only, rm 2000",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"recommend me a build for my office staff, excel and chrome only, rm 2000",storage_gb,None,2000
+OPT125M_few_shot,manual_ood,"I'd like to train small neural nets at home, budget 1800 usd, prefer nvidia",use_case,ai_ml,programming
+OPT125M_few_shot,manual_ood,"I'd like to train small neural nets at home, budget 1800 usd, prefer nvidia",budget,1800,1000
+OPT125M_few_shot,manual_ood,"I'd like to train small neural nets at home, budget 1800 usd, prefer nvidia",currency,USD,MYR
+OPT125M_few_shot,manual_ood,"I'd like to train small neural nets at home, budget 1800 usd, prefer nvidia",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"I'd like to train small neural nets at home, budget 1800 usd, prefer nvidia",gpu_brand,nvidia,any
+OPT125M_few_shot,manual_ood,"I'd like to train small neural nets at home, budget 1800 usd, prefer nvidia",storage_gb,None,1000
+OPT125M_few_shot,manual_ood,"boss, rm5000 got any good gaming pc? intel cpu and 32gb ram",budget,5000,10900
+OPT125M_few_shot,manual_ood,"boss, rm5000 got any good gaming pc? intel cpu and 32gb ram",cpu_brand,intel,amd
+OPT125M_few_shot,manual_ood,"boss, rm5000 got any good gaming pc? intel cpu and 32gb ram",ram_gb,32,None
+OPT125M_few_shot,manual_ood,"boss, rm5000 got any good gaming pc? intel cpu and 32gb ram",storage_gb,None,1000
+OPT125M_few_shot,manual_ood,"pc untuk edit video tiktok, bajet 4 ribu",use_case,video_editing,<invalid JSON>
+OPT125M_few_shot,manual_ood,"pc untuk edit video tiktok, bajet 4 ribu",budget,4000,<invalid JSON>
+OPT125M_few_shot,manual_ood,"pc untuk edit video tiktok, bajet 4 ribu",currency,MYR,<invalid JSON>
+OPT125M_few_shot,manual_ood,"pc untuk edit video tiktok, bajet 4 ribu",cpu_brand,any,<invalid JSON>
+OPT125M_few_shot,manual_ood,"pc untuk edit video tiktok, bajet 4 ribu",gpu_brand,any,<invalid JSON>
+OPT125M_few_shot,manual_ood,"pc untuk edit video tiktok, bajet 4 ribu",ram_gb,None,<invalid JSON>
+OPT125M_few_shot,manual_ood,"pc untuk edit video tiktok, bajet 4 ribu",storage_gb,None,<invalid JSON>
+OPT125M_few_shot,manual_ood,"pc untuk edit video tiktok, bajet 4 ribu",extras,[],<invalid JSON>
+OPT125M_few_shot,manual_ood,"pc untuk edit video tiktok, bajet 4 ribu",compact,False,<invalid JSON>
+OPT125M_few_shot,manual_ood,"nak buat live stream dan main game, budget rm 6,500, nak monitor sekali",use_case,streaming,<invalid JSON>
+OPT125M_few_shot,manual_ood,"nak buat live stream dan main game, budget rm 6,500, nak monitor sekali",budget,6500,<invalid JSON>
+OPT125M_few_shot,manual_ood,"nak buat live stream dan main game, budget rm 6,500, nak monitor sekali",currency,MYR,<invalid JSON>
+OPT125M_few_shot,manual_ood,"nak buat live stream dan main game, budget rm 6,500, nak monitor sekali",cpu_brand,any,<invalid JSON>
+OPT125M_few_shot,manual_ood,"nak buat live stream dan main game, budget rm 6,500, nak monitor sekali",gpu_brand,any,<invalid JSON>
+OPT125M_few_shot,manual_ood,"nak buat live stream dan main game, budget rm 6,500, nak monitor sekali",ram_gb,None,<invalid JSON>
+OPT125M_few_shot,manual_ood,"nak buat live stream dan main game, budget rm 6,500, nak monitor sekali",storage_gb,None,<invalid JSON>
+OPT125M_few_shot,manual_ood,"nak buat live stream dan main game, budget rm 6,500, nak monitor sekali",extras,['monitor'],<invalid JSON>
+OPT125M_few_shot,manual_ood,"nak buat live stream dan main game, budget rm 6,500, nak monitor sekali",compact,False,<invalid JSON>
+OPT125M_few_shot,manual_ood,"Can I get a decent PC for web dev around $1,200? AMD CPU please",use_case,programming,office
+OPT125M_few_shot,manual_ood,"Can I get a decent PC for web dev around $1,200? AMD CPU please",budget,1200,10900
+OPT125M_few_shot,manual_ood,"Can I get a decent PC for web dev around $1,200? AMD CPU please",currency,USD,MYR
+OPT125M_few_shot,manual_ood,"Can I get a decent PC for web dev around $1,200? AMD CPU please",storage_gb,None,1000
+OPT125M_few_shot,manual_ood,"budget RM 3k, just for browsing youtube and zoom meetings",use_case,general,<invalid JSON>
+OPT125M_few_shot,manual_ood,"budget RM 3k, just for browsing youtube and zoom meetings",budget,3000,<invalid JSON>
+OPT125M_few_shot,manual_ood,"budget RM 3k, just for browsing youtube and zoom meetings",currency,MYR,<invalid JSON>
+OPT125M_few_shot,manual_ood,"budget RM 3k, just for browsing youtube and zoom meetings",cpu_brand,any,<invalid JSON>
+OPT125M_few_shot,manual_ood,"budget RM 3k, just for browsing youtube and zoom meetings",gpu_brand,any,<invalid JSON>
+OPT125M_few_shot,manual_ood,"budget RM 3k, just for browsing youtube and zoom meetings",ram_gb,None,<invalid JSON>
+OPT125M_few_shot,manual_ood,"budget RM 3k, just for browsing youtube and zoom meetings",storage_gb,None,<invalid JSON>
+OPT125M_few_shot,manual_ood,"budget RM 3k, just for browsing youtube and zoom meetings",extras,[],<invalid JSON>
+OPT125M_few_shot,manual_ood,"budget RM 3k, just for browsing youtube and zoom meetings",compact,False,<invalid JSON>
+OPT125M_few_shot,manual_ood,"Need something small, mini itx, for gaming. rm4500.",budget,4500,10900
+OPT125M_few_shot,manual_ood,"Need something small, mini itx, for gaming. rm4500.",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"Need something small, mini itx, for gaming. rm4500.",storage_gb,None,1000
+OPT125M_few_shot,manual_ood,"Need something small, mini itx, for gaming. rm4500.",compact,True,False
+OPT125M_few_shot,manual_ood,"pls recommend pc 2tb ssd 64gb ram for data science, rm 14000",use_case,ai_ml,programming
+OPT125M_few_shot,manual_ood,"pls recommend pc 2tb ssd 64gb ram for data science, rm 14000",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"pls recommend pc 2tb ssd 64gb ram for data science, rm 14000",ram_gb,64,None
+OPT125M_few_shot,manual_ood,"pls recommend pc 2tb ssd 64gb ram for data science, rm 14000",storage_gb,2000,None
+OPT125M_few_shot,manual_ood,I have 8k to spend. want to edit 4k videos with keyboard and mouse included.,use_case,video_editing,office
+OPT125M_few_shot,manual_ood,I have 8k to spend. want to edit 4k videos with keyboard and mouse included.,budget,8000,10900
+OPT125M_few_shot,manual_ood,I have 8k to spend. want to edit 4k videos with keyboard and mouse included.,cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,I have 8k to spend. want to edit 4k videos with keyboard and mouse included.,storage_gb,None,1000
+OPT125M_few_shot,manual_ood,I have 8k to spend. want to edit 4k videos with keyboard and mouse included.,extras,"['keyboard', 'mouse']",[]
+OPT125M_few_shot,manual_ood,"sis nak PC untuk kerja akaun, tak payah mahal, rm1800",budget,1800,10900
+OPT125M_few_shot,manual_ood,"sis nak PC untuk kerja akaun, tak payah mahal, rm1800",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"sis nak PC untuk kerja akaun, tak payah mahal, rm1800",storage_gb,None,1000
+OPT125M_few_shot,manual_ood,"gaming pc rm 2.5k, amd gpu",budget,2500,10900
+OPT125M_few_shot,manual_ood,"gaming pc rm 2.5k, amd gpu",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"gaming pc rm 2.5k, amd gpu",gpu_brand,amd,any
+OPT125M_few_shot,manual_ood,"gaming pc rm 2.5k, amd gpu",storage_gb,None,1000
+OPT125M_few_shot,manual_ood,"Radeon only and ryzen, for playing Call of Duty, RM 6000",budget,6000,10900
+OPT125M_few_shot,manual_ood,"Radeon only and ryzen, for playing Call of Duty, RM 6000",gpu_brand,amd,any
+OPT125M_few_shot,manual_ood,"Radeon only and ryzen, for playing Call of Duty, RM 6000",storage_gb,None,1000
+OPT125M_few_shot,manual_ood,"Trying to spec a PC to run Llama locally, 3000 USD, 64GB of RAM",use_case,ai_ml,programming
+OPT125M_few_shot,manual_ood,"Trying to spec a PC to run Llama locally, 3000 USD, 64GB of RAM",budget,3000,10900
+OPT125M_few_shot,manual_ood,"Trying to spec a PC to run Llama locally, 3000 USD, 64GB of RAM",currency,USD,MYR
+OPT125M_few_shot,manual_ood,"Trying to spec a PC to run Llama locally, 3000 USD, 64GB of RAM",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"Trying to spec a PC to run Llama locally, 3000 USD, 64GB of RAM",ram_gb,64,None
+OPT125M_few_shot,manual_ood,"Trying to spec a PC to run Llama locally, 3000 USD, 64GB of RAM",storage_gb,None,1000
+OPT125M_few_shot,manual_ood,"student pc for assignments and Zoom classes, RM 2200",budget,2200,10900
+OPT125M_few_shot,manual_ood,"student pc for assignments and Zoom classes, RM 2200",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"wah my budget only 1.5k ah, can build gaming pc or not",use_case,gaming,office
+OPT125M_few_shot,manual_ood,"wah my budget only 1.5k ah, can build gaming pc or not",budget,1500,10900
+OPT125M_few_shot,manual_ood,"wah my budget only 1.5k ah, can build gaming pc or not",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"wah my budget only 1.5k ah, can build gaming pc or not",storage_gb,None,1000
+OPT125M_few_shot,manual_ood,"twitch streamer here, need a build, ten thousand ringgit, 1tb ssd",use_case,streaming,video_editing
+OPT125M_few_shot,manual_ood,"twitch streamer here, need a build, ten thousand ringgit, 1tb ssd",budget,10000,10900
+OPT125M_few_shot,manual_ood,"Recommend a PC for coding and docker containers, 16GB RAM enough, RM4000",budget,4000,10900
+OPT125M_few_shot,manual_ood,"Recommend a PC for coding and docker containers, 16GB RAM enough, RM4000",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"Recommend a PC for coding and docker containers, 16GB RAM enough, RM4000",ram_gb,16,None
+OPT125M_few_shot,manual_ood,"Recommend a PC for coding and docker containers, 16GB RAM enough, RM4000",storage_gb,None,2000
+OPT125M_few_shot,manual_ood,"build for editing youtube vids, budget about 5000 myr, nvidia gpu",use_case,video_editing,programming
+OPT125M_few_shot,manual_ood,"build for editing youtube vids, budget about 5000 myr, nvidia gpu",budget,5000,10900
+OPT125M_few_shot,manual_ood,"build for editing youtube vids, budget about 5000 myr, nvidia gpu",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"build for editing youtube vids, budget about 5000 myr, nvidia gpu",gpu_brand,nvidia,any
+OPT125M_few_shot,manual_ood,"build for editing youtube vids, budget about 5000 myr, nvidia gpu",storage_gb,None,1000
+OPT125M_few_shot,manual_ood,"cheap pc for my mom to watch netflix and facebook, below rm 1800",use_case,general,gaming
+OPT125M_few_shot,manual_ood,"cheap pc for my mom to watch netflix and facebook, below rm 1800",budget,1800,10900
+OPT125M_few_shot,manual_ood,"cheap pc for my mom to watch netflix and facebook, below rm 1800",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"cheap pc for my mom to watch netflix and facebook, below rm 1800",storage_gb,None,1000
+OPT125M_few_shot,manual_ood,"I want a high-end gaming rig, money is no object, about RM 20000",budget,20000,10900
+OPT125M_few_shot,manual_ood,"I want a high-end gaming rig, money is no object, about RM 20000",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"I want a high-end gaming rig, money is no object, about RM 20000",storage_gb,None,1000
+OPT125M_few_shot,manual_ood,"Budget: 4,500 ringgit. Use: coding. Intel CPU + RTX 4060",use_case,programming,<invalid JSON>
+OPT125M_few_shot,manual_ood,"Budget: 4,500 ringgit. Use: coding. Intel CPU + RTX 4060",budget,4500,<invalid JSON>
+OPT125M_few_shot,manual_ood,"Budget: 4,500 ringgit. Use: coding. Intel CPU + RTX 4060",currency,MYR,<invalid JSON>
+OPT125M_few_shot,manual_ood,"Budget: 4,500 ringgit. Use: coding. Intel CPU + RTX 4060",cpu_brand,intel,<invalid JSON>
+OPT125M_few_shot,manual_ood,"Budget: 4,500 ringgit. Use: coding. Intel CPU + RTX 4060",gpu_brand,nvidia,<invalid JSON>
+OPT125M_few_shot,manual_ood,"Budget: 4,500 ringgit. Use: coding. Intel CPU + RTX 4060",ram_gb,None,<invalid JSON>
+OPT125M_few_shot,manual_ood,"Budget: 4,500 ringgit. Use: coding. Intel CPU + RTX 4060",storage_gb,None,<invalid JSON>
+OPT125M_few_shot,manual_ood,"Budget: 4,500 ringgit. Use: coding. Intel CPU + RTX 4060",extras,[],<invalid JSON>
+OPT125M_few_shot,manual_ood,"Budget: 4,500 ringgit. Use: coding. Intel CPU + RTX 4060",compact,False,<invalid JSON>
+OPT125M_few_shot,manual_ood,"pc game sekitar rm4k, ram 16gb, ssd 1tb",use_case,gaming,office
+OPT125M_few_shot,manual_ood,"pc game sekitar rm4k, ram 16gb, ssd 1tb",budget,4000,10900
+OPT125M_few_shot,manual_ood,"pc game sekitar rm4k, ram 16gb, ssd 1tb",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"pc game sekitar rm4k, ram 16gb, ssd 1tb",ram_gb,16,None
+OPT125M_few_shot,manual_ood,"need pc for rendering in 3ds max and v-ray, budget USD 2200",currency,USD,MYR
+OPT125M_few_shot,manual_ood,"need pc for rendering in 3ds max and v-ray, budget USD 2200",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"need pc for rendering in 3ds max and v-ray, budget USD 2200",storage_gb,None,1000
+OPT125M_few_shot,manual_ood,"just a basic desktop for the shop counter, rm1600",budget,1600,10900
+OPT125M_few_shot,manual_ood,"just a basic desktop for the shop counter, rm1600",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"I stream on Twitch daily, 9000 MYR, with monitor keyboard and mouse",use_case,streaming,office
+OPT125M_few_shot,manual_ood,"I stream on Twitch daily, 9000 MYR, with monitor keyboard and mouse",budget,9000,10900
+OPT125M_few_shot,manual_ood,"I stream on Twitch daily, 9000 MYR, with monitor keyboard and mouse",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"I stream on Twitch daily, 9000 MYR, with monitor keyboard and mouse",storage_gb,None,1000
+OPT125M_few_shot,manual_ood,"I stream on Twitch daily, 9000 MYR, with monitor keyboard and mouse",extras,"['keyboard', 'monitor', 'mouse']",[]
+OPT125M_few_shot,manual_ood,"Intel Arc GPU build for esports, 3000 ringgit",budget,3000,10900
+OPT125M_few_shot,manual_ood,"Intel Arc GPU build for esports, 3000 ringgit",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"Intel Arc GPU build for esports, 3000 ringgit",gpu_brand,intel,any
+OPT125M_few_shot,manual_ood,"Intel Arc GPU build for esports, 3000 ringgit",storage_gb,None,1000
+OPT125M_few_shot,manual_ood,"Fine-tune LLMs at home, RM 15000, Nvidia only",use_case,ai_ml,office
+OPT125M_few_shot,manual_ood,"Fine-tune LLMs at home, RM 15000, Nvidia only",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"Fine-tune LLMs at home, RM 15000, Nvidia only",gpu_brand,nvidia,any
+OPT125M_few_shot,manual_ood,"Fine-tune LLMs at home, RM 15000, Nvidia only",storage_gb,None,1000
+OPT125M_few_shot,manual_ood,Can you suggest a quiet PC for general use? budget $900,use_case,general,office
+OPT125M_few_shot,manual_ood,Can you suggest a quiet PC for general use? budget $900,budget,900,10900
+OPT125M_few_shot,manual_ood,Can you suggest a quiet PC for general use? budget $900,currency,USD,MYR
+OPT125M_few_shot,manual_ood,Can you suggest a quiet PC for general use? budget $900,cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"mak nak PC untuk tengok drama dan video call, bajet rm2k",use_case,general,video_editing
+OPT125M_few_shot,manual_ood,"mak nak PC untuk tengok drama dan video call, bajet rm2k",budget,2000,10900
+OPT125M_few_shot,manual_ood,"mak nak PC untuk tengok drama dan video call, bajet rm2k",storage_gb,None,1000
+OPT125M_few_shot,manual_ood,"program in C++ and run virtual machines, 32GB RAM, rm 5500",budget,5500,10900
+OPT125M_few_shot,manual_ood,"program in C++ and run virtual machines, 32GB RAM, rm 5500",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"program in C++ and run virtual machines, 32GB RAM, rm 5500",ram_gb,32,None
+OPT125M_few_shot,manual_ood,"program in C++ and run virtual machines, 32GB RAM, rm 5500",storage_gb,None,2000
+OPT125M_few_shot,manual_ood,"1TB SSD for office use, rm2300",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"1TB SSD for office use, rm2300",storage_gb,1000,None
+OPT125M_few_shot,manual_ood,Gaming PC under 3k with Nvidia,budget,3000,3200
+OPT125M_few_shot,manual_ood,Gaming PC under 3k with Nvidia,cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,Gaming PC under 3k with Nvidia,gpu_brand,nvidia,any
+OPT125M_few_shot,manual_ood,Gaming PC under 3k with Nvidia,storage_gb,None,1000
+OPT125M_few_shot,manual_ood,"I'm into esports (Valorant), need a small PC, compact, budget RM 3500, ryzen",storage_gb,None,1000
+OPT125M_few_shot,manual_ood,"I'm into esports (Valorant), need a small PC, compact, budget RM 3500, ryzen",compact,True,False
+OPT125M_few_shot,manual_ood,"Computer for gaming and I also need a monitor, RM 6500",cpu_brand,any,amd
+OPT125M_few_shot,manual_ood,"Computer for gaming and I also need a monitor, RM 6500",extras,['monitor'],[]
+OPT125M_LoRA,heldout_synthetic,"Nak rakit PC untuk do assignment. Ryzen only. Arc graphics, around 2,700 dollars.",budget,2700,2800
+OPT125M_LoRA,heldout_synthetic,Saya nak build PC untuk web development and Docker. nak papan kekunci and mouse sekali; Arc graphics; bajet 13100 ringgit thanks.,extras,"['keyboard', 'mouse']",[]
+OPT125M_LoRA,heldout_synthetic,"Hi ah, planning to build one PC for belajar machine learning leh. RM14,600 can ah, monitor, keyboard and mouse sekali",extras,"['keyboard', 'monitor', 'mouse']",[]
+OPT125M_LoRA,heldout_synthetic,"Saya perlukan komputer baru untuk stream Twitch. around 2500 dollars, 2TB SSD; nak display sekali!",extras,['monitor'],[]
+OPT125M_LoRA,heldout_synthetic,"Saya perlukan komputer baru untuk guna harian. RTX card and around 1,200 dollars!",budget,1200,1800
+OPT125M_LoRA,heldout_synthetic,Nak rakit PC untuk game online. 2 TB NVMe. AMD GPU. bajet RM8900. nak display sekali.,extras,['monitor'],[]
+OPT125M_LoRA,heldout_synthetic,"Bro can recommend PC for belajar machine learning or not? around 1,300 dollars, guna AMD.",budget,1300,1500
+OPT125M_LoRA,heldout_synthetic,"Help me pick components for a software development PC. kad grafik Nvidia, not more than RM5,900.",budget,5900,5400
+OPT125M_LoRA,heldout_synthetic,"Saya perlukan komputer baru untuk buat assignment. ram 8g, maksimum RM8,900",budget,8900,8700
+OPT125M_LoRA,heldout_synthetic,"Bro can recommend PC for Davinci Resolve or not? budget 12100 only, full AMD. 500GB SSD.",use_case,video_editing,office
+OPT125M_LoRA,heldout_synthetic,Looking to put together a desktop for study one. Budget RM3600 and guna AMD thanks.,cpu_brand,amd,any
+OPT125M_LoRA,heldout_synthetic,Looking to put together a desktop for study one. Budget RM3600 and guna AMD thanks.,gpu_brand,any,amd
+OPT125M_LoRA,heldout_synthetic,Eh got any PC build for live stream TikTok ah? budget 5900 only and got display and keyboard or not thanks.,extras,"['keyboard', 'monitor']",[]
+OPT125M_LoRA,heldout_synthetic,Bro can recommend PC for stream Twitch or not? 1TB SSD; mouse sekali; budget RM4800 only.,extras,['mouse'],[]
+OPT125M_LoRA,heldout_synthetic,"Hi ah, planning to build one PC for Excel and Word leh. Intel + RTX. 16GB RAM; budget 9,800 only",budget,9800,9500
+OPT125M_LoRA,heldout_synthetic,"Looking to put together a desktop for live stream TikTok. 2 TB NVMe; My budget is RM2,400.",budget,2400,2300
+OPT125M_LoRA,heldout_synthetic,"looking to put together a desktop for data science with pytorch. budget rm8,100, as small as possible",compact,True,False
+OPT125M_LoRA,heldout_synthetic,Tolong cadangkan komponen komputer untuk kerja deep learning. lebih kurang RM5.5k and dengan keyboard and Intel + RTX; ram 32g thanks.,budget,5500,5300
+OPT125M_LoRA,heldout_synthetic,Tolong cadangkan komponen komputer untuk kerja deep learning. lebih kurang RM5.5k and dengan keyboard and Intel + RTX; ram 32g thanks.,extras,['keyboard'],"['keyboard', 'mouse']"
+OPT125M_LoRA,heldout_synthetic,"Saya perlukan komputer baru untuk playing Cyberpunk and Elden Ring. RAM 64GB and Ryzen only; RTX card and maksimum RM2,700",budget,2700,2800
+OPT125M_LoRA,heldout_synthetic,"Hi ah, planning to build one PC for live stream TikTok leh. 2 TB NVMe and 8,900 ringgit la; AMD graphics card thanks.",budget,8900,2900
+OPT125M_LoRA,heldout_synthetic,"Hi ah, planning to build one PC for live stream TikTok leh. 2 TB NVMe and 8,900 ringgit la; AMD graphics card thanks.",ram_gb,None,8
+OPT125M_LoRA,heldout_synthetic,"wah need new pc for software development la. budget around rm13k la, intel arc gpu. intel chip please. 2tb ssd.",cpu_brand,intel,any
+OPT125M_LoRA,heldout_synthetic,saya perlukan komputer baru untuk davinci resolve. small form factor. bajet rm5500 and 64gig memory!,use_case,video_editing,office
+OPT125M_LoRA,heldout_synthetic,saya perlukan komputer baru untuk davinci resolve. small form factor. bajet rm5500 and 64gig memory!,compact,True,False
+OPT125M_LoRA,heldout_synthetic,"Saya nak build PC untuk game streaming. dengan keyboard and maksimum RM2,000",budget,2000,2500
+OPT125M_LoRA,heldout_synthetic,"Saya nak build PC untuk game streaming. dengan keyboard and maksimum RM2,000",extras,['keyboard'],[]
+OPT125M_LoRA,heldout_synthetic,"Boleh cadangkan PC untuk basic use? nak monitor and keyboard sekali, maksimum RM9600 and as small as possible thanks.",extras,"['keyboard', 'monitor']",[]
+OPT125M_LoRA,heldout_synthetic,"Boleh cadangkan PC untuk basic use? nak monitor and keyboard sekali, maksimum RM9600 and as small as possible thanks.",compact,True,False
+OPT125M_LoRA,heldout_synthetic,"Saya nak build PC untuk guna rumah. 500GB SSD, Intel Arc GPU, as small as possible, maksimum RM4,700 thanks.",compact,True,False
+OPT125M_LoRA,heldout_synthetic,"Looking to put together a desktop for browsing and watching Netflix. around 1,900 dollars thanks.",budget,1900,1500
+OPT125M_LoRA,heldout_synthetic,"looking to put together a desktop for guna rumah. amd everything, not more than rm9600",gpu_brand,amd,any
+OPT125M_LoRA,heldout_synthetic,"Hi ah, planning to build one PC for belajar machine learning leh. around 1,400 dollars, SSD 2000GB and as small as possible.",budget,1400,1600
+OPT125M_LoRA,heldout_synthetic,"Hi ah, planning to build one PC for belajar machine learning leh. around 1,400 dollars, SSD 2000GB and as small as possible.",compact,True,False
+OPT125M_LoRA,heldout_synthetic,"Wah need new PC for stream Twitch la. 5,900 ringgit la and 500GB SSD",budget,5900,5700
+OPT125M_LoRA,heldout_synthetic,"Saya perlukan komputer baru untuk render video. 500GB SSD, dengan keyboard and mouse, lebih kurang RM2400 and 8gig memory",extras,"['keyboard', 'mouse']",[]
+OPT125M_LoRA,heldout_synthetic,"Tolong cadangkan komponen komputer untuk streaming. 2TB storage, as small as possible, maksimum RM5800; 64gig memory",compact,True,False
+OPT125M_LoRA,heldout_synthetic,"Boss, I want build PC for kerja Excel lah. budget around RM5,400 la; 1 TB NVMe thanks.",budget,5400,5700
+OPT125M_LoRA,heldout_synthetic,"Can you recommend PC parts for kerja Excel? under RM8,900; also need display",extras,['monitor'],[]
+OPT125M_LoRA,heldout_synthetic,"Need a computer for game Dota. Intel Arc GPU. not more than RM8800, as small as possible.",compact,True,False
+OPT125M_LoRA,heldout_synthetic,"Bro can recommend PC for spreadsheets and emails or not? as small as possible and budget around RM7,300 la. 2 TB NVMe and got display and papan kekunci or not!",extras,"['keyboard', 'monitor']","['keyboard', 'mouse']"
+OPT125M_LoRA,heldout_synthetic,"Bro can recommend PC for spreadsheets and emails or not? as small as possible and budget around RM7,300 la. 2 TB NVMe and got display and papan kekunci or not!",compact,True,False
+OPT125M_LoRA,heldout_synthetic,wah need new pc for playing valorant and cs2 la. lebih kurang rm13 ribu!,budget,13000,1300
+OPT125M_LoRA,heldout_synthetic,"Tolong cadangkan komponen komputer untuk web development and Docker. maksimum RM8600; AMD everything, 1TB SSD thanks.",gpu_brand,amd,any
+OPT125M_LoRA,heldout_synthetic,Help me pick components for a study one PC. 2TB SSD. Intel Arc GPU; include display and papan kekunci; not more than RM10100,extras,"['keyboard', 'monitor']",[]
+OPT125M_LoRA,heldout_synthetic,"i want to build a pc for everyday tasks. rtx card and not more than rm10000, ssd 2000gb. 16gig memory; include monitor and keyboard.",extras,"['keyboard', 'monitor']",[]
+OPT125M_LoRA,heldout_synthetic,"hi ah, planning to build one pc for premiere pro and after effects leh. rm2,300 can ah; 64gig memory and 1 tb nvme and guna intel!",use_case,video_editing,office
+OPT125M_LoRA,heldout_synthetic,"hi ah, planning to build one pc for premiere pro and after effects leh. rm2,300 can ah; 64gig memory and 1 tb nvme and guna intel!",budget,2300,2900
+OPT125M_LoRA,heldout_synthetic,"hi ah, planning to build one pc for premiere pro and after effects leh. rm2,300 can ah; 64gig memory and 1 tb nvme and guna intel!",extras,[],"['keyboard', 'monitor']"
+OPT125M_LoRA,heldout_synthetic,Boleh cadangkan PC untuk live stream TikTok? nak monitor sekali; budget $2800.,extras,['monitor'],[]
+OPT125M_LoRA,heldout_synthetic,"boleh cadangkan pc untuk premiere pro and after effects? as small as possible; maksimum rm12,900. 64gig memory thanks.",use_case,video_editing,general
+OPT125M_LoRA,heldout_synthetic,"boleh cadangkan pc untuk premiere pro and after effects? as small as possible; maksimum rm12,900. 64gig memory thanks.",compact,True,False
+OPT125M_LoRA,heldout_synthetic,"eh got any pc build for ai model training ah? budget rm6,400 only, 500gb ssd thanks.",budget,6400,6800
+OPT125M_LoRA,heldout_synthetic,"Saya perlukan komputer baru untuk web development and Docker. Intel Arc GPU. 64GB RAM, Intel chip please; bawah RM7,400; SSD 500GB.",extras,[],['mouse']
+OPT125M_LoRA,heldout_synthetic,"Saya nak build PC untuk render video. under $1,900 thanks.",budget,1900,1500
+OPT125M_LoRA,manual_ood,"Looking for a workstation for Blender and Unreal Engine, 12k ringgit max, nvidia please",use_case,video_editing,programming
+OPT125M_LoRA,manual_ood,"I'd like to train small neural nets at home, budget 1800 usd, prefer nvidia",currency,USD,MYR
+OPT125M_LoRA,manual_ood,"pc untuk edit video tiktok, bajet 4 ribu",budget,4000,4100
+OPT125M_LoRA,manual_ood,"nak buat live stream dan main game, budget rm 6,500, nak monitor sekali",budget,6500,6800
+OPT125M_LoRA,manual_ood,"nak buat live stream dan main game, budget rm 6,500, nak monitor sekali",extras,['monitor'],[]
+OPT125M_LoRA,manual_ood,"Can I get a decent PC for web dev around $1,200? AMD CPU please",budget,1200,1600
+OPT125M_LoRA,manual_ood,"Need something small, mini itx, for gaming. rm4500.",compact,True,False
+OPT125M_LoRA,manual_ood,"pls recommend pc 2tb ssd 64gb ram for data science, rm 14000",storage_gb,2000,None
+OPT125M_LoRA,manual_ood,I have 8k to spend. want to edit 4k videos with keyboard and mouse included.,extras,"['keyboard', 'mouse']",[]
+OPT125M_LoRA,manual_ood,"gaming pc rm 2.5k, amd gpu",budget,2500,2200
+OPT125M_LoRA,manual_ood,"Radeon only and ryzen, for playing Call of Duty, RM 6000",cpu_brand,amd,any
+OPT125M_LoRA,manual_ood,"Trying to spec a PC to run Llama locally, 3000 USD, 64GB of RAM",use_case,ai_ml,general
+OPT125M_LoRA,manual_ood,"twitch streamer here, need a build, ten thousand ringgit, 1tb ssd",use_case,streaming,general
+OPT125M_LoRA,manual_ood,"twitch streamer here, need a build, ten thousand ringgit, 1tb ssd",budget,10000,1000
+OPT125M_LoRA,manual_ood,"I stream on Twitch daily, 9000 MYR, with monitor keyboard and mouse",extras,"['keyboard', 'monitor', 'mouse']",[]
+OPT125M_LoRA,manual_ood,"Fine-tune LLMs at home, RM 15000, Nvidia only",use_case,ai_ml,general
+OPT125M_LoRA,manual_ood,"mak nak PC untuk tengok drama dan video call, bajet rm2k",use_case,general,video_editing
+OPT125M_LoRA,manual_ood,"mak nak PC untuk tengok drama dan video call, bajet rm2k",budget,2000,2500
+OPT125M_LoRA,manual_ood,"program in C++ and run virtual machines, 32GB RAM, rm 5500",use_case,programming,general
+OPT125M_LoRA,manual_ood,"I'm into esports (Valorant), need a small PC, compact, budget RM 3500, ryzen",cpu_brand,amd,any
+OPT125M_LoRA,manual_ood,"I'm into esports (Valorant), need a small PC, compact, budget RM 3500, ryzen",gpu_brand,any,amd
+OPT125M_LoRA,manual_ood,"I'm into esports (Valorant), need a small PC, compact, budget RM 3500, ryzen",compact,True,False
+OPT125M_LoRA,manual_ood,"Computer for gaming and I also need a monitor, RM 6500",extras,['monitor'],[]

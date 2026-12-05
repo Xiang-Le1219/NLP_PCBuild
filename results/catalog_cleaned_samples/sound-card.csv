@@ -1,0 +1,13 @@
+name,price,channels,digital_audio,snr,sample_rate,chipset,interface
+Creative Labs Sound BlasterX AE-5 Plus,161.49,5.1,32.0,122.0,384.0,Sound Core3D,PCIe x1
+Creative Labs Sound Blaster AE-9,427.49,7.1,32.0,129.0,384.0,Sound Core3D,PCIe x1
+Creative Labs Sound Blaster Audigy Rx,66.48,7.1,24.0,106.0,192.0,Creative E-MU,PCIe x1
+Asus Xonar SE,81.26,5.1,24.0,120.0,192.0,,PCIe x1
+Creative Labs ZXR,518.88,5.1,24.0,124.0,192.0,,PCIe x1
+Creative Labs Sound Blaster Audigy Fx V2,56.99,5.1,24.0,120.0,192.0,,PCIe x1
+Creative Labs Sound Blaster Z SE,104.49,5.1,24.0,116.0,192.0,Sound Core3D,PCIe x1
+Creative Labs Sound Blaster AE-7,209.99,5.1,32.0,127.0,384.0,Sound Core3D,PCIe x1
+Creative Labs 70SB157000000,80.2,5.1,,106.0,,,PCIe x1
+Asus Xonar AE,69.99,7.1,24.0,110.0,192.0,,PCIe x1
+Asus STRIX RAID PRO,129.99,7.1,24.0,116.0,192.0,,PCIe x1
+Asus STRIX SOAR,132.27,7.1,24.0,116.0,192.0,,PCIe x1

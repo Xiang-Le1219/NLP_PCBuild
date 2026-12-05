@@ -1,3 +1,11 @@
+> **Ready for GitHub:** The repo is already assembled. Extract the ZIP and upload its contents to the repository root. See [GITHUB_UPLOAD_GUIDE.md](GITHUB_UPLOAD_GUIDE.md) for the exact steps. The notebook and latest model training results are included.
+
+# Current Google Colab → GitHub workflow
+
+**Start here:** [TRAINING_WORKFLOW.md](TRAINING_WORKFLOW.md). New notebook: `notebooks/01_Train_and_Compare_3_Methods.ipynb`. This notebook uploads `csv.zip`, preprocesses the catalogue, compares **rule-based**, **pretrained OPT-125M few-shot**, and **LoRA fine-tuned OPT-125M**, and exports `PCBuild-OPT-GitHub-Update-After-Training.zip` for merging back into GitHub. The saved accuracy sidebar will automatically read the newly exported `results/opt125m_evaluation.csv`. **Only LoRA actually trains; the other two methods are baselines.**
+
+---
+
 # PC Build Advisor using OPT-125M
 
 A Streamlit PC recommendation prototype that extracts requirements from English, Malay and Manglish, searches a cleaned PC parts catalogue, checks simplified hardware compatibility and presents a budget-aware build.
@@ -18,7 +26,7 @@ A Streamlit PC recommendation prototype that extracts requirements from English,
 | Pretrained OPT-125M (few-shot) | Model *code* and labelled prompt examples; **not base weights** | Downloads `facebook/opt-125m`, adds 4 labelled examples, runs inference |
 | Fine-tuned OPT-125M (LoRA) | **Genuine `adapters/extract_125m/` weights included**, from the user's earlier training run | Downloads the same base checkpoint, applies saved LoRA adapter, runs inference |
 
-The earlier training generated the LoRA adapter using 2,000 synthetic examples and three epochs. Its recorded metrics are preserved, **not recreated**:
+The latest user-supplied Colab run recorded 2,219 training examples (including augmentation) and three epochs. Its recorded metrics are preserved, **not recreated**:
 
 - `results/opt125m_training.csv` – saved training loss.
 - `results/opt125m_evaluation.csv` – rule baseline, LoRA, pretrained zero-shot/few-shot on the earlier held-out and manually written examples.
@@ -66,16 +74,16 @@ Please declare AI tools/assistance and comply with copyright, dataset licensing 
 
 ## December update — Best Match, honest model accuracy, typo handling
 
-- The sidebar's **Best value** label is now **Best Match**. Internally it still uses the `best_value` ranking strategy, so no model retraining or changes to saved builds are required.
+- The sidebar's **Best Value** label is now **Best Match**. Internally it still uses the `best_value` ranking strategy, so no model retraining or changes to saved builds are required.
 - **Model accuracy (saved evaluation)** now appears in the Streamlit sidebar. **Model accuracy comparison — saved offline evaluation** shows mean field accuracy, complete-message exact-match accuracy, valid JSON rate and sample size for three methods, read from the *same* original 37-query `manual_ood` evaluation in `results/opt125m_evaluation.csv`:
 
   | Original evaluation method | Mean field accuracy | Exact match | Valid JSON |
   | --- | ---: | ---: | ---: |
-  | Rule-based baseline | 96.10% | 67.57% | 100% |
-  | Pretrained OPT-125M, few-shot | 44.44% | 0.00% | 94.59% |
-  | Fine-tuned OPT-125M, LoRA | 93.39% | 51.35% | 100% |
+  | Rule-based baseline | 97.00% | 75.68% | 100.00% |
+  | Pretrained OPT-125M, few-shot | 52.85% | 0.00% | 89.19% |
+  | Fine-tuned OPT-125M, LoRA | 93.09% | 51.35% | 100.00% |
 
-  **These scores are from the earlier offline model-only experiment, not live test accuracy or a new benchmark of this updated parser.** For an accurate A/B comparison of the new application, rerun the full test set with model inference enabled in Colab. A live OPT failure may fall back to the baseline and must **not** count as a successful OPT prediction.
+  **These scores are from the latest uploaded Colab offline model-only experiment (`results/opt125m_run_info.json`, `generated_utc` 2026-12-05T17:43:12Z), not live Streamlit accuracy.** For an accurate A/B comparison of the new application, rerun the full test set with model inference enabled in Colab. A live OPT failure may fall back to the baseline and must **not** count as a successful OPT prediction.
 - Added `language_normalization.py` for high-precision, domain-limited spelling fixes, missing spaces in specifications, compact CPU/GPU notation, colloquial Malay/Manglish aliases and cautious fuzzy corrections. User-visible interpretation is shown in the NLP results. **Corrections are suggestions**, not a guarantee of perfect understanding; review the extracted requirements before generating a build.
 - Improved the separate RAM and SSD quantity parsers (`16 RAM 500GB SSD`, `RAM:32GB SSD:512GB`, `2TB SSD 32GB RAM`, `2x16GB RAM`), negative peripheral requests (`don't need keyboard or monitor`), workload synonyms and assignment of colours to the correct component (`black keyboard and white case`).
 - Reproducible offline regression tests: `python -m unittest discover -s tests -v` and `python smoke_test.py`. The file `results/language_normalization_test_report.csv` contains **deterministic parser test cases only**, not pretrained or fine-tuned OPT model measurements.

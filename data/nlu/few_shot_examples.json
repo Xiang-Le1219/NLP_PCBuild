@@ -1,0 +1,58 @@
+[
+  {
+    "text": "Eh got any PC build for playing AAA games ah? budget 10,400 only and storage 1TB. Intel CPU with Nvidia card thanks.",
+    "label": {
+      "use_case": "gaming",
+      "budget": 10400,
+      "currency": "MYR",
+      "cpu_brand": "intel",
+      "gpu_brand": "nvidia",
+      "ram_gb": null,
+      "storage_gb": 1000,
+      "extras": [],
+      "compact": false
+    }
+  },
+  {
+    "text": "Help me pick components for a content creation PC. under RM3300. SSD 1000GB!",
+    "label": {
+      "use_case": "video_editing",
+      "budget": 3300,
+      "currency": "MYR",
+      "cpu_brand": "any",
+      "gpu_brand": "any",
+      "ram_gb": null,
+      "storage_gb": 1000,
+      "extras": [],
+      "compact": false
+    }
+  },
+  {
+    "text": "boss, i want build pc for programming lah. intel core processor, ssd 2000gb, nvidia gpu and budget 9900 only",
+    "label": {
+      "use_case": "programming",
+      "budget": 9900,
+      "currency": "MYR",
+      "cpu_brand": "intel",
+      "gpu_brand": "nvidia",
+      "ram_gb": null,
+      "storage_gb": 2000,
+      "extras": [],
+      "compact": false
+    }
+  },
+  {
+    "text": "Nak rakit PC untuk Excel and Word. bajet RM10900. full AMD.",
+    "label": {
+      "use_case": "office",
+      "budget": 10900,
+      "currency": "MYR",
+      "cpu_brand": "amd",
+      "gpu_brand": "amd",
+      "ram_gb": null,
+      "storage_gb": null,
+      "extras": [],
+      "compact": false
+    }
+  }
+]

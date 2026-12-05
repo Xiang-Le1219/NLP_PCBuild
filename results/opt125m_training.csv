@@ -1,2 +1,2 @@
-model,mode,train_samples,epochs,lora_rank,final_training_loss,training_seconds
-facebook/opt-125m,standard,2000,3,16,0.20319361654917398,61.62175154685974
+model,epochs,n_train,train_seconds,final_training_loss,mode,seed
+OPT125M_LoRA,3,2219,71.8388123512268,0.19375560195040073,full,42
