@@ -1,0 +1,5 @@
+model,test_set,json_valid_%,exact_match_%,mean_field_acc_%,use_case_%,budget_%,cpu_brand_%,gpu_brand_%,ram_gb_%,storage_gb_%,seconds_per_example
+Rule-based baseline,synthetic,100.0,98.0,99.77777777777777,100.0,100.0,100.0,100.0,100.0,100.0,0.0
+Rule-based baseline,ood,100.0,70.27027027027027,96.0960960960961,75.67567567567568,94.5945945945946,100.0,100.0,100.0,100.0,0.0
+Pretrained OPT-125M,synthetic,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,6.705994648933411
+Pretrained OPT-125M,ood,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,6.62823959299036
