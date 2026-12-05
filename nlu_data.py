@@ -297,13 +297,13 @@ def explain_prompt(facts):
 
 # ----------------------------------------------------------- rule baseline
 _UC_RULES = [
-    ("ai_ml", r"machine learning|deep learning|\bai\b|\bllm|neural|pytorch|data science|latih model"),
-    ("streaming", r"stream|twitch|live ?stream"),
-    ("video_editing", r"edit(ing)? video|video edit|render|premiere|davinci|content creation|after effects"),
-    ("programming", r"coding|\bcode\b|programming|\bprogram\b|develop|docker"),
-    ("gaming", r"gaming|\bgame|esports|valorant|cs2|dota|fps|cyberpunk"),
-    ("office", r"office|excel|word|assignment|spreadsheet|pejabat|study"),
-    ("general", r"daily|general|netflix|everyday|harian|biasa|browsing|surf|basic|rumah"),
+    ("ai_ml", r"machine learning|deep learning|\bai\b|\bllm|neural|pytorch|data science|latih model|train(?:ing)? (?:a )?model|stable diffusion|local llama"),
+    ("streaming", r"live[ -]?stream|streaming|\bstream\b|twitch|obs studio|siaran langsung"),
+    ("video_editing", r"edit(?:ing)? (?:a )?video|video edit|render(?:ing)?|premiere|davinci|content creat|after effects|\bblender\b|photoshop|potong video|buat video|3d model"),
+    ("programming", r"coding|\bcode\b|programming|\bprogram\b|develop(?:er|ment)?|docker|web dev|software engineer|buat website|bina app|java|python projects"),
+    ("gaming", r"gaming|\bgame\b|\bgames\b|main game|\bmain\s+\b(?:valorant|pubg|dota|roblox)\b|play(?:ing)? (?:pc )?games?|esports|valorant|cs2|dota|fps|cyberpunk|fortnite|minecraft|pubg|roblox|elden ring|gta(?:\s*[v56])?"),
+    ("office", r"office|excel|word|assignment|spreadsheet|pejabat|belajar|study|studying|studywork|student|school|homework|kelas online|zoom class|kerja pejabat|tugasan|microsoft 365"),
+    ("general", r"daily|general|netflix|everyday|harian|biasa|browsing|surf|basic|rumah|youtube|tengok movie|watch(?:ing)? movies"),
 ]
 
 
@@ -326,7 +326,7 @@ def extract_budget_amount(text, default_currency="MYR"):
         # Currency suffix: 5k ringgit, 5500 MYR, 1.5k USD.
         rf"(?P<number>{number})\s*(?P<unit>k|thousand|ribu)?\s*(?P<currency>ringgit|myr|usd|dollars?)\b",
         # Context phrase followed by an amount.
-        rf"\b(?:budget|bajet|around|about|abt|roughly|approximately|approx|under|below|maximum|max|up to|not more than|not exceeding|spend|spending|within|price limit|spending limit)\b"
+        rf"\b(?:budget|bajet|around|about|abt|roughly|approximately|approx|under|below|maximum|max|up to|not more than|not exceeding|spend|spending|within|price limit|spending limit|less than|at most|limit|can afford|can spend|below budget)\b"
         rf"(?:\s+(?:is|of|about|around|at|only|up to))?\s*(?P<currency>rm|myr|usd)?\s*{amount}",
         # Amount followed by budget/limit wording: 5k budget / 5500 maximum.
         rf"{amount}\s*(?:myr|rm)?\s*(?:budget|bajet|maximum|max|limit)\b",
@@ -370,7 +370,7 @@ def has_budget_mention(text):
     text = str(text or "").lower()
     amount = r"(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\s*(?:k|thousand|ribu)?"
     patterns = [
-        rf"\b(?:budget|bajet|around|about|abt|roughly|approximately|approx|under|below|maximum|max|up to|not more than|not exceeding|spend|spending|within|price limit|spending limit)\b.{{0,35}}?{amount}",
+        rf"\b(?:budget|bajet|around|about|abt|roughly|approximately|approx|under|below|maximum|max|up to|not more than|not exceeding|spend|spending|within|price limit|spending limit|less than|at most|limit|can afford|can spend|below budget)\b.{{0,35}}?{amount}",
         rf"\b(?:rm|myr|usd)\s*{amount}",
         rf"\$\s*{amount}",
         rf"{amount}\s*(?:ringgit|myr|usd|dollars?)\b",
@@ -380,108 +380,74 @@ def has_budget_mention(text):
 
 
 def extract_memory_storage(text):
-    """Extract explicit system RAM and storage capacities in GB.
+    """Extract required RAM and SSD capacity from informal requests safely.
 
-    RAM and storage are parsed separately so a GPU's VRAM or the neighbouring
-    SSD capacity cannot be mistaken for system RAM. A kit such as 2 x 16GB is
-    returned as 32GB total capacity. TB values are normalized using 1TB=1000GB,
-    matching this project's catalogue representation.
+    A value must be associated with its component, not simply the nearest GB
+    (e.g. never assign "1TB SSD" to RAM in "16GB RAM 1TB SSD").
+    Amounts are decimal GB for storage, matching the catalogue.
     """
     t = str(text or "").lower()
+    unit_ram = r"(?:gb|g|gig|gigs|gigabyte|gigabytes)"
+    unit_disk = r"(?:tb|gb|g|t)"
     ram = None
-
-    # 1) A multi-module kit describes total system memory (2 x 16GB = 32GB).
-    kit_patterns = [
-        r"\b([1-4])\s*[x×]\s*(\d{1,3})\s*(?:gb|g|gigabytes?)\s*(?:of\s+)?(?:ddr[45](?:[- ]?\d{4,5})?\s*)?(?:ram|memory|memori)?\b",
-        r"\b(?:ram|memory|memori)\s*[:=]?\s*([1-4])\s*[x×]\s*(\d{1,3})\s*(?:gb|g)\b",
+    ram_patterns = [
+        # The quantity before the component is unambiguous.
+        rf"\b([12])\s*[x×]\s*(\d{{1,3}})\s*{unit_ram}\s*(?:ddr[345]\s*)?(?:ram|system memory|memory)\b",
+        rf"\b(\d{{1,3}})\s*{unit_ram}\s*(?:of\s+)?(?:ddr[345](?:[- ]?\d{{4,5}})?\s*)?(?:ram|system memory|memory)\b",
+        # "16 RAM 500GB SSD" must not mean 500GB RAM.
+        r"\b(8|16|24|32|48|64|96|128)\s+(?:ram|system memory)\b",
+        rf"\b(?:ram|system memory|memory)\s*(?::|=|-|size|capacity|of|min(?:imum)?|at least|around|about|want|need)?\s*(\d{{1,3}})\s*{unit_ram}\b(?!\s*(?:ssd|nvme|storage))",
+        rf"\b(\d{{1,3}})\s*{unit_ram}\s*ddr[345]\b",
+        # Conversational "ram 32 please".
+        r"\b(?:ram|system memory)\s*(?::|=|-|size|at least|of|around|about)?\s*(8|16|24|32|48|64|96|128)\b(?!\s*(?:tb|gb)\s*(?:ssd|storage))",
     ]
-    for pattern in kit_patterns:
-        match = re.search(pattern, t, flags=re.I)
-        if match:
-            ram = int(match.group(1)) * int(match.group(2))
-            break
-
-    # 2) Explicit label connectors have highest priority. This also handles
-    #    "SSD 512GB, RAM: 32GB" without misreading the SSD amount as RAM.
-    if ram is None:
-        ram_after_labeled = re.search(
-            r"\b(?:system\s+memory|ram|memory|memori|内存)\b"
-            r"\s*(?:is|should\s+be|must\s+be|at\s+least|minimum|min|capacity|size)\s*"
-            r"[:=]?\s*(\d{1,3})\s*(?:gb|g|gigs?|gigabytes?)\b|"
-            r"\b(?:system\s+memory|ram|memory|memori|内存)\s*[:=]\s*"
-            r"(\d{1,3})\s*(?:gb|g|gigs?|gigabytes?)\b", t, flags=re.I
-        )
-        if ram_after_labeled:
-            value = next((g for g in ram_after_labeled.groups() if g is not None), None)
-            ram = int(value)
-
-    # 3) Value followed by RAM/memory is preferred over a bare "RAM 256GB"
-    #    match, avoiding capture of a later SSD value.
-    if ram is None:
-        ram_before = re.search(
-            r"\b(\d{1,3})\s*(gb|g|gigs?|gigabytes?)\s*(?:of\s+)?"
-            r"(?:ddr[45](?:[- ]?\d{4,5})?\s*)?"
-            r"(?:system\s+memory|ram|memory|memori|内存)\b", t, flags=re.I
-        )
-        if ram_before:
-            ram = int(ram_before.group(1))
-
-    # 4) Direct label-before-value ("RAM 16GB") is the last fallback.
-    if ram is None:
-        ram_after = re.search(
-            r"\b(?:system\s+memory|ram|memory|memori|内存)\b"
-            r"\s*(\d{1,3})\s*(?:gb|g|gigs?|gigabytes?)\b", t, flags=re.I
-        )
-        if ram_after:
-            ram = int(ram_after.group(1))
-
-    # 4) DDR5 6000 32GB (memory amount follows the DDR generation/speed).
-    if ram is None:
-        ddr_first = re.search(
-            r"\bddr[45](?:[- ]?\d{4,5})?\s+(\d{1,3})\s*(?:gb|g)\b", t, flags=re.I
-        )
-        if ddr_first:
-            ram = int(ddr_first.group(1))
+    # An explicitly labelled RAM amount always wins over the substring
+    # "512GB RAM" accidentally formed by "SSD 512GB RAM:32GB".
+    labelled_ram = re.search(
+        rf"\b(?:ram|system memory|memory)\s*[:=]\s*(\d{{1,3}})\s*{unit_ram}\b", t
+    )
+    if labelled_ram:
+        ram = int(labelled_ram.group(1))
+    for pattern in ram_patterns if ram is None else []:
+        m = re.search(pattern, t)
+        if not m:
+            continue
+        if len(m.groups()) >= 2 and re.search(r"[x×]", m.group(0)):
+            ram = int(m.group(1)) * int(m.group(2))
+        else:
+            ram = int(m.group(1))
+        break
 
     storage = None
-    # Prefer an amount after the named storage component. This avoids the
-    # common false match in "RAM: 32GB, SSD: 512GB".
-    amount = r"(\d+(?:\.\d+)?)\s*(tb|terabytes?|gb|gigabytes?)"
-    storage_after = re.search(
-        r"\b(?:ssd|nvme|storage|solid\s*state\s*drive|hard\s*drive|hard\s*disk|固态硬盘)\b"
-        r"\s*(?:(?:capacity|size|of|is|should\s+be|must\s+be|at\s+least|minimum|min)\s*)?"
-        r"[:=]?\s*" + amount + r"\b", t, flags=re.I
+    disk_label = r"(?:ssd|nvme|storage|solid state drive|hard drive|hard disk|disk space)"
+    after = re.search(
+        rf"\b{disk_label}\s*(?:capacity|size|of|at least|minimum|min|:|=|-|around|about)?"
+        rf"\s*(\d+(?:\.\d+)?)\s*({unit_disk})\b", t
     )
-    if storage_after:
-        value, unit = float(storage_after.group(1)), storage_after.group(2).lower()
+    before = re.search(
+        rf"\b(\d+(?:\.\d+)?)\s*({unit_disk})\s*(?:of\s+)?{disk_label}\b", t
+    )
+    # Handle adjacent hardware quantities in either order. Example:
+    #   "2TB SSD 32GB RAM": SSD = 2TB, not 32GB
+    #   "32GB RAM SSD 1TB": SSD = 1TB, not 32GB
+    before_is_ram = bool(before and re.search(
+        r"\b(?:ram|memory)\s*[:=]?\s*$", t[max(0, before.start()-15):before.start()]
+    ))
+    after_is_ram = bool(after and re.match(
+        r"\s*(?:ram|memory|ddr[345])\b", t[after.end():]
+    ))
+    if after is not None and (before is None or before_is_ram or not after_is_ram):
+        chosen = after
+    elif before is not None:
+        chosen = before
     else:
-        # Or an amount followed by an explicit storage label.
-        storage_before = re.search(
-            r"\b" + amount + r"\s*(?:of\s+)?"
-            r"(?:ssd|nvme|storage|solid\s*state\s*drive|hard\s*drive|hard\s*disk|固态硬盘)\b",
-            t, flags=re.I
+        chosen = re.search(
+            rf"\b(\d+(?:\.\d+)?)\s*({unit_disk})\s*(?:disk space|drive space|disk drive)\b",
+            t
         )
-        if storage_before:
-            value, unit = float(storage_before.group(1)), storage_before.group(2).lower()
-        else:
-            value = unit = None
-
-    if unit is not None:
-        storage = int(round(value * (1000 if unit.startswith("tb") or unit.startswith("terabyte") else 1)))
-
-    # Common word-number variants used in natural requests (e.g. "one TB SSD").
-    if storage is None:
-        word_units = {
-            "one": 1, "1": 1, "two": 2, "2": 2, "three": 3, "3": 3,
-            "half": 0.5, "half a": 0.5,
-        }
-        word_storage = re.search(
-            r"\b(one|two|three|half(?:\s+a)?)\s*(tb|terabytes?)\s*(?:ssd|nvme|storage)\b",
-            t, flags=re.I
-        )
-        if word_storage:
-            storage = int(word_units[word_storage.group(1).lower()] * 1000)
-
+    if chosen:
+        amount, unit = float(chosen.group(1)), chosen.group(2)
+        storage = int(round(amount * (1000 if unit in {"tb", "t"} else 1)))
     return ram, storage
 
 
@@ -513,11 +479,26 @@ def rule_extract(text):
         elif re.search(r"arc", t):
             out["gpu_brand"] = "intel"
     out["ram_gb"], out["storage_gb"] = extract_memory_storage(t)
-    for e, pat in (("monitor", r"monitor|display"), ("keyboard", r"keyboard|papan kekunci"),
-                   ("mouse", r"mouse|tetikus")):
-        if re.search(pat, t):
+    peripherals = {"monitor": r"\b(?:monitor|display|screen)\b",
+                   "keyboard": r"\b(?:keyboard|papan kekunci)\b",
+                   "mouse": r"\b(?:mouse|tetikus)\b"}
+    # For grouped negations, exclude every item in the group (not only the
+    # first one). E.g. "already have keyboard and mouse" or "no mouse or monitor".
+    negative = set()
+    negation = (r"(?:don't need|dont need|do not need|no|without|already have|"
+                r"have my own|tak nak|tak perlu|jangan|exclude|skip)")
+    item = r"(?:monitor|display|screen|keyboard|papan kekunci|mouse|tetikus)"
+    exclusion_pattern = (rf"\b{negation}\s+(?:a |an |the |any |another |extra )?"
+                         rf"{item}(?:\s*(?:,|and|or|&|dan)\s*(?:a |an |the )?{item})*")
+    for match in re.finditer(exclusion_pattern, t):
+        group = match.group(0)
+        for e, pat in peripherals.items():
+            if re.search(pat, group):
+                negative.add(e)
+    for e, pat in peripherals.items():
+        if re.search(pat, t) and e not in negative:
             out["extras"].append(e)
-    out["compact"] = bool(re.search(r"small form|compact|mini itx|pc kecil|small casing|as small", t))
+    out["compact"] = bool(re.search(r"small form|compact|mini[ -]?itx|pc kecil|small casing|as small|sff|mini pc", t))
     return out
 
 

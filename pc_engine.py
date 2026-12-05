@@ -864,7 +864,7 @@ class BuildEngine:
                 and "gpu" in parts):
             warnings.append("Budget-focused mode included a discrete GPU to use more "
                             "of the available budget. It may be unnecessary for light "
-                            "office workloads; choose Best value mode to avoid it.")
+                            "office workloads; choose Best Match mode to avoid it.")
         if (left / max(req.budget_usd, 1) > 0.15
                 and req.budget_strategy == "closest_to_budget"):
             warnings.append("The catalogue could not use the full budget while meeting "

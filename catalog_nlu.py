@@ -183,25 +183,9 @@ FUZZY_VOCAB = sorted(set(
 ))
 
 def correct_typos(text: str):
-    """Correct common PC vocabulary misspellings conservatively."""
-    original = str(text or "")
-    corrected = original
-    for wrong, right in TYPO_MAP.items():
-        corrected = re.sub(rf"\b{re.escape(wrong)}\b", right, corrected, flags=re.I)
-    changes = []
-    # Conservative token-level fuzzy correction only for known technical words.
-    tokens = re.findall(r"[A-Za-z][A-Za-z0-9+-]*", corrected)
-    for token in set(tokens):
-        low = token.lower()
-        if len(low) < 5 or low in FUZZY_VOCAB or low.isupper():
-            continue
-        match = difflib.get_close_matches(low, FUZZY_VOCAB, n=1, cutoff=0.88)
-        if match and match[0] != low:
-            corrected = re.sub(rf"\b{re.escape(token)}\b", match[0], corrected, flags=re.I)
-    if corrected != original:
-        # Report token replacements for transparency.
-        changes.append({"original": original, "corrected": corrected})
-    return corrected, changes
+    """Normalize realistic English / Malay / Manglish spelling variants safely."""
+    from language_normalization import normalize
+    return normalize(text)
 
 
 def _component_positions(text):
@@ -260,13 +244,17 @@ def _nearest_component_for_span(text, comp_positions, start, end=None, max_dista
                 if not re.search(r"[,;.!?]", between) and len(words) <= 3:
                     following.append((gap, comp))
 
-    # Prefer a directly preceding component mention when the value follows it.
+    # A colour or specification can belong to a component *after* the value:
+    # "black keyboard and white case". Compare distances instead of always
+    # preferring the previous component; in a tie prefer the following label.
     if previous:
         previous.sort()
-        return previous[0][1]
     if following:
         following.sort()
+    if following and (not previous or following[0][0] <= previous[0][0] + 2):
         return following[0][1]
+    if previous:
+        return previous[0][1]
 
     midpoint = (start + end) / 2
     best_comp, best_distance = None, float("inf")
