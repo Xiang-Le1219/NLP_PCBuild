@@ -2,6 +2,10 @@
 
 A streamlined Streamlit app that turns natural-language requests into a recommended PC parts list. It supports English, Malay and Manglish, typo and shorthand normalization, budget-aware matching and simplified compatibility checks.
 
+## Fixed header visibility and consistent theme
+
+The title card previously started underneath Streamlit’s translucent top toolbar. The updated `app.py` reserves toolbar clearance, increases contrast, and keeps the design compact. Upload **both** `app.py` and `.streamlit/config.toml` from the UI-only patch to ensure the indigo accent replaces any earlier red theme. No model retraining is required.
+
 ## Compact, low-scroll interface
 
 The app now opens in a **four-view layout**, instead of a single long page:
@@ -19,7 +23,7 @@ After analysis, the app navigates to Review; after generating a build, it naviga
 2. In Streamlit Community Cloud, select the GitHub repository, `main` branch and **`app.py`** as the main file. Use **Python 3.11** for the pinned model dependencies.
 3. Push/commit changes. Streamlit should update; reboot the app if necessary.
 
-If you already deployed an older version, you can use the smaller `Compact-UI-Only-Changes.zip` package containing only `app.py` and `README.md`. All three models and trained weights remain untouched; no retraining is necessary.
+If you already deployed an older version, use the smaller header-fix UI-only ZIP containing `app.py`, `.streamlit/config.toml`, and `README.md`. All three models and trained weights remain untouched; no retraining is necessary.
 
 ## Model choices
 

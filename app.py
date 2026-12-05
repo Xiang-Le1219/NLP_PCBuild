@@ -36,18 +36,36 @@ st.markdown("""
 <style>
 :root { --ink:#17233B;--mute:#64748B;--purple:#6254E8;--line:#E8EBF2;--teal:#0B937D; }
 .stApp { background:#F8FAFD; color:var(--ink); }
-[data-testid="stHeader"] { background:rgba(248,250,253,.94); }
+/* Reserve space for Streamlit's top toolbar.  The previous .8rem padding
+   placed the white title card underneath the fixed translucent toolbar. */
+[data-testid="stHeader"] { background:#F8FAFD!important; border-bottom:1px solid #EEF0F5; }
+[data-testid="stAppViewContainer"] { background:#F8FAFD; }
 [data-testid="stSidebar"] { background:#FFFFFF; border-right:1px solid var(--line); }
-[data-testid="stSidebar"] .block-container { padding-top:1.0rem; }
-.block-container { max-width:1250px; padding-top:.8rem!important; padding-bottom:1.4rem!important; }
+.block-container { max-width:1250px; padding-top:4.75rem!important; padding-bottom:1.0rem!important; }
+[data-testid="stMainBlockContainer"] { padding-top:4.75rem!important; }
+/* Sidebar is independent of the main content's toolbar clearance. */
+[data-testid="stSidebar"] .block-container { padding-top:1rem!important; }
+/* Keep headings legible even on systems with inherited browser/theme styles. */
+.pc-top,.pc-top * { opacity:1!important; }
+.pc-brand-name { color:#18253F!important; }
+.pc-brand-sub { color:#52617A!important; }
+.pc-top-pill { color:#5142BA!important; }
+/* Apply the indigo palette to both older and current Streamlit buttons. */
+button[data-testid="baseButton-primary"],
+[data-testid="baseButton-primary"],
+.stButton button[kind="primary"],.stFormSubmitButton button[kind="primary"] {
+ background:#5146DB!important;color:#FFFFFF!important;border-color:#5146DB!important;
+}
+button[data-testid="baseButton-primary"]:hover,
+[data-testid="baseButton-primary"]:hover {background:#4135BF!important;border-color:#4135BF!important;}
 h1,h2,h3 {letter-spacing:-.035em;}
-.pc-top { display:flex;align-items:center;justify-content:space-between;gap:20px; padding:14px 23px;
+.pc-top { display:flex;align-items:center;justify-content:space-between;gap:20px; padding:10px 20px;
   border:1px solid #E7EBF3;border-radius:17px;background:#FFFFFF;
   box-shadow:0 6px 25px rgba(31,42,77,.04); margin-bottom:11px; }
 .pc-brand {display:flex;align-items:center;gap:12px;}
-.pc-brand-icon {width:43px;height:43px;display:grid;place-items:center;border-radius:13px;
+.pc-brand-icon {width:39px;height:39px;display:grid;place-items:center;border-radius:13px;
   background:#EEEDFF;font-size:1.45rem;}
-.pc-brand-name {font-size:1.32rem;font-weight:800;letter-spacing:-.043em;color:#18253F;line-height:1.16;}
+.pc-brand-name {font-size:1.20rem;font-weight:800;letter-spacing:-.043em;color:#18253F;line-height:1.16;}
 .pc-brand-sub {color:#78849B;font-size:.78rem;margin-top:3px;}
 .pc-top-pill {border:1px solid #E6E6FD;background:#F5F4FF;border-radius:30px;color:#6254CC;
   font-size:.74rem;font-weight:700;padding:8px 12px;white-space:nowrap;}
@@ -85,6 +103,7 @@ div[data-testid="stVerticalBlock"] {gap:.68rem;}
 @media(max-width:760px){
   .pc-top{padding:12px 14px}.pc-top-pill{display:none}.pc-brand-name{font-size:1.1rem}
   .pc-panel{padding:12px}.pc-h{font-size:1.12rem}
+  .block-container,[data-testid="stMainBlockContainer"]{padding-top:4.5rem!important;}
 }
 </style>
 """, unsafe_allow_html=True)
@@ -194,7 +213,7 @@ if view == STEPS[0]:
     with main:
         with st.form("describe_form"):
             query = st.text_area(
-                "Your requirements", key="request_text", height=154, max_chars=1500,
+                "Your requirements", key="request_text", height=128, max_chars=1500,
                 placeholder="Example: Gaming PC under RM4500, 16GB RAM, 1TB SSD, Ryzen CPU, no monitor",
             )
             analyse = st.form_submit_button(
