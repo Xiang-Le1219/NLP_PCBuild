@@ -22,8 +22,8 @@ import pc_engine as E
 
 
 st.set_page_config(
-    page_title="PC Build Studio • OPT-125M",
-    page_icon="⚡",
+    page_title="PC Build Advisor | Find your fit",
+    page_icon="🖥️",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -31,72 +31,94 @@ st.set_page_config(
 # Styled HTML blocks below contain only controlled copy or escaped catalogue data.
 st.markdown("""
 <style>
-:root { --ink:#eaf0ff; --muted:#9caecd; --accent:#a78bfa; --cyan:#67e8f9; --line:rgba(177,195,237,.16); }
-.stApp { background: radial-gradient(ellipse 60% 40% at 75% 0%, rgba(104,62,202,.20), transparent 72%), radial-gradient(ellipse 60% 40% at 0% 30%, rgba(9,116,147,.10), transparent 75%), #080d18; }
-[data-testid="stHeader"] { background:rgba(8,13,24,.60); }
-[data-testid="stSidebar"] { background:linear-gradient(175deg,#111728,#0b1423 76%); border-right:1px solid var(--line); }
-[data-testid="stSidebar"] .block-container { padding-top:1.8rem; }
-.block-container { max-width:1320px; padding-top:1.8rem; padding-bottom:4rem; }
-h1,h2,h3 {letter-spacing:-.028em;}
-.pc-hero { position:relative; overflow:hidden; border-radius:25px; padding:38px 44px; margin:0 0 19px;
-  border:1px solid rgba(189,153,255,.23); background:linear-gradient(115deg, rgba(42,26,86,.95), rgba(18,36,65,.90) 66%, rgba(9,65,79,.62));
-  box-shadow:0 28px 70px rgba(0,0,0,.20); }
-.pc-hero:after { content:""; width:260px; height:260px; position:absolute; right:-65px; top:-70px;
-  border-radius:50%; border:45px solid rgba(118,231,238,.065); box-shadow:0 0 0 60px rgba(157,118,248,.035); pointer-events:none; }
-.pc-eyebrow { font-size:.76rem; text-transform:uppercase; letter-spacing:.19em; font-weight:800; color:#83f0ec; }
-.pc-hero h1 { font-size:clamp(2.2rem,4.3vw,4.1rem); letter-spacing:-.06em; line-height:1.10; font-weight:850;
-  color:#fafaff; margin:13px 0 15px; max-width:890px; }
-.pc-hero h1 span { background:linear-gradient(90deg,#c5a6ff,#75edfa); background-clip:text; -webkit-background-clip:text; color:transparent; }
-.pc-hero p {color:#c4d2e8; line-height:1.7; font-size:1.04rem; max-width:680px; margin:0;}
-.pc-tags { display:flex; flex-wrap:wrap; gap:9px; margin-top:24px; }
-.pc-tag {border-radius:999px; padding:6px 13px; color:#dcdefb; background:rgba(237,239,255,.075);
-  border:1px solid rgba(226,236,255,.16); font-size:.76rem; font-weight:700;}
-.pc-stat-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:9px 0 24px;}
-.pc-stat {border:1px solid var(--line); border-radius:17px; background:rgba(17,28,48,.88); padding:16px 18px;}
-.pc-stat .k {font-size:.76rem;color:#98a8cc;text-transform:uppercase;letter-spacing:.10em;}
-.pc-stat .v {font-size:1.02rem; color:#f4f6ff; font-weight:750; margin-top:6px; }
-.pc-section {display:flex;align-items:center;gap:12px;margin:30px 0 15px;}
-.pc-num {width:35px;height:35px;display:flex;align-items:center;justify-content:center;border-radius:11px;
-  color:#e5d4ff;font-size:.83rem;font-weight:800;border:1px solid rgba(193,164,255,.3); background:rgba(135,100,227,.22);}
-.pc-section h2 {font-size:1.5rem!important;margin:0!important;font-weight:780; color:#f1f5ff;}
-.pc-section-desc {color:#9eafcc;font-size:.89rem;margin:-8px 0 17px 47px;}
-.pc-card { border-radius:18px; border:1px solid rgba(175,198,233,.15); padding:21px;
- background:linear-gradient(160deg,rgba(21,31,52,.94),rgba(16,26,44,.80)); margin-bottom:12px;}
-.pc-card-kicker {font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:#9baed4;font-weight:800;}
-.pc-card-value {font-size:1.75rem;font-weight:800;letter-spacing:-.045em;color:#f3f6ff; margin:8px 0 5px;}
-.pc-card-note {font-size:.83rem;color:#a7b7d2;line-height:1.5;}
-.pc-process {border-radius:16px;padding:15px 17px;border:1px solid rgba(151,184,232,.13);
- background:rgba(17,27,48,.70); min-height:125px;}
-.pc-process .step {color:#85e8ee;font-size:.75rem;letter-spacing:.12em;font-weight:850;}
-.pc-process strong {display:block;color:#f0f4ff;margin:8px 0 4px;}
-.pc-process span {color:#a8b8d3;font-size:.85rem;line-height:1.5;}
-.pc-chip {display:inline-flex;border:1px solid rgba(152,182,232,.25);background:rgba(101,117,177,.14);
- border-radius:999px;padding:6px 12px;margin:0 7px 8px 0;color:#e5eaff;font-size:.85rem;font-weight:650;}
-.pc-chip.strong {border-color:rgba(99,232,223,.33);color:#9dfaf2;background:rgba(53,170,172,.11);}
-.pc-annotation {margin:8px 0;color:#9aacc9;font-size:.85rem;line-height:1.55;}
-.pc-score {margin:12px 0 16px;}
-.pc-score-head {display:flex;align-items:center;justify-content:space-between;margin:0 0 7px;gap:8px;}
-.pc-score-head span {font-size:.8rem;color:#d4def1;}
-.pc-score-head b {font-size:.82rem;color:#eef7ff;}
-.pc-score-track {background:#25334b;height:8px;border-radius:99px;overflow:hidden;}
-.pc-score-fill {height:100%;background:linear-gradient(90deg,#9b7cf6,#75e6ed);border-radius:99px;}
-.pc-part { background:linear-gradient(140deg,rgba(21,36,61,.90),rgba(19,26,46,.90));border:1px solid rgba(156,189,236,.14);
- border-radius:17px;padding:18px 18px 15px;margin-bottom:12px;min-height:165px; }
-.pc-part-label {font-size:.74rem;font-weight:800;letter-spacing:.11em;color:#8edfeb;text-transform:uppercase;}
-.pc-part-name {color:#f5f8ff;font-size:1.02rem;font-weight:720;line-height:1.46;margin:12px 0 10px;min-height:43px;}
+/* Buildwise: clean, approachable, and responsive Streamlit UI. */
+:root { --ink:#1D2941; --muted:#66758E; --accent:#4F46E5; --mint:#0F9F8D; --line:#E7EBF3; --paper:#FFFFFF; }
+.stApp { background:#F7F9FC; color:var(--ink); }
+[data-testid="stHeader"] { background:rgba(247,249,252,.90); }
+[data-testid="stSidebar"] { background:#FFFFFF; border-right:1px solid var(--line); }
+[data-testid="stSidebar"] .block-container { padding-top:1.7rem; }
+.block-container { max-width:1210px; padding-top:1.5rem; padding-bottom:3rem; }
+h1,h2,h3,h4 { letter-spacing:-.035em; }
+[data-testid="stSidebar"] h3 {color:#1D2941;}
+/* The hero is a calm two-column editorial card. */
+.pc-hero { position:relative; display:flex; gap:24px; justify-content:space-between; align-items:center;
+  overflow:hidden; border:1px solid #E5E9F2; border-radius:24px; padding:40px 42px; margin:0 0 15px;
+  background:linear-gradient(115deg,#FFFFFF 25%,#F9FAFF 76%,#F1FBF9);
+  box-shadow:0 16px 42px rgba(31,45,80,.055); }
+.pc-hero-copy {position:relative;z-index:1;flex:1;max-width:730px;}
+.pc-eyebrow {display:inline-flex;align-items:center;gap:5px;font-size:.72rem;letter-spacing:.12em;
+  font-weight:800;text-transform:uppercase;color:#5147CC;}
+.pc-hero .pc-eyebrow {border-radius:30px;background:#EEEDFF;padding:8px 11px;letter-spacing:.09em;}
+.pc-hero h1 {font-size:clamp(2.25rem,4.7vw,4.05rem);line-height:1.07;letter-spacing:-.065em;
+  color:#192742;margin:17px 0 17px;font-weight:800;}
+.pc-hero h1 span {color:#4F46E5;}
+.pc-hero p {line-height:1.75;color:#66758E;font-size:1rem;max-width:560px;margin:0;}
+.pc-tags {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:23px;}
+.pc-tag {display:inline-flex;align-items:center;background:#F2F4FA;border:1px solid #E7EAF3;color:#52617B;
+  border-radius:9px;padding:6px 10px;font-size:.74rem;font-weight:650;}
+/* Small CSS illustration: no external images or assets required. */
+.pc-visual {position:relative;min-width:225px;width:250px;height:246px;border:1px solid #E7E6FA;
+  border-radius:19px;background:linear-gradient(160deg,#F1F0FF,#EBFAF7);display:flex;align-items:center;
+  justify-content:center;flex-direction:column;box-shadow:0 14px 32px rgba(80,70,190,.07);}
+.pc-visual-head {position:absolute;top:13px;left:16px;color:#918CC3;font-weight:750;font-size:.68rem;letter-spacing:.13em;}
+.pc-tower {width:111px;height:159px;background:linear-gradient(145deg,#2A3558,#141F36);border-radius:15px;
+  border:5px solid #3A4664;box-shadow:15px 13px 0 -6px rgba(79,70,229,.14),0 18px 27px rgba(24,37,74,.20);
+  display:flex;align-items:center;flex-direction:column;justify-content:space-evenly;padding:9px 0;}
+.pc-fan {width:44px;height:44px;border-radius:50%;border:6px solid #566687;box-shadow:inset 0 0 0 7px #2D405F,0 0 0 2px #61759C;
+  background:radial-gradient(circle,#A3F3EA 0 5px,#526DD8 6px 12px,#223552 13px);}
+.pc-tower-led {width:29px;height:4px;border-radius:20px;background:#81E7DB;box-shadow:0 0 10px rgba(53,218,200,.45);}
+.pc-visual-note {position:absolute;bottom:13px;left:15px;right:15px;text-align:center;font-size:.72rem;font-weight:650;color:#4F5D81;}
+/* Guidance strip */
+.pc-stat-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:14px 0 27px;}
+.pc-stat {padding:15px 18px;border:1px solid #E7EBF3;border-radius:14px;background:#FFF;display:flex;align-items:center;gap:12px;}
+.pc-stat .n {border-radius:11px;background:#F1F0FF;color:#5147CC;padding:9px 11px;font-size:.75rem;font-weight:800;}
+.pc-stat .k {color:#77849B;font-size:.73rem;letter-spacing:.02em;}
+.pc-stat .v {color:#25314A;font-size:.92rem;font-weight:750;margin:2px 0 0;}
+.pc-section {display:flex;align-items:center;gap:11px;margin:31px 0 10px;}
+.pc-num {width:34px;height:34px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  border-radius:11px;background:#EEEDFF;color:#5147CC;font-size:.8rem;font-weight:800;}
+.pc-section h2 {font-size:1.39rem!important;margin:0!important;font-weight:760;color:#202C44;}
+.pc-section-desc {color:#75839A;font-size:.88rem;margin:-3px 0 17px 45px;}
+.pc-card {border-radius:16px;border:1px solid #E8EBF3;background:#FFF;padding:20px;margin-bottom:12px;
+  box-shadow:0 6px 22px rgba(43,65,105,.025);}
+.pc-card-kicker {font-size:.7rem;text-transform:uppercase;letter-spacing:.11em;color:#817ABD;font-weight:800;}
+.pc-card-value {font-size:1.45rem;font-weight:800;letter-spacing:-.045em;color:#202C44;margin:10px 0 8px;}
+.pc-card-note {font-size:.86rem;line-height:1.75;color:#6C7991;}
+.pc-chip {display:inline-flex;border:1px solid #E8EAF2;background:#FFF;color:#54617A;
+ border-radius:9px;padding:7px 11px;margin:0 7px 8px 0;font-size:.83rem;font-weight:650;}
+.pc-chip.strong {border-color:#CFCBFF;color:#453AB7;background:#F3F2FF;}
+.pc-annotation {margin:8px 0;color:#718097;font-size:.83rem;line-height:1.55;}
+.pc-score {margin:11px 0 17px;}
+.pc-score-head {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.pc-score-head span {font-size:.8rem;color:#65728B;}
+.pc-score-head b {font-size:.82rem;color:#25334B;}
+.pc-score-track {background:#E8ECF5;height:7px;border-radius:99px;overflow:hidden;}
+.pc-score-fill {height:100%;border-radius:99px;background:linear-gradient(90deg,#7067EC,#4F46E5);}
+.pc-part {background:#FFF;border:1px solid #E7EBF3;border-radius:15px;padding:17px 18px 16px;
+ margin-bottom:11px;min-height:158px;box-shadow:0 6px 20px rgba(33,51,92,.025);}
+.pc-part-label {font-size:.72rem;font-weight:800;letter-spacing:.09em;color:#5147CC;text-transform:uppercase;}
+.pc-part-name {color:#23304A;font-size:1rem;font-weight:740;line-height:1.43;margin:12px 0 10px;min-height:43px;}
 .pc-part-footer {display:flex;align-items:center;justify-content:space-between;gap:8px;}
-.pc-part-price {font-weight:820;color:#caafff;font-size:1.12rem;}
-.pc-part-desc {font-size:.79rem;color:#9caecb;margin-top:9px;line-height:1.55;}
-.pc-budget-track {height:14px;border-radius:999px;background:#26364f;overflow:hidden;margin:14px 0 9px;}
-.pc-budget-fill {height:100%;border-radius:999px;background:linear-gradient(90deg,#8b79f7,#63dfdc);}
-.pc-footer {padding:22px 0 7px;margin-top:33px;border-top:1px solid var(--line);color:#91a2be;font-size:.80rem;}
-.stButton button[kind="primary"], .stFormSubmitButton button[kind="primary"] {background:linear-gradient(95deg,#7b59e6,#556de0)!important;
- color:white!important;border:0!important;border-radius:11px!important;font-weight:750!important;box-shadow:0 7px 24px rgba(92,78,196,.30);}
-.stButton button, .stDownloadButton button { border-radius:11px!important;}
-[data-testid="stMetric"] {background:rgba(18,32,53,.74);padding:17px;border:1px solid var(--line);border-radius:15px;}
-[data-testid="stMetricValue"] {font-size:clamp(1.15rem,2.2vw,1.9rem);}
-[data-testid="stExpander"] {border-color:rgba(172,197,232,.15);border-radius:13px;}
-@media(max-width:900px){ .pc-hero{padding:28px 24px}.pc-stat-grid{grid-template-columns:1fr}.pc-hero h1{font-size:2.45rem;} }
+.pc-part-price {font-weight:810;color:#1B8F81;font-size:1.06rem;}
+.pc-part-desc {font-size:.8rem;color:#78859B;margin-top:9px;line-height:1.5;}
+.pc-budget-track {height:11px;border-radius:999px;background:#EAEDF5;overflow:hidden;margin:12px 0 8px;}
+.pc-budget-fill {height:100%;border-radius:999px;background:linear-gradient(90deg,#5850E3,#20AF9A);}
+.pc-footer {padding:22px 0 5px;margin-top:32px;border-top:1px solid var(--line);color:#8390A5;font-size:.8rem;}
+/* Native widgets, buttons, and feedback are still Streamlit controls. */
+.stButton button[kind="primary"], .stFormSubmitButton button[kind="primary"] {background:#4F46E5!important;
+ color:#FFF!important;border:1px solid #4F46E5!important;border-radius:10px!important;font-weight:730!important;
+ box-shadow:0 5px 15px rgba(79,70,229,.15);}
+.stButton button[kind="primary"]:hover,.stFormSubmitButton button[kind="primary"]:hover {background:#4338CA!important;}
+.stButton button,.stDownloadButton button {border-radius:10px!important;}
+[data-testid="stMetric"] {background:#FFF;padding:16px;border:1px solid #E7EBF3;border-radius:13px;}
+[data-testid="stMetricLabel"] {color:#7A879E;}
+[data-testid="stMetricValue"] {font-size:clamp(1.1rem,2.2vw,1.8rem);color:#25324B;}
+[data-testid="stExpander"] {border-color:#E5E9F2;border-radius:12px;}
+[data-testid="stForm"] {border-color:#E7EBF3;border-radius:14px;}
+@media(max-width:850px){
+ .pc-hero{padding:27px 23px;}.pc-visual{display:none;}.pc-stat-grid{grid-template-columns:1fr;}
+ .pc-hero h1{font-size:2.5rem}.pc-section-desc{margin-left:0;}
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -145,9 +167,9 @@ accuracy_table = saved_model_accuracy()
 
 # Sidebar is a compact configuration panel; all substantive work stays in the main canvas.
 with st.sidebar:
-    st.markdown('<div class="pc-eyebrow">⚡ OPT / BUILD LAB</div>', unsafe_allow_html=True)
-    st.markdown("### Control center")
-    st.caption("Configure your advisor and choose the NLP extraction method.")
+    st.markdown('<div class="pc-eyebrow">✦ PC BUILD ADVISOR</div>', unsafe_allow_html=True)
+    st.markdown("### Your preferences")
+    st.caption("Pick a model and how you want to match parts.")
     st.divider()
     available = A.available_modes()
     mode = st.selectbox(
@@ -177,7 +199,7 @@ with st.sidebar:
     )
     budget_strategy = "best_value" if strategy_label == "Best Match" else "closest_to_budget"
     st.divider()
-    st.markdown("#### Model performance")
+    st.markdown("#### Model accuracy")
     st.caption("Saved offline evaluation · not live accuracy")
     if accuracy_table.empty:
         st.info("Comparable accuracy data are not available.")
@@ -198,33 +220,36 @@ with st.sidebar:
     st.caption("First OPT use downloads the official base model; CPU inference and free-host memory may be limiting.")
 
 
-# Page introduction.
+# A quiet, welcoming top section. The PC illustration is pure CSS.
 st.markdown(
-    '<section class="pc-hero">'
-    '<div class="pc-eyebrow">YOUR PERSONAL PC CONFIGURATOR · POWERED BY NLP</div>'
-    '<h1>Build smarter.<br><span>Find your perfect setup.</span></h1>'
-    '<p>Tell us what you need — in English, Malay, or Manglish. '
-    'Our advisor extracts your requirements, searches real component data, '
-    'and puts together a budget-aware PC build.</p>'
-    '<div class="pc-tags"><span class="pc-tag">✦ OPT-125M</span>'
-    '<span class="pc-tag">⌘ Natural-language input</span>'
-    '<span class="pc-tag">✓ Compatibility checks</span>'
-    '<span class="pc-tag">↗ MYR pricing</span></div></section>', unsafe_allow_html=True,
+    '<section class="pc-hero"><div class="pc-hero-copy">'
+    '<div class="pc-eyebrow">✦ YOUR PERSONAL PC ADVISOR</div>'
+    '<h1>Find the PC that <span>fits you.</span></h1>'
+    '<p>Just describe what you need. We’ll understand your budget and preferences, '
+    'then suggest compatible parts — without all the guesswork.</p>'
+    '<div class="pc-tags"><span class="pc-tag">English · Malay · Manglish</span>'
+    '<span class="pc-tag">3 NLP methods</span>'
+    '<span class="pc-tag">Budget-aware recommendations</span></div></div>'
+    '<div class="pc-visual" aria-hidden="true">'
+    '<div class="pc-visual-head">BUILD PREVIEW</div>'
+    '<div class="pc-tower"><div class="pc-fan"></div><div class="pc-fan"></div>'
+    '<div class="pc-tower-led"></div></div>'
+    '<div class="pc-visual-note">A setup built around you</div></div></section>',
+    unsafe_allow_html=True,
 )
-
 st.markdown(
     '<div class="pc-stat-grid">'
-    '<div class="pc-stat"><div class="k">3 extraction methods</div><div class="v">Rules · Few-shot · LoRA</div></div>'
-    '<div class="pc-stat"><div class="k">11 product categories</div><div class="v">Core parts + accessories</div></div>'
-    '<div class="pc-stat"><div class="k">Your input matters</div><div class="v">Review before building</div></div>'
+    '<div class="pc-stat"><div class="n">01</div><div><div class="k">First</div><div class="v">Describe your PC</div></div></div>'
+    '<div class="pc-stat"><div class="n">02</div><div><div class="k">Next</div><div class="v">Review requirements</div></div></div>'
+    '<div class="pc-stat"><div class="n">03</div><div><div class="k">Finally</div><div class="v">Explore your build</div></div></div>'
     '</div>', unsafe_allow_html=True,
 )
 
-section("01", "Tell us what you need", "Start with a sentence or try one of these examples. Typos and shorthand are welcome.")
+section("01", "Describe your PC", "Tell us your budget, purpose and preferences — even short forms are fine.")
 examples = [
-    ("🎮 Gaming setup", "i wan gamming pc bjt4.5k 2x8 ram, 1tb nvme, no moniter"),
-    ("💻 Coding & study", "Need PC for coding and study, RM3.5k, 32GB ram 512 SSD, no mouse"),
-    ("🎨 Creator workstation", "Nak PC utk editing video, bajet 6k, Ryzen CPU, 32GB RAM and 2tb SSD"),
+    ("Gaming & esports", "i wan gamming pc bjt4.5k 2x8 ram, 1tb nvme, no moniter"),
+    ("Work & study", "Need PC for coding and study, RM3.5k, 32GB ram 512 SSD, no mouse"),
+    ("Creative work", "Nak PC utk editing video, bajet 6k, Ryzen CPU, 32GB RAM and 2tb SSD"),
 ]
 ex_cols = st.columns(3)
 for idx, (label, example) in enumerate(examples):
@@ -251,13 +276,13 @@ with left:
         st.caption("We analyse your request only when you press the button. You can edit everything in step 2.")
 with right:
     st.markdown(
-        '<div class="pc-card"><div class="pc-card-kicker">⚡ How it works</div>'
-        '<div class="pc-card-value">3 simple steps</div>'
-        '<div class="pc-card-note">1. Write your requirements<br>'
-        '2. Check what NLP understood<br>'
-        '3. Generate and compare your build</div></div>', unsafe_allow_html=True,
+        '<div class="pc-card"><div class="pc-card-kicker">A LITTLE HELP</div>'
+        '<div class="pc-card-value">Not sure what to type?</div>'
+        '<div class="pc-card-note">Try: <b>gaming PC below RM4k</b><br>'
+        'Add: <b>16GB RAM + 1TB SSD</b><br>'
+        'Or: <b>taknak monitor, bajet 3k</b></div></div>', unsafe_allow_html=True,
     )
-    st.info("💡 Try natural language: ‘bjet3k’, ‘ram 2x8’, ‘1tb nvme’, ‘xnak monitor’.")
+    st.caption("Short forms and common typos are welcome. You can edit detected values before building.")
 
 if analyse:
     if not query.strip():
@@ -313,7 +338,7 @@ if analyse:
 if "parsed" in st.session_state:
     req = st.session_state["parsed"]
     rid = st.session_state["request_id"]
-    section("02", "Review extracted requirements", "Confirm budgets and component constraints before requesting a build.")
+    section("02", "Review your requirements", "Check what the model understood, then adjust anything you like.")
     m1, m2, m3 = st.columns(3)
     m1.metric("Analysis time", f"{st.session_state['analysis_seconds']:.2f}s")
     m2.metric("Detected catalogue filters", int(req.get("attribute_count", 0)))
@@ -373,7 +398,7 @@ if "parsed" in st.session_state:
                 st.dataframe(rows, hide_index=True, use_container_width=True)
 
     with st.container(border=True):
-        st.markdown("#### ⚙️ Customize your build")
+        st.markdown("#### Fine-tune your preferences")
         st.caption("NLP suggestions are pre-filled. Your corrections override the extracted values.")
         with st.form(f"review_{rid}"):
             c1, c2, c3 = st.columns(3)
@@ -429,7 +454,7 @@ if "parsed" in st.session_state:
 
 if "build_result" in st.session_state:
     result, violations = st.session_state["build_result"]
-    section("03", "Your recommended build", "A catalogue-backed configuration based on your reviewed requirements.")
+    section("03", "Your PC build", "A parts list that matches your confirmed preferences and budget.")
     if not result.get("ok", False):
         st.warning(str(result.get("message", "No matching configuration could be found.")))
         st.info("Try increasing your budget, choosing 'Any' brand, or reducing minimum memory/storage requirements.")
@@ -511,7 +536,7 @@ if "build_result" in st.session_state:
                             {"Attribute": k, "Dataset value": str(v)} for k, v in attrs.items()
                         ]), hide_index=True, use_container_width=True)
 
-section("04", "Model lab & evaluation", "Explore the historical benchmark and download recorded experiment outputs.")
+section("04", "Model comparison", "Saved evaluation results for the three requirement-extraction methods.")
 left, right = st.columns([1.15, 1], gap="large")
 with left:
     with st.container(border=True):
@@ -559,7 +584,7 @@ if st.session_state.get("analysis_history"):
         st.caption("Session history is temporary. Nothing is automatically uploaded to GitHub.")
 
 st.markdown(
-    '<div class="pc-footer">⚡ PC Build Studio · BMDS2123 NLP prototype · '
+    '<div class="pc-footer">PC Build Advisor · BMDS2123 NLP prototype · '
     'Models extract requirements; the recommendation engine checks simplified compatibility. '
     'Verify actual component fit, BIOS support and prices before purchasing.</div>',
     unsafe_allow_html=True,
