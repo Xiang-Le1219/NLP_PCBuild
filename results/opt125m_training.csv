@@ -1,2 +1,0 @@
-model,epochs,n_train,train_seconds,final_training_loss,mode,seed
-OPT125M_LoRA,3,2219,71.8388123512268,0.19375560195040073,full,42

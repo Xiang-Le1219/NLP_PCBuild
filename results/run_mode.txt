@@ -1,6 +1,0 @@
-RUN_MODEL_EVALUATION=False
-RETRAIN_EXTRACT_ADAPTER=False
-Pretrained OPT evaluated=False
-Fine-tuned OPT evaluated=False
-Pretrained error=None
-Fine-tuned error=None
