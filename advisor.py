@@ -71,6 +71,11 @@ def rule_requirements(text, data=None):
         preferences.setdefault("ram", {})["total_gb"] = {"min": rules["ram_gb"]}
     if rules.get("storage_gb"):
         preferences.setdefault("ssd", {})["capacity"] = {"min": rules["storage_gb"]}
+    # A component mentioned only to exclude it must never impose an
+    # accidental catalogue preference such as 'no white monitor'.
+    for unwanted_peripheral in ("monitor", "keyboard", "mouse"):
+        if unwanted_peripheral not in rules.get("extras", []):
+            preferences.pop(unwanted_peripheral, None)
     rules["component_preferences"] = preferences
     rules["typo_corrections"] = typo_changes
     rules["corrected_text"] = corrected

@@ -53,19 +53,64 @@ SPELLINGS = {
     "compatable": "compatible", "compatibile": "compatible",
     "power suply": "power supply", "psuu": "psu",
     "perfromance": "performance", "performace": "performance",
+    # Additional mistakes seen in informal PC hardware requests.
+    "gmae": "game", "gmaes": "games", "gamign": "gaming",
+    "gammer": "gamer", "gmaer": "gamer", "gamerz": "gamer",
+    "strreaming": "streaming", "streamng": "streaming",
+    "keybaord": "keyboard", "keybored": "keyboard", "keyboord": "keyboard",
+    "mousee": "mouse", "maus": "mouse", "mause": "mouse",
+    "mointer": "monitor", "moniter": "monitor", "mointor": "monitor",
+    "nvidai": "nvidia", "nvidea": "nvidia", "nivedia": "nvidia",
+    "ryzon": "ryzen", "rysen": "ryzen", "ryzan": "ryzen",
+    "grafic": "graphics", "grafix": "graphics", "gphcs": "graphics",
+    "raem": "ram", "ramm": "ram", "memry": "memory", "memmori": "memory",
+    "storadge": "storage", "strorage": "storage", "strg": "storage",
+    "nvmeee": "nvme", "sdd": "ssd", "sdss": "ssd", "sddrive": "ssd",
+    "bajt": "budget", "bjet": "budget", "bjt": "budget",
+    "bdgt": "budget", "budg": "budget", "budet": "budget",
+    "keje": "kerja", "keja": "kerja", "utk": "for", "fr": "for",
+    "wnt": "want", "wanna": "want", "wan": "want",
+    "gengshin": "genshin", "genhsin": "genshin", "valoo": "valorant",
+    "valoo": "valorant", "valo": "valorant", "valoant": "valorant",
+    "gensin": "genshin", "robloxz": "roblox",
+    "periperal": "peripheral", "periphrals": "peripherals",
+    "keybordless": "keyboardless",
+
 }
 
 # Canonical phrases needed by the rule/structured attribute extractors.
 # Scope aliases tightly; don't turn "4k monitor" into a monetary budget.
 PHRASES = [
     (r"\bpapan\s+kekunci\b", "keyboard"),
+    (r"\b(?:kb|k\s*/\s*b|kbd)\b", "keyboard"),
+    # 'ms' can mean milliseconds; only use it as a mouse shorthand in
+    # explicit peripheral inclusion/exclusion clauses.
+    (r"\b(?:no|without|dont need|don't need|already got|have my own)\s+ms\b", "don't need mouse"),
+    (r"\b(?:no|without|dont need|don't need|already got|have my own)\s+peripherals?\b", "don't need monitor, keyboard and mouse"),
+    (r"\b(?:no|without|dont need|don't need|already got|have my own)\s+screen\b", "don't need monitor"),
+    (r"\b(?:nvm|nevermind|never mind)\s+(?:the\s+)?(?=monitor|keyboard|mouse)\b", "don't need "),
+    (r"\b(?:don'?t|do not)\s+(?:want|include|require)\b", "don't need"),
+    (r"\b(?:got|have)\s+(?:my\s+own|one|a|an|the)\s+(?=monitor|keyboard|mouse)\b", "already have "),
+    (r"\balready\s+(?:got|owned|have)\b", "already have"),
+    (r"\b(?:no\s+need\s+for|no\s+need|dun\s+need|dunwan|dun\s+want)\b", "don't need"),
+    (r"\b(?:pls|plz|plss|thx|tq)\b", "please"),
+    (r"\b(?:w/|wif|wth)\b", "with"),
+    (r"\b(?:bcoz|cos|cuz)\b", "because"),
+    (r"\b(?:gfx|gcard|graphic card)\b", "graphics card"),
+    (r"\b(?:ram sticks?|mem)\b", "ram"),
+    (r"\b(?:dota\s*2|dota2)\b", "dota"),
+    (r"\b(?:csgo|counter\s*strike)\b", "cs2"),
+    (r"\b(?:msia|malaysia)\s+ringgit\b", "ringgit"),
+    (r"\b(?:ribu\s+ringgit)\b", "ribu"),
+    (r"\b(?:pc\s*tower|system\s*unit|desktop\s*tower)\b", "pc tower"),
+
     (r"\btetikus\b", "mouse"),
     (r"\bskrin\b", "monitor"),
     (r"\bkomputer\b", "computer"),
     (r"\bmemori\b", "memory"),
     (r"\b(?:utk|untk|untuk)\b", "for"),
     (r"\b(?:bawah|bwh|kurang\s+dari(?:pada)?)\b", "under"),
-    (r"\b(?:lebih\s+kurang|lebih\s+kurang\s+dalam)\b", "around"),
+    (r"\b(?:lebih\s+kurang\s+dalam|lebih\s+kurang)\b", "around"),
     (r"\b(?:tak\s+payah|tak\s+perlu|tak\s+nak|x\s*nak|xnak)\b", "don't need"),
     (r"\b(?:jgn|jangan)\b", "don't"),
     (r"\b(?:nak|mahu|mau)\b", "want"),
@@ -75,8 +120,12 @@ PHRASES = [
     (r"\b(?:solid\s+state\s+drive)\b", "ssd"),
     (r"\b(?:m\s*\.\s*2\s+nvme)\b", "nvme"),
     (r"\b(?:gigs?|gigabytes?)\b", "gb"),
-    (r"\b(?:terabytes?|teras?)\b", "tb"),
+    (r"\b(?:terabytes?|teras?|tera)\b", "tb"),
     (r"\b(?:not\s+more\s+than|no\s+more\s+than)\b", "under"),
+    (r"\b(?:maximum|cap)\s+(?:of\s+)?(?=rm\s*\d|\d+(?:\.\d+)?\s*k\b)", "max "),
+    (r"\b(?:in\s+the\s+range\s+of|roughly|abt|approx)\b", "around"),
+    (r"\b(?:for\s+work\s+and\s+study|kerja\s+pejabat)\b", "office"),
+
 ]
 
 VOCAB = set(SPELLINGS.values()) | {
@@ -132,6 +181,27 @@ def normalize(text: str):
     """Return (canonical string, human-readable change records)."""
     original = str(text or "")
     result = original.replace("’", "'").replace("×", "x")
+    # Safe colloquial "w/" = "with" (avoid treating watts / model names as words).
+    result = re.sub(r"(?i)\bw\s*/\s*(?=[a-z0-9])", "with ", result)
+    # Join ultra-common budget shorthand with a following value ('bjt3k').
+    result = re.sub(r"(?i)\b(bjt|bjet|bajt|bgt|bdgt|budgt|bajet|budget)(?=\d)", r"\1 ", result)
+    # Explicitly written quantity words, only in numerical hardware context.
+    for words, digits in (("one", "1"), ("two", "2"), ("three", "3"),
+                          ("four", "4"), ("eight", "8"), ("sixteen", "16"),
+                          ("thirty two", "32"), ("thirty-two", "32")):
+        result = re.sub(rf"(?i)\b{re.escape(words)}\s+(?=(?:tb|gb|terabytes?|gigabytes?|gigs?)\b)", digits + " ", result)
+    # Use word boundaries when splitting quantities. Do NOT modify model codes
+    # such as RTX4060, R5-5600G, DDR5-6000 or storage model IDs.
+    result = re.sub(r"(?i)(?<=\d)(?=ribu\b)", " ", result)
+    result = re.sub(r"(?i)\b(\d+(?:\.\d+)?)\s*[-]?\s*(gb|tb|g|t)(?=(?:ram|ssd|nvme|storage|mem)\b)", r"\1\2 ", result)
+    result = re.sub(r"(?i)\b(\d{1,3})\s*g(?=\s*(?:ram|memory|ssd|nvme)\b)", r"\1gb", result)
+    result = re.sub(r"(?i)\b(\d+)\s*gb\s*(?:of\s+)?mem\b", r"\1gb memory", result)
+    result = re.sub(r"(?i)\b(\d+)\s*gigs?\b", r"\1gb", result)
+    result = re.sub(r"(?i)\b(\d+)\s*gb\s*\+\s*", r"\1gb and ", result)
+    result = re.sub(r"(?i)\b(\d+)\s*\*\s*(\d+)\s*gb\b", r"\1x\2gb", result)
+    # RM followed by a numeric amount is currency, not a PC component.
+    # Never rewrite 'rm' in '16g rm' as RAM: it is ambiguous.
+
     # Match product requirements regardless of omitted whitespace.
     result = re.sub(r"(?i)\b(ram|ssd|nvme|budget|bajet)(?=\d)", r"\1 ", result)
     result = re.sub(r"(?i)(?<=\d)(gb|tb)(?=(?:ram|ssd|nvme)\b)", r"\1 ", result)
@@ -165,6 +235,10 @@ def normalize(text: str):
     # ``16GBRAM`` or ``1TBSSD`` are now readable by the capacity parser.
     result = re.sub(r"(?i)\b(\d+(?:\.\d+)?)\s*(gb|tb)\s*(ram|ssd|nvme)\b",
                     r"\1\2 \3", result)
+    # Merge common explicit capacity forms without touching '4k monitor'
+    # (which indicates resolution, not a budget).
+    result = re.sub(r"(?i)\b(\d+(?:\.\d+)?)\s*tb\b", r"\1tb", result)
+    result = re.sub(r"(?i)\b(\d+(?:\.\d+)?)\s*gb\b", r"\1gb", result)
     result = re.sub(r"\s{2,}", " ", result).strip()
     changes = ([{"original": original, "corrected": result}] if result != original else [])
     return result, changes

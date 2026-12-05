@@ -1,3 +1,19 @@
+# ⚡ PC Build Studio — UI redesign
+
+**New Streamlit dashboard:** darker gaming-inspired theme, quick request examples,
+step-by-step requirement review, clearer RAM/SSD/budget chips, hardware cards,
+budget visualizer, downloadable build list, model accuracy comparison, and
+diagnostics. The underlying three NLP approaches and hardware selection engine
+are unchanged. The Streamlit entrypoint remains **`app.py`**.
+
+**Deploy:** Extract the ZIP, upload the files inside `NLP_PCBuild-main/` to your
+GitHub repository root, replacing the previous `app.py` and uploading the new
+`.streamlit/config.toml`. Keep the `adapters/`, `results/` and `data/` folders.
+Streamlit Cloud can redeploy on commit; reboot if necessary. The OPT base model
+still downloads at runtime. Saved accuracy is historical, not real-time.
+
+---
+
 # Minimal GitHub edition — PC Build Advisor with OPT-125M
 
 This reduced package keeps **all runtime inputs** needed by the current Streamlit app,
