@@ -218,6 +218,27 @@ def _nearest_component_for_span(text, comp_positions, start, end=None, max_dista
     boundary, so ``black mouse, white case`` assigns each colour correctly.
     """
     end = start if end is None else end
+    # When optional products (headsets, webcams, speakers, etc.) are also
+    # mentioned, their nearby attributes must not leak into PC components.
+    # For example, "27-inch monitor and 1080p webcam" must not force a
+    # 1080p monitor, or "wireless headset" a wireless keyboard.
+    midpoint = (start + end) / 2
+    core_distance = min(
+        (abs(midpoint - pos) for positions in comp_positions.values() for pos in positions),
+        default=float("inf"),
+    )
+    try:
+        from full_catalog import ADDON_ALIASES
+        optional_distance = min(
+            (abs(midpoint - (m.start() + m.end())/2)
+             for phrases in ADDON_ALIASES.values() for phrase in phrases
+             for m in re.finditer(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", text)),
+            default=float("inf"),
+        )
+        if optional_distance < core_distance and optional_distance <= 35:
+            return None
+    except ImportError:
+        pass  # catalogue module is optional outside the deployed app
     previous = []
     following = []
 
@@ -527,8 +548,11 @@ def extract_component_preferences(text, data):
             "4k": "3840,2160", "uhd": "3840,2160",
         }
         for phrase, value in resolution_map.items():
-            if re.search(rf"\b{re.escape(phrase)}\b", low):
-                prefs.setdefault("monitor", {})["resolution"] = {"eq": value}
+            for match in re.finditer(rf"\b{re.escape(phrase)}\b", low):
+                if _nearest_component_for_span(low, positions, match.start(), match.end()) == "monitor":
+                    prefs.setdefault("monitor", {})["resolution"] = {"eq": value}
+                    break
+            if "resolution" in prefs.get("monitor", {}):
                 break
 
     # Backlit mentioned without a colour uses any available backlit option.

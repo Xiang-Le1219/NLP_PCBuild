@@ -21,6 +21,8 @@ import streamlit as st
 import advisor as A
 import evaluation_summary as V
 import pc_engine as E
+import full_catalog as FC
+import review_requirements as RR
 
 
 st.set_page_config(
@@ -70,6 +72,13 @@ h1,h2,h3{letter-spacing:-.03em;color:#1B2940;}
 .pc-score-head b{color:#233451;}
 .pc-scores{display:grid;gap:15px;}
 .pc-note{color:#78869B;font-size:.77rem;line-height:1.6;}
+.pc-review-band{background:linear-gradient(110deg,#F0F3FF,#F8FAFE);border:1px solid #DCE3F7;
+ border-radius:14px;padding:12px 16px;margin:8px 0 13px;}
+.pc-review-band b{color:#29335D;font-size:.85rem;}
+.pc-review-band p{color:#687793;font-size:.79rem;margin:4px 0 0;}
+.pc-review-count{display:inline-block;border-radius:20px;padding:3px 8px;
+ background:#E7F7F0;color:#176B55;font-weight:750;font-size:.73rem;margin-left:8px;}
+
 /* Each page gets its own palette. */
 .pc-section-blue{background:linear-gradient(180deg,#F4F7FF,#FFFFFF);border:1px solid #DEE7FA;border-radius:15px;padding:18px;}
 .pc-section-mint{background:linear-gradient(180deg,#EFF9F7,#FFFFFF);border:1px solid #D8EFE9;border-radius:15px;padding:18px;}
@@ -147,15 +156,30 @@ def model_scores() -> pd.DataFrame:
 engine = get_engine()
 accuracy = model_scores()
 
+@st.cache_resource(show_spinner=False)
+def get_full_catalogue():
+    return FC.read_catalogue(A.ROOT / "csv")
+
+catalogue = get_full_catalogue()
+
+
+def addon_map():
+    return st.session_state.setdefault("selected_addons", {})
+
+
+def label_for(category):
+    return FC.LABELS.get(category, E.CAT_LABEL.get(category, category.replace("-", " ").title()))
+
+
 # Inspired by the uploaded CyberShield reference: small logo + top-level page nav.
-PAGES = ("Build PC", "Model Evaluation", "About")
+PAGES = ("Build PC", "Full Catalogue", "Model Evaluation", "About")
 page_to_open = st.session_state.pop("_main_go_to", None)
 if page_to_open in PAGES:
     st.session_state["main_page"] = page_to_open
 if st.session_state.get("main_page") not in PAGES:
     st.session_state["main_page"] = PAGES[0]
 
-brand, nav_a, nav_b, nav_c = st.columns([3.4, 1.15, 1.5, .95], gap="small")
+brand, nav_a, nav_b, nav_c, nav_d = st.columns([3.2, 1.1, 1.45, 1.65, .85], gap="small")
 with brand:
     st.markdown(
         '<div class="pc-brand"><div class="pc-brand-icon">🖥️</div><div>'
@@ -163,7 +187,7 @@ with brand:
         '<div class="pc-brand-sub">Natural language PC recommendations · OPT-125M</div>'
         '</div></div>', unsafe_allow_html=True,
     )
-for column, page_label in zip((nav_a, nav_b, nav_c), PAGES):
+for column, page_label in zip((nav_a, nav_b, nav_c, nav_d), PAGES):
     with column:
         active = st.session_state["main_page"] == page_label
         if st.button(("● " if active else "") + page_label,
@@ -259,6 +283,7 @@ if page == "Build PC":
                     "parsed": req, "source": source, "raw": raw, "field_report": report,
                     "analysis_seconds": elapsed, "parsed_query": query,
                     "request_id": st.session_state.get("request_id", 0) + 1,
+                    "suggested_addons": FC.detect_addon_mentions(query),
                 })
                 st.session_state.pop("build_result", None)
                 st.session_state.pop("build_confirmed", None)
@@ -285,7 +310,20 @@ if page == "Build PC":
                 go_to(STEPS[0])
         else:
             req = st.session_state["parsed"]
-            small_title("Make sure we understood you", "Correct anything below before generating your build.")
+            small_title("Review every detected requirement", "All extracted component preferences appear here—not just RAM, SSD and brands. Edit or remove them before building.")
+            original = st.session_state.get("parsed_query", "")
+            with st.expander("Your full original description", expanded=False):
+                st.write(original)
+            detail_rows = RR.rows_for_review(req.get("component_preferences", {}), engine.d)
+            addon_mentions = st.session_state.get("suggested_addons", [])
+            st.markdown(
+                '<div class="pc-review-band"><b>Detected from your description</b>'
+                f'<span class="pc-review-count">{len(detail_rows)} detailed specifications</span>'
+                f'<span class="pc-review-count">{len(addon_mentions)} optional categories</span>'
+                '<p>The basic requirements are below, followed by every supported detailed condition. '
+                'Only available catalogue attributes can be enforced. Unrecognized wishes should be checked manually.</p></div>',
+                unsafe_allow_html=True,
+            )
             core = [
                 ("Purpose", str(req.get("use_case", "general")).replace("_", " ").title()),
                 ("Budget", f"{req.get('currency','MYR')} {float(req.get('budget') or 0):,.0f}"),
@@ -293,6 +331,8 @@ if page == "Build PC":
                 ("SSD", f"{req['storage_gb']} GB" if req.get("storage_gb") else "Auto"),
                 ("CPU", str(req.get("cpu_brand", "any")).title()),
                 ("GPU", str(req.get("gpu_brand", "any")).title()),
+                ("Case", "Compact" if req.get("compact") else "Standard / Auto"),
+                ("Peripherals", ", ".join(map(str.title, req.get("extras", []))) or "None requested"),
             ]
             st.markdown(
                 '<div style="margin:2px 0 11px">' + ''.join(
@@ -311,7 +351,59 @@ if page == "Build PC":
                 st.warning("No dedicated GPU was requested. The current hardware rules cannot strictly guarantee this; inspect the parts list.")
 
             rid = st.session_state["request_id"]
+            # Additional accessories are described separately: their catalogue
+            # can be searched, but arbitrary spoken properties are NOT silently
+            # treated as verified compatibility filters.
+            context_rows = RR.addon_context(original, addon_mentions)
+            if context_rows:
+                st.markdown("**Additional accessories mentioned in your request**")
+                st.dataframe(pd.DataFrame(context_rows), hide_index=True,
+                             use_container_width=True,
+                             height=min(185, 37 * (len(context_rows) + 1)))
+            st.markdown("**Optional accessories from your full dataset**")
+            auto_default = st.session_state.get("suggested_addons", [])
+            suggested = st.multiselect(
+                "Include other components (you can edit these suggestions)",
+                list(FC.ADDON_CATEGORIES), default=auto_default,
+                format_func=label_for, key=f"addon_categories_{rid}",
+                help="These optional categories are selected from the original CSV catalogue. Physical/connector compatibility isn't guaranteed.",
+            )
+            manual = list(addon_map().values())
+            candidates = {x["category"]: x for x in manual}
+            for cat in suggested:
+                if cat not in candidates:
+                    item = FC.suggested_addon(catalogue, cat, st.session_state.get("parsed_query", ""))
+                    if item:
+                        candidates[cat] = item
+            if suggested or manual:
+                addon_rows = [{"Type": label_for(i['category']),
+                               "Product": i['name'], "Price (RM)": round(i['price_myr'], 2)}
+                              for i in candidates.values()]
+                if addon_rows:
+                    st.dataframe(pd.DataFrame(addon_rows), hide_index=True,
+                        use_container_width=True, height=min(230, 36 * (len(addon_rows) + 1)))
+                    st.caption("Suggested categories use the lowest-priced item meeting supported explicit attributes (e.g. wireless headset); for other detailed preferences choose a specific product in Full Catalogue. Accessory prices are deducted before the PC build is selected.")
+                excluded = [label_for(c) for c in suggested if c not in candidates]
+                if excluded:
+                    st.warning("No priced product matching the detected requirements is available for: " + ", ".join(excluded))
+                if st.button("Search or replace optional products in Full Catalogue", key=f"more_options_{rid}"):
+                    st.session_state["main_page"] = "Full Catalogue"
+                    st.rerun()
+            # A searchable schema of the remaining attributes lets users add
+            # constraints even when the NLP did not extract them automatically.
+            extra_fields = RR.additional_fields(engine.d, req.get("component_preferences", {}))
+            with st.expander("+ Add more component specifications from the dataset"):
+                extra_selected = st.multiselect(
+                    "Select one or more available specifications",
+                    list(extra_fields), format_func=lambda x: extra_fields[x],
+                    key=f"additional_fields_{rid}",
+                    help="Choose any attribute in the cleaned 11-category PC-building catalogue.",
+                )
+                if any(c == "price" for _, c in extra_selected):
+                    st.caption("Component price attributes are in original dataset USD, not MYR.")
+
             with st.form(f"review_form_{rid}"):
+                st.markdown("**Main requirements**")
                 c1, c2, c3, c4 = st.columns(4, gap="medium")
                 uses = list(E.USE_CASES)
                 detected_use = req.get("use_case", "general")
@@ -340,12 +432,63 @@ if page == "Build PC":
                 gpu_brand = c3.selectbox("GPU brand", gpus, index=gpus.index(gpu) if gpu in gpus else 0)
                 compact = c4.checkbox("Compact case", value=bool(req.get("compact", False)))
 
-                ext, submit = st.columns([2.1, 1], gap="medium")
-                extras = ext.multiselect("Include accessories", ["monitor", "keyboard", "mouse"],
-                    default=[x for x in req.get("extras", []) if x in {"monitor", "keyboard", "mouse"}])
-                with submit:
-                    st.markdown('<div style="height:23px"></div>', unsafe_allow_html=True)
-                    build = st.form_submit_button("Generate PC build  →", type="primary", use_container_width=True)
+                extras = st.multiselect("Include PC peripherals",
+                    ["monitor", "keyboard", "mouse"],
+                    default=[x for x in req.get("extras", []) if x in {"monitor", "keyboard", "mouse"}],
+                    help="Only selected peripherals are included in the core PC build.")
+
+                st.markdown("**Every detected component specification**")
+                if detail_rows:
+                    st.caption("Edit the comparison/value, or uncheck Use to remove a constraint. "
+                               "The following fields come directly from your analysed description.")
+                    edited_rows = st.data_editor(
+                        pd.DataFrame(detail_rows), key=f"editable_specs_{rid}",
+                        hide_index=True, use_container_width=True,
+                        height=min(315, 37 * (len(detail_rows) + 1)),
+                        column_config={
+                            "Use": st.column_config.CheckboxColumn("Use", help="Apply this filter to PC selection"),
+                            "Component": st.column_config.TextColumn("Component"),
+                            "Attribute": st.column_config.TextColumn("Detected specification", width="medium"),
+                            "Operator": st.column_config.SelectboxColumn("Rule", options=list(RR.OPERATORS), required=True),
+                            "Value": st.column_config.TextColumn("Requested value"),
+                            "Dataset status": st.column_config.TextColumn("Availability"),
+                            "Column": None,
+                        },
+                        disabled=["Component", "Attribute", "Dataset status", "Column"],
+                        num_rows="fixed",
+                    )
+                else:
+                    edited_rows = []
+                    st.caption("No extra component properties were detected. You can still add them above.")
+
+                additions = {}
+                if extra_selected:
+                    st.markdown("**Additional specifications you selected**")
+                    for comp, field in extra_selected:
+                        label, kind = RR.SCHEMA[(comp, field)]
+                        if kind == "number":
+                            ops = ["min", "max", "eq"]
+                        elif kind == "bool":
+                            ops = ["eq", "not_empty"]
+                        else:
+                            ops = ["contains", "eq", "in", "not_empty"]
+                        a, b, c = st.columns([1.6, 1, 1.6], gap="small")
+                        a.write(extra_fields[(comp, field)])
+                        op = b.selectbox("Comparison", ops, key=f"add_op_{rid}_{comp}_{field}")
+                        value = c.text_input("Value", key=f"add_val_{rid}_{comp}_{field}",
+                                             placeholder="True / False" if kind == "bool" else "Enter value",
+                                             disabled=(op == "not_empty"))
+                        additions[(comp, field)] = (op, value)
+                st.markdown("**Any other wishes**")
+                unverified_notes = st.text_area(
+                    "Special preferences not covered by the detected fields (optional)",
+                    key=f"unverified_notes_{rid}", height=75,
+                    placeholder="E.g. quiet build, exact brand not in dataset, special appearance…",
+                    help="Saved with your reviewed requirements but not automatically enforced by the compatibility engine.",
+                )
+                if unverified_notes.strip():
+                    st.caption("These notes are saved for review; the current recommendation algorithm cannot guarantee them.")
+                build = st.form_submit_button("Generate PC build  →", type="primary", use_container_width=True)
 
             with st.expander("Advanced: extraction details and JSON"):
                 st.caption(f"Method used: {st.session_state['source']} · "
@@ -363,25 +506,44 @@ if page == "Build PC":
                         json.dumps(history[-1], ensure_ascii=False, indent=2, default=str),
                         file_name="pc_advisor_last_nlp_prediction.json", mime="application/json")
             if build:
-                confirmed = dict(req)
-                confirmed.update({
-                    "use_case": use, "budget": budget, "currency": currency,
-                    "cpu_brand": cpu_brand, "gpu_brand": gpu_brand,
-                    "ram_gb": ram or None, "storage_gb": storage or None,
-                    "extras": extras, "compact": compact,
-                    "budget_strategy": budget_strategy,
-                })
-                st.session_state.pop("build_result", None)
                 try:
-                    with st.spinner("Selecting compatible parts…"):
-                        result, violations = A.recommend(engine, confirmed)
-                    st.session_state["build_result"] = result, violations
-                    st.session_state["build_confirmed"] = confirmed
-                except Exception:
-                    logging.exception("Recommendation failed")
-                    st.error("Could not generate a build. See deployment logs for details.")
+                    confirmed_preferences = RR.merge_review(
+                        req.get("component_preferences", {}), edited_rows,
+                        engine.d, additions=additions,
+                    )
+                except ValueError as exc:
+                    st.error(f"Please correct the detailed specification: {exc}")
                 else:
-                    go_to(STEPS[2])
+                    confirmed = dict(req)
+                    confirmed.update({
+                        "use_case": use, "budget": budget, "currency": currency,
+                        "cpu_brand": cpu_brand, "gpu_brand": gpu_brand,
+                        "ram_gb": ram or None, "storage_gb": storage or None,
+                        "extras": extras, "compact": compact,
+                        "budget_strategy": budget_strategy,
+                        "component_preferences": confirmed_preferences,
+                        "additional_notes_unverified": unverified_notes.strip(),
+                        "selected_addon_categories": list(suggested),
+                    })
+                    st.session_state["reviewed_constraints"] = confirmed_preferences
+                    st.session_state.pop("build_result", None)
+                    try:
+                        with st.spinner("Selecting compatible parts and reserving optional accessory costs…"):
+                            extras_selected = {v['category']: v for v in addon_map().values()}
+                            for extra_cat in suggested:
+                                if extra_cat not in extras_selected:
+                                    candidate = FC.suggested_addon(catalogue, extra_cat, st.session_state.get("parsed_query", ""))
+                                    if candidate:
+                                        extras_selected[extra_cat] = candidate
+                            result, violations = FC.recommend_with_addons(
+                                engine, confirmed, list(extras_selected.values()))
+                        st.session_state["build_result"] = result, violations
+                        st.session_state["build_confirmed"] = confirmed
+                    except Exception:
+                        logging.exception("Recommendation failed")
+                        st.error("Could not generate a build. See deployment logs for details.")
+                    else:
+                        go_to(STEPS[2])
 
     elif view == STEPS[2]:
         if "build_result" not in st.session_state:
@@ -392,6 +554,25 @@ if page == "Build PC":
         else:
             result, violations = st.session_state["build_result"]
             small_title("Your recommended PC", "A compact overview of the selected components and budget.")
+            with st.expander("Confirmed requirements used to generate this build"):
+                confirmed = st.session_state.get("build_confirmed", {})
+                core_only = {k: confirmed.get(k) for k in (
+                    "use_case", "budget", "currency", "cpu_brand", "gpu_brand",
+                    "ram_gb", "storage_gb", "extras", "compact", "budget_strategy",
+                    "selected_addon_categories",
+                )}
+                st.json(core_only)
+                reviewed = RR.rows_for_review(confirmed.get("component_preferences", {}), engine.d)
+                if reviewed:
+                    st.dataframe(pd.DataFrame(reviewed), hide_index=True, use_container_width=True)
+                if confirmed.get("additional_notes_unverified"):
+                    st.warning("Other user notes (not automatically enforced): " + confirmed["additional_notes_unverified"])
+                st.download_button(
+                    "Download confirmed requirements (JSON)",
+                    json.dumps(confirmed, ensure_ascii=False, indent=2, default=str),
+                    file_name="pc_advisor_confirmed_requirements.json",
+                    mime="application/json", key="download_confirmed_review",
+                )
             if not result.get("ok", False):
                 st.warning(str(result.get("message", "No compatible build found under these requirements.")))
                 st.caption("Try a larger budget, Any CPU/GPU brand or more flexible minimum RAM/SSD.")
@@ -412,7 +593,7 @@ if page == "Build PC":
                 with table:
                     st.markdown("**PC components**")
                     parts = pd.DataFrame([{
-                        "Component": E.CAT_LABEL.get(i.get("category", ""), i.get("category", "")),
+                        "Component": label_for(i.get("category", "")),
                         "Selected product": i.get("name", ""),
                         "RM": round(float(i.get("price_myr") or 0), 2),
                     } for i in items])
@@ -437,11 +618,13 @@ if page == "Build PC":
                     if violations:
                         st.error("Compatibility flags: " + "; ".join(map(str, violations)))
                     else:
-                        st.caption("✓ Passed the prototype's simplified compatibility checks")
+                        st.caption("✓ Core PC passed the prototype's simplified compatibility checks")
+                    if result.get("add_on_total_myr"):
+                        st.info(f"Optional accessories: RM {result['add_on_total_myr']:,.2f}. Their physical, electrical and software compatibility is not verified.")
                     categories = [i.get("category", "") for i in items]
                     if categories:
                         chosen = st.selectbox("Inspect one component", categories,
-                            format_func=lambda x: E.CAT_LABEL.get(x, x))
+                            format_func=label_for)
                         item = next((i for i in items if i.get("category") == chosen), None)
                         if item:
                             st.markdown(f"**{esc(item.get('name', ''))}**")
@@ -453,8 +636,83 @@ if page == "Build PC":
                     for note in result.get("warnings", []):
                         st.warning(str(note))
                     for i in items:
-                        st.markdown(f"**{E.CAT_LABEL.get(i.get('category'), i.get('category'))}: {i.get('name', '')}**")
+                        st.markdown(f"**{label_for(i.get('category', ''))}: {i.get('name', '')}**")
                         st.caption(str(i.get("spec", "")))
+
+elif page == "Full Catalogue":
+    st.markdown(
+        '<div class="pc-page-intro"><h1>Explore all 25 hardware categories.</h1>'
+        '<p>Search original catalogue products and every source attribute. '
+        'Add optional priced accessories to your PC build; keep compatibility checks separate.</p></div>',
+        unsafe_allow_html=True,
+    )
+    cover = FC.coverage(catalogue)
+    c1, c2, c3 = st.columns(3, gap="small")
+    c1.metric("Product categories", len(catalogue))
+    c2.metric("Original catalogue rows", f"{len_total:,}" if (len_total := int(cover['Products'].sum())) else "0")
+    c3.metric("Products with prices", f"{int(cover['Priced products'].sum()):,}")
+    with st.expander("See coverage and which categories are checked for core PC compatibility"):
+        st.dataframe(cover, hide_index=True, use_container_width=True, height=360)
+    all_categories = sorted(catalogue, key=label_for)
+    cat = st.selectbox("Category", all_categories,
+                       format_func=lambda x: f"{label_for(x)} ({len(catalogue[x]):,})")
+    name_col, price_col = st.columns([2.3, 1], gap="small")
+    keyword = name_col.text_input("Search any original product field", placeholder="E.g. RGB, wireless, 144Hz, 4K, Logitech, DDR5")
+    price_limit = price_col.number_input("Maximum price (RM; 0 = all)",
+                                         min_value=0, max_value=100000, step=100, value=0)
+    attr_fields = ["(Any attribute)"] + [c for c in catalogue[cat].columns if not c.startswith('_')]
+    field_col, find_col = st.columns([1.05, 2], gap="small")
+    field = field_col.selectbox("Filter one specific field", attr_fields)
+    field_value = find_col.text_input("Field contains", disabled=(field == "(Any attribute)"),
+                                     placeholder="E.g. Black, 500, IPS, Bluetooth")
+    only_priced = st.checkbox("Only show products with a usable price", value=False)
+    data = FC.search(catalogue, cat, keyword, price_limit or None,
+                     "" if field == "(Any attribute)" else field,
+                     field_value, only_priced=only_priced)
+    st.caption(f"Showing the first {min(len(data), 150):,} of {len(data):,} matching source rows. "
+               "All original fields are searchable; no dataset category has been excluded.")
+    display = data.head(150).drop(columns=['_row_id', '_price_numeric']).copy()
+    if 'price' in display:
+        display.insert(min(2, len(display.columns)), 'Estimate (RM)',
+                       pd.to_numeric(display['price'], errors='coerce') * E.USD_TO_MYR)
+    st.dataframe(display, hide_index=True, use_container_width=True, height=300)
+    if len(data):
+        st.download_button("↓ Download all filtered rows (CSV)",
+            data.drop(columns=['_row_id', '_price_numeric']).to_csv(index=False).encode('utf-8'),
+            file_name=f"catalogue_{cat}_filtered.csv", mime="text/csv")
+    if cat in FC.ADDON_CATEGORIES:
+        st.markdown("**Choose an optional product for your PC build**")
+        priced = data[data['_price_numeric'].gt(0)].head(150)
+        if len(priced):
+            option_ids = priced['_row_id'].astype(int).tolist()
+            labels = {int(r['_row_id']): f"{r['name']} — RM {float(r['_price_numeric']) * E.USD_TO_MYR:,.2f}"
+                      for _, r in priced.iterrows()}
+            selected_id = st.selectbox("Selected product", option_ids,
+                                       format_func=lambda idx: labels[idx], key=f"catalogue_sel_{cat}")
+            if st.button("＋ Add product to my PC build", type="primary"):
+                item = FC.product_to_addon(catalogue, cat, selected_id)
+                addon_map()[cat] = item
+                st.success(f"Added {item['name']} (RM {item['price_myr']:,.2f}) to your build. Review the budget in Build PC.")
+        else:
+            st.info("No priced products match your search. Unpriced items can still be viewed above, but cannot be added to a budgeted build.")
+    else:
+        st.info("This is a core PC category. The compatibility engine chooses from its cleaned eligible models. Full source rows are visible here for research, but choosing an unvalidated raw item cannot override PC compatibility checks.")
+    st.markdown("**Selected optional products**")
+    chosen_addons = addon_map()
+    if not chosen_addons:
+        st.caption("No optional products selected yet.")
+    else:
+        for cc, it in list(chosen_addons.items()):
+            label_col, del_col = st.columns([5, 1])
+            label_col.write(f"{label_for(cc)}: {it['name']} · RM {it['price_myr']:,.2f}")
+            if del_col.button("Remove", key="deladdon_" + cc):
+                chosen_addons.pop(cc)
+                st.rerun()
+        st.caption("The PC compatibility engine validates core parts. Optional add-on compatibility remains unverified.")
+        if st.button("← Return to PC builder", type="primary"):
+            st.session_state["main_page"] = "Build PC"
+            st.session_state["pc_view"] = STEPS[1] if "parsed" in st.session_state else STEPS[0]
+            st.rerun()
 
 elif page == "Model Evaluation":
     st.markdown(
