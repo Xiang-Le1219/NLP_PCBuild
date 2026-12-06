@@ -200,8 +200,9 @@ page = st.session_state["main_page"]
 
 # Values are persisted even while the user switches between pages or steps.
 mode = st.session_state.get("nlp_mode", A.available_modes()[0])
-strategy_label = st.session_state.get("strategy_choice", "Best Match")
-budget_strategy = "best_value" if strategy_label == "Best Match" else "closest_to_budget"
+# Default recommendation mode: favour requirement fit and value, not spending
+# as close as possible to the user's maximum budget.
+budget_strategy = "best_value"
 STEPS = ("1 · Describe", "2 · Review", "3 · Your build")
 if page == "Build PC":
     st.markdown(
@@ -226,8 +227,14 @@ if page == "Build PC":
                                 key="nlp_mode",
                                 help="Rule-based, few-shot OPT or trained LoRA OPT.")
         with style_col:
-            strategy_label = st.selectbox("Build strategy",
-                                ["Best Match", "Closest under budget"], key="strategy_choice")
+            st.markdown(
+                '<div class="pc-soft" style="padding:12px 14px">'
+                '<div class="pc-soft-k">Recommendation style</div>'
+                '<div style="font-weight:750;color:#293B65;margin-top:4px">✓ Best Match</div>'
+                '<div style="font-size:.74rem;color:#6B7890;margin-top:3px">'
+                'Fits your needs without trying to spend the entire budget.</div></div>',
+                unsafe_allow_html=True,
+            )
         st.caption("Fine-tuned adapter: " + ("available" if A.adapter_ready("extract") else "not found") +
                    " · OPT modes may download the base model on first use.")
         examples = (
@@ -389,18 +396,8 @@ if page == "Build PC":
                 if st.button("Search or replace optional products in Full Catalogue", key=f"more_options_{rid}"):
                     st.session_state["main_page"] = "Full Catalogue"
                     st.rerun()
-            # A searchable schema of the remaining attributes lets users add
-            # constraints even when the NLP did not extract them automatically.
-            extra_fields = RR.additional_fields(engine.d, req.get("component_preferences", {}))
-            with st.expander("+ Add more component specifications from the dataset"):
-                extra_selected = st.multiselect(
-                    "Select one or more available specifications",
-                    list(extra_fields), format_func=lambda x: extra_fields[x],
-                    key=f"additional_fields_{rid}",
-                    help="Choose any attribute in the cleaned 11-category PC-building catalogue.",
-                )
-                if any(c == "price" for _, c in extra_selected):
-                    st.caption("Component price attributes are in original dataset USD, not MYR.")
+            # Only show requirements detected from the description.
+            # Users can edit or disable them below; no manual schema picker.
 
             with st.form(f"review_form_{rid}"):
                 st.markdown("**Main requirements**")
@@ -459,26 +456,8 @@ if page == "Build PC":
                     )
                 else:
                     edited_rows = []
-                    st.caption("No extra component properties were detected. You can still add them above.")
+                    st.caption("No additional component specifications were detected in your description.")
 
-                additions = {}
-                if extra_selected:
-                    st.markdown("**Additional specifications you selected**")
-                    for comp, field in extra_selected:
-                        label, kind = RR.SCHEMA[(comp, field)]
-                        if kind == "number":
-                            ops = ["min", "max", "eq"]
-                        elif kind == "bool":
-                            ops = ["eq", "not_empty"]
-                        else:
-                            ops = ["contains", "eq", "in", "not_empty"]
-                        a, b, c = st.columns([1.6, 1, 1.6], gap="small")
-                        a.write(extra_fields[(comp, field)])
-                        op = b.selectbox("Comparison", ops, key=f"add_op_{rid}_{comp}_{field}")
-                        value = c.text_input("Value", key=f"add_val_{rid}_{comp}_{field}",
-                                             placeholder="True / False" if kind == "bool" else "Enter value",
-                                             disabled=(op == "not_empty"))
-                        additions[(comp, field)] = (op, value)
                 st.markdown("**Any other wishes**")
                 unverified_notes = st.text_area(
                     "Special preferences not covered by the detected fields (optional)",
@@ -509,7 +488,7 @@ if page == "Build PC":
                 try:
                     confirmed_preferences = RR.merge_review(
                         req.get("component_preferences", {}), edited_rows,
-                        engine.d, additions=additions,
+                        engine.d,
                     )
                 except ValueError as exc:
                     st.error(f"Please correct the detailed specification: {exc}")

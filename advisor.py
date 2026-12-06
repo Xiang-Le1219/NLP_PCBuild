@@ -191,7 +191,7 @@ def recommend(engine, req):
         norm["component_preferences"].setdefault(comp, {}).pop("brand", None)
         if norm.get(key) in {"amd", "intel", "nvidia"}:
             norm["component_preferences"][comp]["brand"] = {"eq": norm[key]}
-    norm["budget_strategy"] = original.get("budget_strategy", "closest_to_budget")
+    norm["budget_strategy"] = original.get("budget_strategy", "best_value")
     norm["budget_is_default"] = bool(original.get("budget_is_default", False))
     if original.get("budget") is not None:
         norm["budget"] = original["budget"]

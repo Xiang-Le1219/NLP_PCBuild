@@ -415,7 +415,7 @@ class Requirement:
     storage_gb: int = None
     extras: tuple = ()
     compact: bool = False
-    budget_strategy: str = "closest_to_budget"
+    budget_strategy: str = "best_value"
     component_preferences: dict = field(default_factory=dict)
 
     @classmethod
@@ -438,7 +438,7 @@ class Requirement:
             compact=bool(d.get("compact")),
             budget_strategy=(d.get("budget_strategy")
                              if d.get("budget_strategy") in ("closest_to_budget", "best_value")
-                             else "closest_to_budget"),
+                             else "best_value"),
             component_preferences=d.get("component_preferences") or {},
         )
 
