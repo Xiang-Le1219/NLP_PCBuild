@@ -100,8 +100,16 @@ h1,h2,h3{letter-spacing:-.03em;color:#1B2940;}
 [data-testid="stMetricValue"]{color:#1B2C45;font-size:1.35rem;}
 [data-testid="stExpander"]{background:#FAFBFF;border:1px solid #E0E7F1;border-radius:12px;}
 [data-testid="stDataFrame"]{border-radius:10px;}
-/* Selected journey radio is an intentional minimalist stepper. */
-[data-testid="stRadio"] [role="radiogroup"]{gap:9px;flex-wrap:wrap;}
+/* Beautiful compact stepper */
+.pc-stepper{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 18px;}
+.pc-step{display:flex;align-items:center;gap:10px;min-width:0;}
+.pc-step-dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;border:1px solid #D9E1EE;background:#FFFFFF;color:#73829A;}
+.pc-step-label{font-size:.96rem;font-weight:700;color:#718097;}
+.pc-step-line{width:34px;height:2px;background:#DCE3EF;border-radius:99px;}
+.pc-step.active .pc-step-dot{background:#4F46E5;color:#FFFFFF;border-color:#4F46E5;box-shadow:0 6px 16px rgba(79,70,229,.18);}
+.pc-step.active .pc-step-label{color:#1D2C45;}
+.pc-step.done .pc-step-dot{background:#EEF0FF;color:#4F46E5;border-color:#CFD2FF;}
+.pc-step.done .pc-step-label{color:#485873;}
 /* Do not style every Streamlit button as a navigation link. */
 @media(max-width:780px){
  .block-container,[data-testid="stMainBlockContainer"]{padding-top:4.4rem!important;}
@@ -129,10 +137,23 @@ def small_title(title: str, subtitle: str = "") -> None:
 
 
 def go_to(label: str) -> None:
-    """Switch pages only before the radio is instantiated on the next run."""
+    """Switch pages only before the next render."""
     st.session_state["_go_to"] = label
     st.session_state["main_page"] = "Build PC"
     st.rerun()
+
+
+def render_stepper(current: str, steps: tuple[str, ...]) -> None:
+    current_idx = steps.index(current) if current in steps else 0
+    chunks = ['<div class="pc-stepper">']
+    for idx, step in enumerate(steps):
+        state = 'active' if idx == current_idx else ('done' if idx < current_idx else '')
+        num, label = [x.strip() for x in step.split('·', 1)] if '·' in step else (str(idx+1), step)
+        chunks.append(f'<div class="pc-step {state}"><div class="pc-step-dot">{esc(num)}</div><div class="pc-step-label">{esc(label)}</div></div>')
+        if idx < len(steps) - 1:
+            chunks.append('<div class="pc-step-line"></div>')
+    chunks.append('</div>')
+    st.markdown(''.join(chunks), unsafe_allow_html=True)
 
 
 @st.cache_resource
@@ -172,14 +193,14 @@ def label_for(category):
 
 
 # Inspired by the uploaded CyberShield reference: small logo + top-level page nav.
-PAGES = ("Build PC", "Full Catalogue", "Model Evaluation", "About")
+PAGES = ("Build PC", "Model Evaluation", "About")
 page_to_open = st.session_state.pop("_main_go_to", None)
 if page_to_open in PAGES:
     st.session_state["main_page"] = page_to_open
 if st.session_state.get("main_page") not in PAGES:
     st.session_state["main_page"] = PAGES[0]
 
-brand, nav_a, nav_b, nav_c, nav_d = st.columns([3.2, 1.1, 1.45, 1.65, .85], gap="small")
+brand, nav_a, nav_b, nav_c = st.columns([3.7, 1.2, 1.5, .9], gap="small")
 with brand:
     st.markdown(
         '<div class="pc-brand"><div class="pc-brand-icon">🖥️</div><div>'
@@ -187,7 +208,7 @@ with brand:
         '<div class="pc-brand-sub">Natural language PC recommendations · OPT-125M</div>'
         '</div></div>', unsafe_allow_html=True,
     )
-for column, page_label in zip((nav_a, nav_b, nav_c, nav_d), PAGES):
+for column, page_label in zip((nav_a, nav_b, nav_c), PAGES):
     with column:
         active = st.session_state["main_page"] == page_label
         if st.button(("● " if active else "") + page_label,
@@ -202,7 +223,7 @@ page = st.session_state["main_page"]
 mode = st.session_state.get("nlp_mode", A.available_modes()[0])
 # Default recommendation mode: favour requirement fit and value, not spending
 # as close as possible to the user's maximum budget.
-budget_strategy = "best_value"
+budget_strategy = "best_match"
 STEPS = ("1 · Describe", "2 · Review", "3 · Your build")
 if page == "Build PC":
     st.markdown(
@@ -217,8 +238,10 @@ if page == "Build PC":
     next_step = st.session_state.pop("_go_to", None)
     if next_step in STEPS:
         st.session_state["pc_view"] = next_step
-    view = st.radio("Builder step", STEPS, key="pc_view", horizontal=True,
-                    label_visibility="collapsed")
+    if st.session_state.get("pc_view") not in STEPS:
+        st.session_state["pc_view"] = STEPS[0]
+    view = st.session_state["pc_view"]
+    render_stepper(view, STEPS)
     if view == STEPS[0]:
         small_title("What kind of PC are you looking for?", "One sentence is enough. You can use short forms, typos, English, Malay or Manglish.")
         model_col, style_col = st.columns([1.55, 1], gap="medium")
@@ -237,16 +260,22 @@ if page == "Build PC":
             )
         st.caption("Fine-tuned adapter: " + ("available" if A.adapter_ready("extract") else "not found") +
                    " · OPT modes may download the base model on first use.")
-        examples = (
+        examples = [
             ("🎮 Gaming", "i wan gaming pc bjt4.5k 2x8 ram 1tb nvme, no moniter"),
-            ("💻 Study / coding", "Need PC for coding, RM3.5k, 32GB RAM, 512 SSD, no mouse"),
+            ("💻 Programming", "Need PC for coding, RM3.5k, 32GB RAM, 512 SSD, no mouse"),
             ("🎬 Editing", "Nak PC untuk video editing, bajet 6k, Ryzen, 32GB RAM 2TB SSD"),
-        )
-        ex_cols = st.columns(3, gap="small")
-        for idx, (label, example) in enumerate(examples):
-            if ex_cols[idx].button(label, key=f"example_{idx}", use_container_width=True):
-                st.session_state["request_text"] = example
-                st.rerun()
+            ("🏢 Office", "Need office PC below RM2500 for documents, meetings and browsing"),
+            ("🌐 General", "General home use PC around RM2200, 16GB RAM, include monitor"),
+            ("📺 Streaming", "PC for streaming and content creation, budget 5k, Nvidia GPU, 32GB RAM"),
+            ("🤖 AI / ML", "Need AI machine learning PC 8k, Nvidia GPU, 64GB RAM, 2TB SSD"),
+        ]
+        for row_start in range(0, len(examples), 4):
+            row = examples[row_start:row_start+4]
+            ex_cols = st.columns(len(row), gap="small")
+            for idx, (label, example) in enumerate(row, start=row_start):
+                if ex_cols[idx-row_start].button(label, key=f"example_{idx}", use_container_width=True):
+                    st.session_state["request_text"] = example
+                    st.rerun()
 
         main, hint = st.columns([2.3, 1], gap="medium")
         with main:
@@ -262,7 +291,7 @@ if page == "Build PC":
             st.markdown(
                 '<div class="pc-tip"><b>✦ Easy to get started</b><br>'
                 'Tell us your <b>budget</b> and what you use the PC for.<br>'
-                'Optional: <b>RAM, SSD, brand</b> and accessories.<br><br>'
+                'Optional: <b>RAM, SSD, brand, monitor</b> and accessories.<br><br>'
                 '<span style="color:#6860BF">Example: “nak gaming pc rm4k 16gb ram 1tb ssd”</span></div>',
                 unsafe_allow_html=True,
             )
@@ -381,13 +410,10 @@ if page == "Build PC":
                 if addon_rows:
                     st.dataframe(pd.DataFrame(addon_rows), hide_index=True,
                         use_container_width=True, height=min(230, 36 * (len(addon_rows) + 1)))
-                    st.caption("Suggested categories use the lowest-priced item meeting supported explicit attributes (e.g. wireless headset); for other detailed preferences choose a specific product in Full Catalogue. Accessory prices are deducted before the PC build is selected.")
+                    st.caption("Suggested categories use the lowest-priced item meeting supported explicit attributes (e.g. wireless headset). Accessory prices are deducted before the PC build is selected.")
                 excluded = [label_for(c) for c in suggested if c not in candidates]
                 if excluded:
                     st.warning("No priced product matching the detected requirements is available for: " + ", ".join(excluded))
-                if st.button("Search or replace optional products in Full Catalogue", key=f"more_options_{rid}"):
-                    st.session_state["main_page"] = "Full Catalogue"
-                    st.rerun()
             # Only show requirements detected from the description.
             # Users can edit or disable them below; no manual schema picker.
 
@@ -580,81 +606,6 @@ if page == "Build PC":
                         st.markdown(f"**{label_for(i.get('category', ''))}: {i.get('name', '')}**")
                         st.caption(str(i.get("spec", "")))
 
-elif page == "Full Catalogue":
-    st.markdown(
-        '<div class="pc-page-intro"><h1>Explore all 25 hardware categories.</h1>'
-        '<p>Search original catalogue products and every source attribute. '
-        'Add optional priced accessories to your PC build; keep compatibility checks separate.</p></div>',
-        unsafe_allow_html=True,
-    )
-    cover = FC.coverage(catalogue)
-    c1, c2, c3 = st.columns(3, gap="small")
-    c1.metric("Product categories", len(catalogue))
-    c2.metric("Original catalogue rows", f"{len_total:,}" if (len_total := int(cover['Products'].sum())) else "0")
-    c3.metric("Products with prices", f"{int(cover['Priced products'].sum()):,}")
-    with st.expander("See coverage and which categories are checked for core PC compatibility"):
-        st.dataframe(cover, hide_index=True, use_container_width=True, height=360)
-    all_categories = sorted(catalogue, key=label_for)
-    cat = st.selectbox("Category", all_categories,
-                       format_func=lambda x: f"{label_for(x)} ({len(catalogue[x]):,})")
-    name_col, price_col = st.columns([2.3, 1], gap="small")
-    keyword = name_col.text_input("Search any original product field", placeholder="E.g. RGB, wireless, 144Hz, 4K, Logitech, DDR5")
-    price_limit = price_col.number_input("Maximum price (RM; 0 = all)",
-                                         min_value=0, max_value=100000, step=100, value=0)
-    attr_fields = ["(Any attribute)"] + [c for c in catalogue[cat].columns if not c.startswith('_')]
-    field_col, find_col = st.columns([1.05, 2], gap="small")
-    field = field_col.selectbox("Filter one specific field", attr_fields)
-    field_value = find_col.text_input("Field contains", disabled=(field == "(Any attribute)"),
-                                     placeholder="E.g. Black, 500, IPS, Bluetooth")
-    only_priced = st.checkbox("Only show products with a usable price", value=False)
-    data = FC.search(catalogue, cat, keyword, price_limit or None,
-                     "" if field == "(Any attribute)" else field,
-                     field_value, only_priced=only_priced)
-    st.caption(f"Showing the first {min(len(data), 150):,} of {len(data):,} matching source rows. "
-               "All original fields are searchable; no dataset category has been excluded.")
-    display = data.head(150).drop(columns=['_row_id', '_price_numeric']).copy()
-    if 'price' in display:
-        display.insert(min(2, len(display.columns)), 'Estimate (RM)',
-                       pd.to_numeric(display['price'], errors='coerce') * E.USD_TO_MYR)
-    st.dataframe(display, hide_index=True, use_container_width=True, height=300)
-    if len(data):
-        st.download_button("↓ Download all filtered rows (CSV)",
-            data.drop(columns=['_row_id', '_price_numeric']).to_csv(index=False).encode('utf-8'),
-            file_name=f"catalogue_{cat}_filtered.csv", mime="text/csv")
-    if cat in FC.ADDON_CATEGORIES:
-        st.markdown("**Choose an optional product for your PC build**")
-        priced = data[data['_price_numeric'].gt(0)].head(150)
-        if len(priced):
-            option_ids = priced['_row_id'].astype(int).tolist()
-            labels = {int(r['_row_id']): f"{r['name']} — RM {float(r['_price_numeric']) * E.USD_TO_MYR:,.2f}"
-                      for _, r in priced.iterrows()}
-            selected_id = st.selectbox("Selected product", option_ids,
-                                       format_func=lambda idx: labels[idx], key=f"catalogue_sel_{cat}")
-            if st.button("＋ Add product to my PC build", type="primary"):
-                item = FC.product_to_addon(catalogue, cat, selected_id)
-                addon_map()[cat] = item
-                st.success(f"Added {item['name']} (RM {item['price_myr']:,.2f}) to your build. Review the budget in Build PC.")
-        else:
-            st.info("No priced products match your search. Unpriced items can still be viewed above, but cannot be added to a budgeted build.")
-    else:
-        st.info("This is a core PC category. The compatibility engine chooses from its cleaned eligible models. Full source rows are visible here for research, but choosing an unvalidated raw item cannot override PC compatibility checks.")
-    st.markdown("**Selected optional products**")
-    chosen_addons = addon_map()
-    if not chosen_addons:
-        st.caption("No optional products selected yet.")
-    else:
-        for cc, it in list(chosen_addons.items()):
-            label_col, del_col = st.columns([5, 1])
-            label_col.write(f"{label_for(cc)}: {it['name']} · RM {it['price_myr']:,.2f}")
-            if del_col.button("Remove", key="deladdon_" + cc):
-                chosen_addons.pop(cc)
-                st.rerun()
-        st.caption("The PC compatibility engine validates core parts. Optional add-on compatibility remains unverified.")
-        if st.button("← Return to PC builder", type="primary"):
-            st.session_state["main_page"] = "Build PC"
-            st.session_state["pc_view"] = STEPS[1] if "parsed" in st.session_state else STEPS[0]
-            st.rerun()
-
 elif page == "Model Evaluation":
     st.markdown(
         '<div class="pc-page-intro"><h1>Model evaluation</h1>'
@@ -724,7 +675,7 @@ elif page == "About":
                     unsafe_allow_html=True)
     with b:
         st.markdown('<div class="pc-how"><div class="num">STEP 02</div><h3>Review</h3>'
-                    '<p>Check the detected budget, RAM, SSD, CPU and GPU preferences before proceeding.</p></div>',
+                    '<p>Check the detected purpose, budget and main hardware preferences before proceeding.</p></div>',
                     unsafe_allow_html=True)
     with c:
         st.markdown('<div class="pc-how"><div class="num">STEP 03</div><h3>Build</h3>'
