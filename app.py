@@ -317,20 +317,12 @@ if page == "Build PC":
                 go_to(STEPS[0])
         else:
             req = st.session_state["parsed"]
-            small_title("Review every detected requirement", "All extracted component preferences appear here—not just RAM, SSD and brands. Edit or remove them before building.")
+            small_title("Review your requirements", "Confirm your main PC requirements before generating a build.")
             original = st.session_state.get("parsed_query", "")
             with st.expander("Your full original description", expanded=False):
                 st.write(original)
             detail_rows = RR.rows_for_review(req.get("component_preferences", {}), engine.d)
             addon_mentions = st.session_state.get("suggested_addons", [])
-            st.markdown(
-                '<div class="pc-review-band"><b>Detected from your description</b>'
-                f'<span class="pc-review-count">{len(detail_rows)} detailed specifications</span>'
-                f'<span class="pc-review-count">{len(addon_mentions)} optional categories</span>'
-                '<p>The basic requirements are below, followed by every supported detailed condition. '
-                'Only available catalogue attributes can be enforced. Unrecognized wishes should be checked manually.</p></div>',
-                unsafe_allow_html=True,
-            )
             core = [
                 ("Purpose", str(req.get("use_case", "general")).replace("_", " ").title()),
                 ("Budget", f"{req.get('currency','MYR')} {float(req.get('budget') or 0):,.0f}"),
@@ -434,39 +426,11 @@ if page == "Build PC":
                     default=[x for x in req.get("extras", []) if x in {"monitor", "keyboard", "mouse"}],
                     help="Only selected peripherals are included in the core PC build.")
 
-                st.markdown("**Every detected component specification**")
-                if detail_rows:
-                    st.caption("Edit the comparison/value, or uncheck Use to remove a constraint. "
-                               "The following fields come directly from your analysed description.")
-                    edited_rows = st.data_editor(
-                        pd.DataFrame(detail_rows), key=f"editable_specs_{rid}",
-                        hide_index=True, use_container_width=True,
-                        height=min(315, 37 * (len(detail_rows) + 1)),
-                        column_config={
-                            "Use": st.column_config.CheckboxColumn("Use", help="Apply this filter to PC selection"),
-                            "Component": st.column_config.TextColumn("Component"),
-                            "Attribute": st.column_config.TextColumn("Detected specification", width="medium"),
-                            "Operator": st.column_config.SelectboxColumn("Rule", options=list(RR.OPERATORS), required=True),
-                            "Value": st.column_config.TextColumn("Requested value"),
-                            "Dataset status": st.column_config.TextColumn("Availability"),
-                            "Column": None,
-                        },
-                        disabled=["Component", "Attribute", "Dataset status", "Column"],
-                        num_rows="fixed",
-                    )
-                else:
-                    edited_rows = []
-                    st.caption("No additional component specifications were detected in your description.")
-
-                st.markdown("**Any other wishes**")
-                unverified_notes = st.text_area(
-                    "Special preferences not covered by the detected fields (optional)",
-                    key=f"unverified_notes_{rid}", height=75,
-                    placeholder="E.g. quiet build, exact brand not in dataset, special appearance…",
-                    help="Saved with your reviewed requirements but not automatically enforced by the compatibility engine.",
-                )
-                if unverified_notes.strip():
-                    st.caption("These notes are saved for review; the current recommendation algorithm cannot guarantee them.")
+                # Detailed attributes remain in the NLP result and are automatically
+                # applied when supported by the dataset; the large editor and
+                # unenforced free-text wishes box are intentionally hidden.
+                st.caption("Detected hardware specifications are applied automatically when supported. "
+                           "To change a specific detail, edit your description and analyse it again.")
                 build = st.form_submit_button("Generate PC build  →", type="primary", use_container_width=True)
 
             with st.expander("Advanced: extraction details and JSON"):
@@ -487,11 +451,11 @@ if page == "Build PC":
             if build:
                 try:
                     confirmed_preferences = RR.merge_review(
-                        req.get("component_preferences", {}), edited_rows,
+                        req.get("component_preferences", {}), detail_rows,
                         engine.d,
                     )
                 except ValueError as exc:
-                    st.error(f"Please correct the detailed specification: {exc}")
+                    st.error(f"One detected hardware specification could not be applied. Edit your description and analyse it again: {exc}")
                 else:
                     confirmed = dict(req)
                     confirmed.update({
@@ -501,7 +465,7 @@ if page == "Build PC":
                         "extras": extras, "compact": compact,
                         "budget_strategy": budget_strategy,
                         "component_preferences": confirmed_preferences,
-                        "additional_notes_unverified": unverified_notes.strip(),
+                        "additional_notes_unverified": "",
                         "selected_addon_categories": list(suggested),
                     })
                     st.session_state["reviewed_constraints"] = confirmed_preferences
@@ -544,8 +508,6 @@ if page == "Build PC":
                 reviewed = RR.rows_for_review(confirmed.get("component_preferences", {}), engine.d)
                 if reviewed:
                     st.dataframe(pd.DataFrame(reviewed), hide_index=True, use_container_width=True)
-                if confirmed.get("additional_notes_unverified"):
-                    st.warning("Other user notes (not automatically enforced): " + confirmed["additional_notes_unverified"])
                 st.download_button(
                     "Download confirmed requirements (JSON)",
                     json.dumps(confirmed, ensure_ascii=False, indent=2, default=str),
