@@ -100,16 +100,30 @@ h1,h2,h3{letter-spacing:-.03em;color:#1B2940;}
 [data-testid="stMetricValue"]{color:#1B2C45;font-size:1.35rem;}
 [data-testid="stExpander"]{background:#FAFBFF;border:1px solid #E0E7F1;border-radius:12px;}
 [data-testid="stDataFrame"]{border-radius:10px;}
-/* Beautiful compact stepper */
-.pc-stepper{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 18px;}
-.pc-step{display:flex;align-items:center;gap:10px;min-width:0;}
-.pc-step-dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;border:1px solid #D9E1EE;background:#FFFFFF;color:#73829A;}
-.pc-step-label{font-size:.96rem;font-weight:700;color:#718097;}
-.pc-step-line{width:34px;height:2px;background:#DCE3EF;border-radius:99px;}
-.pc-step.active .pc-step-dot{background:#4F46E5;color:#FFFFFF;border-color:#4F46E5;box-shadow:0 6px 16px rgba(79,70,229,.18);}
-.pc-step.active .pc-step-label{color:#1D2C45;}
-.pc-step.done .pc-step-dot{background:#EEF0FF;color:#4F46E5;border-color:#CFD2FF;}
-.pc-step.done .pc-step-label{color:#485873;}
+/* Full-width, equally aligned journey steps. The three cards always
+   share the same width as the content panel above and the form below. */
+.pc-stepper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;
+  align-items:stretch;gap:12px;margin:12px 0 22px;}
+.pc-step{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;
+  border:1px solid #E0E6F1;border-radius:14px;background:#FFFFFF;
+  padding:13px 12px;box-shadow:0 3px 11px rgba(30,49,87,.025);}
+.pc-step-dot{width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;
+  place-items:center;font-size:.84rem;font-weight:800;border:1px solid #D9E1EE;
+  background:#F5F7FB;color:#73829A;}
+.pc-step-label{font-size:.96rem;line-height:1.2;font-weight:750;color:#718097;white-space:nowrap;}
+.pc-step.active{background:linear-gradient(110deg,#F0EEFF,#F8F7FF);
+  border-color:#C8C3FF;box-shadow:0 6px 15px rgba(79,70,229,.07);}
+.pc-step.active .pc-step-dot{background:#4F46E5;color:#FFFFFF;border-color:#4F46E5;}
+.pc-step.active .pc-step-label{color:#272263;}
+.pc-step.done{background:#F3FBF9;border-color:#D5EEE9;}
+.pc-step.done .pc-step-dot{background:#D9F5EC;color:#167260;border-color:#BCE9DB;}
+.pc-step.done .pc-step-label{color:#285E55;}
+@media(max-width:560px){
+ .pc-stepper{gap:7px;margin:10px 0 16px;}
+ .pc-step{flex-direction:column;gap:6px;padding:10px 4px;border-radius:11px;}
+ .pc-step-dot{width:27px;height:27px;flex-basis:27px;font-size:.75rem;}
+ .pc-step-label{font-size:.77rem;}
+}
 /* Do not style every Streamlit button as a navigation link. */
 @media(max-width:780px){
  .block-container,[data-testid="stMainBlockContainer"]{padding-top:4.4rem!important;}
@@ -150,8 +164,6 @@ def render_stepper(current: str, steps: tuple[str, ...]) -> None:
         state = 'active' if idx == current_idx else ('done' if idx < current_idx else '')
         num, label = [x.strip() for x in step.split('·', 1)] if '·' in step else (str(idx+1), step)
         chunks.append(f'<div class="pc-step {state}"><div class="pc-step-dot">{esc(num)}</div><div class="pc-step-label">{esc(label)}</div></div>')
-        if idx < len(steps) - 1:
-            chunks.append('<div class="pc-step-line"></div>')
     chunks.append('</div>')
     st.markdown(''.join(chunks), unsafe_allow_html=True)
 
