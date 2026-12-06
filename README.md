@@ -1,80 +1,32 @@
-## Complete requirement review (updated)
+# PC Build Advisor — OPT-125M and build history
 
-The **Build PC → Review** step now shows every detected specification
-supported by the cleaned 11-category PC builder, rather than only budget,
-CPU/GPU brands, RAM, SSD, and peripherals. Component details such as GPU
-chipset, PSU wattage/efficiency, RAM DDR/speed, monitor resolution/refresh,
-mouse connection, keyboard lighting, component colour, and motherboard
-form factor appear as editable catalogue filters when detected.
+PC Build Advisor uses rule-based extraction, pretrained OPT-125M (few-shot), or a fine-tuned OPT-125M (LoRA) to understand English/Malay/Manglish PC requirements. The core hardware selector uses curated catalogue data and simplified compatibility checks. **Best Match** is the default build strategy.
 
-- Change an operator/value, or untick **Use** to drop a restriction.
-- Open **Add more component specifications from the dataset** to manually add
-  any other attribute supported by the cleaned PC engine.
-- Optional categories from the full 25-category catalogue are listed with
-  nearby wording. Exact accessory specifications must be verified in **Full
-  Catalogue**, because not every catalogue field has automated parsing and
-  compatibility checking.
-- Unrecognized wishes can be recorded, but are clearly labelled **not
-  automatically enforced**; the review screen does not claim to understand
-  every possible natural-language expression.
-- The Build step lets users inspect and download the final confirmed requirements.
+## Streamlit interface
 
-This UI change does not retrain the OPT models or change saved historical
-accuracy scores. It preserves the LoRA adapter and source dataset.
+The top navigation contains **Build PC**, **History**, **Model Evaluation**, and **About**.
 
-# PC Build Advisor — Full 25-Category Catalogue
+**Build PC:** Describe your requirements → Review extracted values → Your build. After a successful build, use **Build another PC** to start fresh; this keeps all previously saved builds in History. The main purposes have quick examples (Gaming, Programming, Editing, Office, General, Streaming and AI/ML).
 
-Streamlit + OPT-125M / LoRA PC Build Advisor. The app accepts English, Malay and Manglish requests, lets users review extracted requirements, recommends a compatible **core PC** from its curated hardware tables, and provides a searchable **Full Catalogue** from all 25 original uploaded CSV categories.
+**History:** Each successful build is saved automatically for the **current browser session**, including the original request, confirmed requirements, the extraction method used, selected parts, estimated prices, and budget. Previous builds are never overwritten when you start another PC. View any saved build, download its parts CSV, or download the full history as JSON / summary CSV. You can **restore the JSON backup** on a later visit. You can also remove individual builds or clear history.
 
-## What's new
+> **Storage notice:** Streamlit session history is not a permanent database. It may be lost on a browser refresh, disconnected session, app restart, or redeployment. Download **All history (JSON)** to keep it, then use **Restore a history backup** on the History page. History is not automatically committed to GitHub and is not shared across users.
 
-- **Full Catalogue** top navigation displays all 25 raw CSV product categories and all source columns, including items with missing prices. Search any original column, filter a named field or maximum MYR price, and export matching rows.
-- **14 additional product categories** (e.g., headphones, speakers, webcam, Wi-Fi card, operating system, UPS, case fans) can contribute priced products to a PC build.
-- Mentioning an additional category in the original PC request suggests it during Review. The app proposes the cheapest priced option that meets a few explicit supported attributes (e.g., wireless headset, 1080p webcam). Users can choose another specific item in Full Catalogue.
-- **Accessory prices are reserved before the main PC is configured**, so the final displayed total includes the accessories and respects the original overall budget.
-- **11 essential PC categories** continue to use the existing cleaned, eligibility-filtered compatibility engine. *A row being present in the raw CSV does not mean it is safe or eligible as a core PC component.*
+**Model Evaluation:** Saved evaluation scores are historical and are not live accuracy measurements. The OPT base model is fetched from Hugging Face on first use when model inference is enabled; the LoRA adapter is included at `adapters/extract_125m/`.
 
-## Important boundaries
+The 25-category raw dataset is retained for optional accessory recommendations and training/reproducibility, even though the separate Full Catalogue navigation tab is no longer shown. The core PC compatibility rules do **not** cover all accessory connection, fit or software requirements. Prices use a fixed dataset conversion rather than live retailer prices.
 
-- The app can **browse/search every original product category and field**, but natural-language extraction does **not automatically understand every possible source column**. Use the Full Catalogue filters and manually confirm the add-ons for detailed requests.
-- The optional categories do **not** have verified case clearance, network interface, socket, electrical/OS compatibility or installation checks. Core compatibility is still simplified and should be independently confirmed before purchasing.
-- Original rows without a usable price remain searchable, but cannot be included in a budgeted build. In this uploaded dataset, `case-accessory.csv` has no positively priced items.
-- All pricing uses an unchanged, fixed USD 1 = MYR 4.30 dataset conversion; prices are **not live retailer prices**.
-- Model accuracy values are from saved earlier evaluations and do not measure full-catalogue attribute search. OPT weights, training and saved evaluation metrics are unchanged.
+## Deploy
 
-## Deployment
+Extract the GitHub-ready ZIP and upload its **contents** into the root of your existing GitHub repository. Make sure `app.py`, `build_history.py` and `requirements.txt` are together at the root. Streamlit Community Cloud should launch `app.py`. Python 3.11 is recommended for the pinned ML dependencies.
 
-Extract the **complete** ZIP and upload **its contents** directly to your GitHub repository root (not the ZIP itself). Set `app.py` as the main file in Streamlit Community Cloud and choose Python 3.11. Private GitHub visibility is recommended for coursework. Check the source dataset licence before uploading raw data to remote services.
+For an existing deployment, use the **Update-Only ZIP** to replace just `app.py`, add `build_history.py` and optionally replace `README.md`. Commit changes, then refresh/reboot the Streamlit app.
 
-Required files include:
-
-```text
-app.py                           Streamlit UI
-full_catalog.py                  Raw 25-category loader, search, optional add-on logic
-advisor.py, pc_engine.py         Core recommendation and validation
-catalog_nlu.py, nlu_data.py      Requirement extraction
-language_normalization.py       Typos and shorthand
-opt_nlu.py                       OPT model integration
-evaluation_summary.py            Saved evaluation scores
-requirements.txt                 Runtime packages
-.streamlit/config.toml           Visual theme
-csv/*.csv                        All 25 original product datasets
-data/processed/engine/*.csv      Curated 11-category compatible PC data
-adapters/extract_125m/*         LoRA adapter
-results/*.csv                    Historical model results
-data/nlu/train.jsonl             Few-shot examples
-notebooks/*.ipynb                Training and evaluation workflow
-```
-
-To keep the repository smaller, you can omit the notebook and regression tests from **Streamlit deployment**, but keep copies for submission/reproducibility. Avoid removing the LoRA adapter, raw `csv` folder or curated `data/processed/engine` folder.
-
-## Local verification
+## Offline testing
 
 ```bash
-pip install -r requirements.txt
 python smoke_test.py
-python -m unittest discover -s tests -v
-streamlit run app.py
+python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-All tests listed here are offline checks. The complete Streamlit browser interface and Hugging Face checkpoint download still require verification after deployment.
+The tests do not download pretrained OPT weights or verify live Streamlit rendering. Verify both OPT modes on the deployed server and check model download/memory limitations before the final demonstration.

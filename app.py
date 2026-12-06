@@ -23,6 +23,7 @@ import evaluation_summary as V
 import pc_engine as E
 import full_catalog as FC
 import review_requirements as RR
+import build_history as BH
 
 
 st.set_page_config(
@@ -157,6 +158,30 @@ def go_to(label: str) -> None:
     st.rerun()
 
 
+def start_another_pc() -> None:
+    """Reset just the active build; leave history and the NLP mode alone."""
+    keep = {"build_history", "analysis_history", "nlp_mode", "main_page"}
+    exact = {
+        "parsed", "source", "raw", "field_report", "analysis_seconds",
+        "parsed_query", "build_result", "build_confirmed", "request_text",
+        "suggested_addons", "selected_addons", "reviewed_constraints",
+        "history_choice", "history_import", "history_clear_confirm",
+    }
+    for key in list(st.session_state.keys()):
+        if (key in exact or key.startswith("addon_categories_")
+                or key.startswith("review_form_")) and key not in keep:
+            del st.session_state[key]
+    st.session_state["main_page"] = "Build PC"
+    st.session_state["_go_to"] = "1 · Describe"
+    st.rerun()
+
+
+def history_label(entry: dict) -> str:
+    purpose = str(entry.get("use_case", "general")).replace("_", " ").title()
+    date = str(entry.get("created_at", ""))[:16].replace("T", " ")
+    return f"{purpose} PC · {money(entry.get('total_myr'))} · {date} UTC"
+
+
 def render_stepper(current: str, steps: tuple[str, ...]) -> None:
     current_idx = steps.index(current) if current in steps else 0
     chunks = ['<div class="pc-stepper">']
@@ -205,14 +230,15 @@ def label_for(category):
 
 
 # Inspired by the uploaded CyberShield reference: small logo + top-level page nav.
-PAGES = ("Build PC", "Model Evaluation", "About")
+PAGES = ("Build PC", "History", "Model Evaluation", "About")
+st.session_state.setdefault("build_history", [])
 page_to_open = st.session_state.pop("_main_go_to", None)
 if page_to_open in PAGES:
     st.session_state["main_page"] = page_to_open
 if st.session_state.get("main_page") not in PAGES:
     st.session_state["main_page"] = PAGES[0]
 
-brand, nav_a, nav_b, nav_c = st.columns([3.7, 1.2, 1.5, .9], gap="small")
+brand, nav_a, nav_b, nav_c, nav_d = st.columns([3.0, 1.1, 1.15, 1.55, .9], gap="small")
 with brand:
     st.markdown(
         '<div class="pc-brand"><div class="pc-brand-icon">🖥️</div><div>'
@@ -220,10 +246,13 @@ with brand:
         '<div class="pc-brand-sub">Natural language PC recommendations · OPT-125M</div>'
         '</div></div>', unsafe_allow_html=True,
     )
-for column, page_label in zip((nav_a, nav_b, nav_c), PAGES):
+for column, page_label in zip((nav_a, nav_b, nav_c, nav_d), PAGES):
     with column:
         active = st.session_state["main_page"] == page_label
-        if st.button(("● " if active else "") + page_label,
+        nav_text = page_label
+        if page_label == "History" and st.session_state["build_history"]:
+            nav_text = f"History ({len(st.session_state['build_history'])})"
+        if st.button(("● " if active else "") + nav_text,
                      key="nav_" + page_label.replace(" ", "_"),
                      use_container_width=True, type="primary" if active else "secondary"):
             st.session_state["main_page"] = page_label
@@ -520,6 +549,14 @@ if page == "Build PC":
                                 engine, confirmed, list(extras_selected.values()))
                         st.session_state["build_result"] = result, violations
                         st.session_state["build_confirmed"] = confirmed
+                        if result.get("ok"):
+                            archive, _ = BH.archive_build(
+                                st.session_state["build_history"], result, confirmed,
+                                st.session_state.get("parsed_query", ""),
+                                st.session_state.get("source", "Unknown"),
+                                st.session_state.get("nlp_mode", ""),
+                            )
+                            st.session_state["build_history"] = archive
                     except Exception:
                         logging.exception("Recommendation failed")
                         st.error("Could not generate a build. See deployment logs for details.")
@@ -535,6 +572,15 @@ if page == "Build PC":
         else:
             result, violations = st.session_state["build_result"]
             small_title("Your recommended PC", "A compact overview of the selected components and budget.")
+            action_col, history_col, gap_col = st.columns([1.3, 1.0, 2.4], gap="small")
+            with action_col:
+                if st.button("＋ Build another PC", type="primary", use_container_width=True,
+                             key="new_build_from_result"):
+                    start_another_pc()
+            with history_col:
+                if st.button("View history", use_container_width=True, key="history_from_result"):
+                    st.session_state["main_page"] = "History"
+                    st.rerun()
             with st.expander("Confirmed requirements used to generate this build"):
                 confirmed = st.session_state.get("build_confirmed", {})
                 core_only = {k: confirmed.get(k) for k in (
@@ -617,6 +663,99 @@ if page == "Build PC":
                     for i in items:
                         st.markdown(f"**{label_for(i.get('category', ''))}: {i.get('name', '')}**")
                         st.caption(str(i.get("spec", "")))
+
+elif page == "History":
+    st.markdown(
+        '<div class="pc-page-intro"><h1>My PC build history</h1>'
+        '<p>Review and compare your previously generated PC builds. '
+        'Download a backup to keep them after this browser session ends.</p></div>',
+        unsafe_allow_html=True,
+    )
+    entries = st.session_state["build_history"]
+    control_left, control_right = st.columns([1, 2.4], gap="small")
+    with control_left:
+        if st.button("＋ Build another PC", type="primary", use_container_width=True,
+                     key="new_build_from_history"):
+            start_another_pc()
+    with control_right:
+        st.caption(f"{len(entries)} saved build(s) in this session · most recent first")
+    with st.expander("Restore a history backup (JSON)"):
+        backup = st.file_uploader("Choose your saved history file", type=["json"],
+                                  key="history_import")
+        if backup is not None and st.button("Import saved builds", key="history_restore"):
+            if len(backup.getvalue()) > 2_000_000:
+                st.error("The backup file is too large. Please choose a file under 2 MB.")
+            else:
+                try:
+                    st.session_state["build_history"] = BH.import_json(
+                        backup.getvalue(), st.session_state["build_history"])
+                except (ValueError, TypeError, json.JSONDecodeError) as exc:
+                    st.error("Could not import this history file: " + str(exc))
+                else:
+                    st.rerun()
+    if not entries:
+        st.info("No builds saved yet. Generate your first PC build or restore a history backup above.")
+    else:
+        overview = pd.DataFrame([{
+            "Date (UTC)": e.get("created_at", "")[:16].replace("T", " "),
+            "Purpose": str(e.get("use_case", "general")).replace("_", " ").title(),
+            "Budget (RM)": float(e.get("budget_myr", 0)),
+            "Total (RM)": float(e.get("total_myr", 0)),
+            "Remaining (RM)": float(e.get("remaining_myr", 0)),
+            "Parts": len(e.get("items", [])),
+        } for e in entries])
+        st.dataframe(overview, hide_index=True, use_container_width=True,
+                     height=min(310, 36 * (len(overview) + 1) + 20))
+        st.markdown("**Explore a previous build**")
+        ids = [str(e["id"]) for e in entries]
+        entry_by_id = {str(e["id"]): e for e in entries}
+        selected = st.selectbox("Select saved PC", ids,
+                                format_func=lambda key: history_label(entry_by_id[key]),
+                                key="history_choice")
+        saved = entry_by_id[selected]
+        m1, m2, m3, m4 = st.columns(4, gap="small")
+        m1.metric("Estimated total", money(saved.get("total_myr")))
+        m2.metric("Budget", money(saved.get("budget_myr")))
+        m3.metric("Remaining", money(saved.get("remaining_myr")))
+        m4.metric("Parts", str(len(saved.get("items", []))))
+        st.caption("Original request: " + str(saved.get("query", "")))
+        st.caption("NLP extraction: " + str(saved.get("extraction_method", "")))
+        saved_rows = [{
+            "Component": label_for(item.get("category", "")),
+            "Product": item.get("name", ""),
+            "Specifications": item.get("spec", ""),
+            "Price (RM)": float(item.get("price_myr", 0)),
+        } for item in saved.get("items", [])]
+        st.dataframe(pd.DataFrame(saved_rows), hide_index=True, use_container_width=True,
+                     height=min(420, max(160, 36 * (len(saved_rows) + 1) + 20)))
+        with st.expander("Confirmed requirements and saved notes"):
+            st.json(saved.get("confirmed_requirements", {}))
+            for note in saved.get("warnings", []):
+                st.warning(str(note))
+        col1, col2, col3 = st.columns([1, 1, 1], gap="small")
+        with col1:
+            st.download_button("↓ Parts CSV", BH.parts_csv(saved),
+                file_name="pc_build_" + selected[:8] + ".csv", mime="text/csv",
+                use_container_width=True, key="history_parts_" + selected)
+        with col2:
+            st.download_button("↓ All history (JSON)", BH.export_json(entries),
+                file_name="pc_build_history.json", mime="application/json",
+                use_container_width=True, key="history_export_json")
+        with col3:
+            st.download_button("↓ History summary (CSV)", BH.summary_csv(entries),
+                file_name="pc_build_history_summary.csv", mime="text/csv",
+                use_container_width=True, key="history_export_csv")
+        with st.expander("Manage saved builds"):
+            st.caption("Only this browser session stores builds automatically. "
+                       "Download JSON above to keep your history permanently or restore it later.")
+            if st.button("Remove selected build", key="history_delete_one"):
+                st.session_state["build_history"] = [
+                    e for e in entries if str(e.get("id")) != selected]
+                st.rerun()
+            if st.checkbox("I want to clear all saved builds", key="history_clear_confirm"):
+                if st.button("Clear all history", key="history_clear_all"):
+                    st.session_state["build_history"] = []
+                    st.rerun()
 
 elif page == "Model Evaluation":
     st.markdown(
