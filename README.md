@@ -30,3 +30,16 @@ python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
 The tests do not download pretrained OPT weights or verify live Streamlit rendering. Verify both OPT modes on the deployed server and check model download/memory limitations before the final demonstration.
+
+## Report evidence (BMDS2123 Sections 4–7)
+
+This project now includes **report-ready technical evidence without changing the minimal Streamlit UI**:
+
+- `docs/REPORT_CHECKLIST.md` — map of the uploaded department report sections to genuine project evidence and remaining manual work.
+- `docs/REPORT_METHODOLOGY.md` — explanations for Section 4 and diagrams in `docs/figures/`.
+- `docs/REPORT_IMPLEMENTATION.md` and `docs/code_evidence/` — actual Python code extracts with file/line references, and screenshot instructions for Section 5.
+- `docs/REPORT_RESULTS_AND_CONCLUSION.md` — Section 6 and 7 guidance; clearly distinguishes historical scores and new runs.
+- `report_evidence.py` — run `python report_evidence.py` to regenerate real baseline/build examples under `report_evidence/` (no GPU needed).
+- `notebooks/01_Train_and_Compare_3_Methods.ipynb` — **readable Colab notebook** uploading six ordinary source `.py` files plus the hardware `csv.zip`. Besides the three deployed methods, it runs a **separately reported zero-shot OPT diagnostic**. It saves actual evaluation CSVs, errors, graphs and the adapter after a successful GPU run. Use `RUN_MODE='full'` when reporting results.
+
+The reported three-method accuracy currently included in `results/` is **historical** and may not reflect later language/UX changes. The extra zero-shot diagnostic has no score until evaluated in Colab. Session History is not a permanent database; catalogue prices and compatibility checks are approximate. Source code and documentation must be understood, verified, attributed and declared according to the assignment requirements.

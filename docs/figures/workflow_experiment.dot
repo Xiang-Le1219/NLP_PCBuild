@@ -1,0 +1,17 @@
+digraph Train {
+ graph [rankdir=TB,bgcolor="white",pad="0.4",nodesep="0.4",ranksep="0.4",fontname="DejaVu Sans"];
+ node [shape=box,style="rounded,filled",color="#D2DDF1",fillcolor="#F5F8FF",fontname="DejaVu Sans",fontsize=12,margin="0.23,0.15"];
+ edge [color="#7888A5",arrowsize=.7,penwidth=1.3];
+ a [label="Generated, labelled PC request texts\n9-field JSON schema",fillcolor="#EAE8FF",color="#B5B0FF"];
+ b [label="Clean / deduplicate / split\ntrain, validation, synthetic test, 37 manual OOD queries"];
+ c [label="Rule-based extraction\nno training"];
+ d [label="Pretrained OPT-125M\nzero-shot diagnostic + few-shot benchmark"];
+ e [label="LoRA fine-tuning\non labelled text-to-JSON pairs"];
+ f [label="LoRA OPT-125M predictions"];
+ g [label="Compare predictions to the same gold labels"];
+ h [label="Metrics: field accuracy, exact-match, valid JSON\n+ per-field errors",fillcolor="#EEFAF4",color="#B6E3D0"];
+ i [label="Save result CSVs, charts and adapter\ntraining_export/ for deployment",fillcolor="#E7F6F0",color="#A9DCC8"];
+ a -> b; b -> c; b -> d; b -> e; e -> f;
+ {rank=same;c;d;f};
+ c -> g; d -> g; f -> g; g -> h -> i;
+}

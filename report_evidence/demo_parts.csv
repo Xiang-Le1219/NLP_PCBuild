@@ -1,0 +1,23 @@
+﻿case_id,category,product,price_myr
+mixed_language_gaming,cpu,AMD Ryzen 5 5500,319.15
+mixed_language_gaming,mobo,ASRock A520M-HDV,270.86
+mixed_language_gaming,ram,PNY XLR8 16 GB,137.56
+mixed_language_gaming,gpu,Gigabyte WINDFORCE OC SFF,2364.96
+mixed_language_gaming,ssd,MSI SPATIUM M371,214.96
+mixed_language_gaming,psu,Thermaltake Toughpower GX2,300.91
+mixed_language_gaming,case,Zalman T3 PLUS,169.85
+mixed_language_gaming,monitor,KTC H27E22P,666.46
+office_with_exclusion,cpu,Intel Core i5-13400,705.41
+office_with_exclusion,mobo,ASRock H610M/ac,386.96
+office_with_exclusion,ram,PNY XLR8 16 GB,137.56
+office_with_exclusion,ssd,MSI SPATIUM M371,214.96
+office_with_exclusion,psu,Thermaltake Toughpower GX2,300.91
+office_with_exclusion,case,Cooler Master MasterBox Q300L,159.06
+gpu_preference,cpu,AMD Ryzen 5 9600X,881.46
+gpu_preference,cooler,Zalman CNPS17X,86.0
+gpu_preference,mobo,ASRock B650M-H/M.2+,429.96
+gpu_preference,ram,Silicon Power SP032GBSVU560F22 32 GB,322.46
+gpu_preference,gpu,Zotac GAMING SOLID CORE,3280.81
+gpu_preference,ssd,MSI SPATIUM M461,386.96
+gpu_preference,psu,Thermaltake Toughpower GX2,300.91
+gpu_preference,case,Zalman T3 PLUS,169.85

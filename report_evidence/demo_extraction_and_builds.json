@@ -1,0 +1,80 @@
+[
+  {
+    "case_id": "mixed_language_gaming",
+    "input": "Nak PC untuk gaming, bajet RM4500, Ryzen CPU, 16GB RAM, 1TB SSD dan monitor",
+    "method": "Rule-based baseline",
+    "extracted_requirements": {
+      "use_case": "gaming",
+      "budget": 4500,
+      "currency": "MYR",
+      "cpu_brand": "amd",
+      "gpu_brand": "any",
+      "ram_gb": 16,
+      "storage_gb": 1000,
+      "extras": [
+        "monitor"
+      ],
+      "compact": false
+    },
+    "build_generated": true,
+    "budget_myr": 4500.0,
+    "total_myr": 4444.7,
+    "within_budget": true,
+    "prototype_compatibility_flags": [],
+    "item_count": 8,
+    "warnings": [
+      "CPU-cooler socket support, AIO radiator mounting, and GPU length vs case clearance are not fully verified by this dataset - confirm with manufacturers."
+    ]
+  },
+  {
+    "case_id": "office_with_exclusion",
+    "input": "Need PC for office work, RM2500, 16GB RAM, no monitor",
+    "method": "Rule-based baseline",
+    "extracted_requirements": {
+      "use_case": "office",
+      "budget": 2500,
+      "currency": "MYR",
+      "cpu_brand": "any",
+      "gpu_brand": "any",
+      "ram_gb": 16,
+      "storage_gb": null,
+      "extras": [],
+      "compact": false
+    },
+    "build_generated": true,
+    "budget_myr": 2500.0,
+    "total_myr": 1904.86,
+    "within_budget": true,
+    "prototype_compatibility_flags": [],
+    "item_count": 6,
+    "warnings": [
+      "Memory type of the motherboard was inferred from its chipset; verify DDR4/DDR5 on the manufacturer page.",
+      "CPU-cooler socket support, AIO radiator mounting, and GPU length vs case clearance are not fully verified by this dataset - confirm with manufacturers."
+    ]
+  },
+  {
+    "case_id": "gpu_preference",
+    "input": "Gaming PC RM6000 32GB RAM 1TB SSD Nvidia GPU",
+    "method": "Rule-based baseline",
+    "extracted_requirements": {
+      "use_case": "gaming",
+      "budget": 6000,
+      "currency": "MYR",
+      "cpu_brand": "any",
+      "gpu_brand": "nvidia",
+      "ram_gb": 32,
+      "storage_gb": 1000,
+      "extras": [],
+      "compact": false
+    },
+    "build_generated": true,
+    "budget_myr": 6000.0,
+    "total_myr": 5858.41,
+    "within_budget": true,
+    "prototype_compatibility_flags": [],
+    "item_count": 8,
+    "warnings": [
+      "CPU-cooler socket support, AIO radiator mounting, and GPU length vs case clearance are not fully verified by this dataset - confirm with manufacturers."
+    ]
+  }
+]
