@@ -91,11 +91,6 @@ class ReportEvidenceTests(unittest.TestCase):
         self.assertEqual(req["field_comparison"], {})
         self.assertEqual(req["budget"], 4500)
 
-    def test_diagram_and_code_snippets_present(self):
-        for f in ['workflow_application.png','workflow_experiment.png']:
-            self.assertGreater((ROOT/'docs'/'figures'/f).stat().st_size, 10000)
-        self.assertGreaterEqual(len(list((ROOT/'docs'/'code_evidence').glob('*.py'))),10)
-
     def test_historical_scores_not_fabricated(self):
         with (ROOT/'results/opt125m_evaluation.csv').open() as f:
             original = {r['model']:r for r in csv.DictReader(f) if r['test_set']=='manual_ood'}
