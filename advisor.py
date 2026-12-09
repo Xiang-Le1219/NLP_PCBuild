@@ -148,6 +148,16 @@ class ModelSession:
                 req["use_case"] = "general"
 
         req["model_prediction"] = model_prediction if preds and preds[0] is not None else None
+        # Compare the raw parsed prediction, deterministic values and final
+        # extraction before user review. Do not change the existing safeguards.
+        req["field_comparison"] = {
+            key: {
+                "model": model_prediction.get(key),
+                "rule": rules.get(key),
+                "final": req.get(key),
+            }
+            for key in N.KEYS
+        } if req["model_prediction"] is not None else {}
         has_json = bool(preds and preds[0] is not None)
         source = self.mode if has_json else self.mode + " + rule fallback"
         if not has_json:

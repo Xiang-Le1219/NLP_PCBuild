@@ -960,36 +960,47 @@ def facts_text(res):
 
 
 _REASON = {
-    "gaming": "Most of the budget goes to the graphics card because frame rate in games depends on it the most.",
-    "video_editing": "Video editing needs many CPU cores and plenty of RAM, so the budget is split between a strong CPU and GPU, with as much RAM as the budget allows.",
-    "streaming": "Streaming needs strong multi-core CPU power to encode while the GPU renders the game.",
-    "ai_ml": "AI work depends on GPU memory (VRAM), so a graphics card with as much VRAM as the budget allows was chosen.",
-    "programming": "Programming and compiling benefit from CPU cores and RAM, while a powerful GPU is not needed.",
-    "office": "Office work only needs a modest CPU with integrated graphics, which keeps the cost low.",
-    "general": "A balanced CPU with enough RAM and fast SSD storage suits everyday use.",
+    "gaming": "Gaming performance benefits from suitable graphics and CPU performance.",
+    "video_editing": "Video editing can benefit from CPU cores, RAM and graphics acceleration.",
+    "streaming": "Streaming can benefit from CPU resources and hardware video encoding.",
+    "ai_ml": "AI workloads can benefit from GPU acceleration and sufficient memory.",
+    "programming": "Programming can benefit from CPU performance, RAM and fast storage.",
+    "office": "Office work generally has modest CPU and graphics requirements.",
+    "general": "Everyday computing benefits from balanced CPU, RAM and storage.",
 }
 
 
 def template_explanation(res):
-    """Rule-based explanation. Used as training target AND as safe fallback."""
+    """Explain actual selected parts and costs without overstating compatibility."""
     if not res["ok"]:
         return res["message"]
     r = res["requirement"]
-    g = {it["category"]: it for it in res["items"]}
-    s = [_REASON[r.use_case]]
+    items = res["items"]
+    g = {it["category"]: it for it in items}
+    s = [_REASON.get(r.use_case, _REASON["general"])]
     c = g["cpu"]
-    s.append(f"The {c['name']} ({c['spec']}) was chosen as the processor.")
+    s.append(f"The {c['name']} ({c['spec']}) was selected as the processor.")
     if "gpu" in g:
-        s.append(f"The {g['gpu']['name']} ({g['gpu']['spec']}) handles graphics.")
+        gpu = g["gpu"]
+        s.append(f"The {gpu['name']} ({gpu['spec']}) handles graphics.")
     else:
-        s.append("No separate graphics card is needed because the CPU has integrated graphics.")
-    s.append(f"The {g['mobo']['name']} is compatible with the CPU socket and uses "
-             f"{g['ram']['spec'].split(')')[-1].strip().split('-')[0]} memory.")
-    s.append(f"Storage is a {g['ssd']['spec'].split(',')[0]} and the "
-             f"{g['psu']['name']} provides {g['psu']['spec'].split(',')[0]}, "
-             f"above the estimated {res['psu_min_watts']} W requirement.")
-    s.append(f"The total is RM {res['total_myr']:,.0f} against a budget of "
-             f"RM {res['budget_myr']:,.0f}.")
+        s.append("No separate graphics card is included; the build uses integrated graphics.")
+
+    largest = max(items, key=lambda item: item["price_myr"])
+    share = 100 * largest["price_myr"] / res["total_myr"] if res["total_myr"] > 0 else 0
+    s.append(f"The largest individual expense is {largest['name']} at "
+             f"RM {largest['price_myr']:,.2f} ({share:.1f}% of the total build cost).")
+    s.append(f"Motherboard: {g['mobo']['name']} ({g['mobo']['spec']}). "
+             f"Memory: {g['ram']['name']} ({g['ram']['spec']}). "
+             f"Storage: {g['ssd']['name']} ({g['ssd']['spec']}).")
+    s.append(f"Power supply: {g['psu']['name']} ({g['psu']['spec']}). "
+             f"Estimated minimum: {res['psu_min_watts']} W.")
+    s.append(f"Total: RM {res['total_myr']:,.2f}. Budget: RM {res['budget_myr']:,.2f}. "
+             f"Remaining: RM {res['left_myr']:,.2f}.")
+    s.append("Compatibility checks are limited to the available catalogue data. "
+             "Verify CPU-cooler socket support, radiator mounting and GPU clearance.")
+    # Preserve all actual build warnings, including optional accessory limitations.
+    s.extend(str(note) for note in res.get("warnings", []))
     return " ".join(s)
 
 

@@ -369,6 +369,7 @@ if page == "Build PC":
                     "selected_mode": mode, "actual_source": source, "query": query,
                     "elapsed_s": round(elapsed, 3),
                     "model_only_prediction": req.get("model_prediction"),
+                    "field_comparison": req.get("field_comparison", {}),
                     "confirmed_extraction_before_review": {
                         k: req.get(k) for k in (
                             "use_case", "budget", "currency", "cpu_brand", "gpu_brand",
@@ -507,6 +508,15 @@ if page == "Build PC":
                 if st.session_state.get("raw"):
                     st.code(st.session_state["raw"], language="text")
                     st.json(req.get("model_prediction"))
+                comparison = req.get("field_comparison")
+                if comparison:
+                    st.caption("Hybrid extraction: parsed OPT, deterministic rules and final values before user review. Rule values may include defaults.")
+                    st.dataframe(pd.DataFrame([
+                        {"Field": field, "OPT prediction": str(values["model"]),
+                         "Rule prediction": str(values["rule"]),
+                         "Final value": str(values["final"])}
+                        for field, values in comparison.items()
+                    ]), hide_index=True, use_container_width=True)
                 report = st.session_state.get("field_report")
                 if isinstance(report, pd.DataFrame):
                     st.dataframe(report, hide_index=True, use_container_width=True)
@@ -806,7 +816,8 @@ elif page == "Model Evaluation":
         if history:
             log_df = pd.DataFrame([{
                 **{k: v for k, v in record.items()
-                   if k not in ("model_only_prediction", "confirmed_extraction_before_review")},
+                   if k not in ("model_only_prediction", "confirmed_extraction_before_review", "field_comparison")},
+                "field_comparison": json.dumps(record.get("field_comparison", {}), ensure_ascii=False),
                 "model_only_prediction": json.dumps(record.get("model_only_prediction"), ensure_ascii=False),
                 "verified_fields": json.dumps(record.get("confirmed_extraction_before_review"), ensure_ascii=False),
             } for record in history])

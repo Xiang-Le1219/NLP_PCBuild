@@ -23,11 +23,38 @@ CASES = [
 ]
 
 
+def check_explanation(result):
+    """Compare generated explanation against build facts for successful builds."""
+    explanation = E.template_explanation(result)
+    largest = max(result["items"], key=lambda i: i["price_myr"])
+    share = 100 * largest["price_myr"] / result["total_myr"]
+    required_names = [i["name"] for i in result["items"]
+                      if i["category"] in {"cpu", "gpu", "mobo", "ram", "ssd", "psu"}]
+    checks = {
+        "core_names_match": all(name in explanation for name in required_names),
+        "largest_expense_matches": (f"largest individual expense is {largest['name']} at "
+                                    f"RM {largest['price_myr']:,.2f} ({share:.1f}%" in explanation),
+        "total_matches": (f"Total: RM {result['total_myr']:,.2f}" in explanation
+                          and abs(sum(i["price_myr"] for i in result["items"]) - result["total_myr"]) < 0.05),
+        "budget_matches": f"Budget: RM {result['budget_myr']:,.2f}" in explanation,
+        "remaining_matches": (f"Remaining: RM {result['left_myr']:,.2f}" in explanation
+                              and abs(result["budget_myr"] - result["total_myr"] - result["left_myr"]) < 0.05),
+        "graphics_mode_matches": ("No separate graphics card is included" in explanation)
+                                  == (not any(i["category"] == "gpu" for i in result["items"])),
+        "compatibility_limitations_present": all(term in explanation for term in
+                                                  ("CPU-cooler socket support", "radiator mounting", "GPU clearance")),
+        "build_warnings_present": all(str(note) in explanation for note in result.get("warnings", [])),
+        "no_old_hardcoded_claim": "Most of the budget goes to" not in explanation,
+    }
+    return explanation, checks
+
+
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     engine = A.load_engine()
     demos = []
     all_parts = []
+    explanation_rows = []
 
     for case_id, query in CASES:
         req, source, _, _ = A.analyse_requirements(query, engine.d, mode=A.BASELINE)
@@ -53,6 +80,10 @@ def main() -> None:
         }
         demos.append(record)
         if result.get("ok"):
+            explanation, checks = check_explanation(result)
+            explanation_rows.append({"case_id": case_id, **checks,
+                                     "checks_passed": sum(checks.values()),
+                                     "checks_total": len(checks), "explanation": explanation})
             for item in result.get("items", []):
                 all_parts.append({
                     "case_id": case_id,
@@ -68,6 +99,14 @@ def main() -> None:
         writer = csv.DictWriter(handle, fieldnames=["case_id", "category", "product", "price_myr"])
         writer.writeheader()
         writer.writerows(all_parts)
+
+    if explanation_rows:
+        with (OUT / "demo_explanation_checks.csv").open("w", newline="", encoding="utf-8-sig") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(explanation_rows[0]))
+            writer.writeheader()
+            writer.writerows(explanation_rows)
+        for row in explanation_rows:
+            print(f"- {row['case_id']}: explanation checks {row['checks_passed']}/{row['checks_total']}")
 
     # Copy only the relevant saved evaluation rows as explicitly HISTORICAL evidence.
     # This file is not a new model run.
