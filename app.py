@@ -388,6 +388,7 @@ if page == "Build PC":
                 go_to(STEPS[0])
         else:
             req = st.session_state["parsed"]
+            st.caption(f"**Analysis time:** {st.session_state['analysis_seconds']:.2f} seconds")
             small_title("Review your requirements", "Confirm your main PC requirements before generating a build.")
             original = st.session_state.get("parsed_query", "")
             with st.expander("Your full original description", expanded=False):
@@ -502,8 +503,7 @@ if page == "Build PC":
                 build = st.form_submit_button("Generate PC build  →", type="primary", use_container_width=True)
 
             with st.expander("Advanced: extraction details and JSON"):
-                st.caption(f"Method used: {st.session_state['source']} · "
-                           f"{st.session_state['analysis_seconds']:.2f} seconds")
+                st.caption(f"Method used: {st.session_state['source']}")
                 st.caption(st.session_state.get("parsed_query", ""))
                 if st.session_state.get("raw"):
                     st.code(st.session_state["raw"], language="text")
